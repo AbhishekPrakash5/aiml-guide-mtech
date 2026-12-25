@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFML Formula Sheet: the night before (mid-sem, Sat 26 Dec, 1–3 pm)</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{background:#fff;color:#1f2328}
+body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0 auto;max-width:1200px;padding:18px 22px 60px;font-size:14px;line-height:1.45}
+h1{font-size:21px;margin:0 0 4px}
+.sub{color:#57606a;margin:0 0 12px;font-size:13px}
+.grid{columns:2 520px;column-gap:18px}
+.card{break-inside:avoid;border:1px solid #d0d7de;border-radius:8px;padding:9px 12px 8px;margin:0 0 14px;background:#fff}
+.card h2{font-size:15px;margin:0 0 6px;padding-bottom:4px;border-bottom:2px solid #0969da;color:#0b3d91}
+.card h2 .n{display:inline-block;background:#0969da;color:#fff;border-radius:10px;padding:0 7px;margin-right:6px;font-size:12px}
+table{border-collapse:collapse;width:100%;margin:3px 0 4px}
+td,th{border:1px solid #e1e4e8;padding:3px 6px;vertical-align:top;text-align:left;background:#fff;color:#1f2328}
+th{background:#f6f8fa;font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600;color:#24292f;width:1%}
+.f{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:15px}
+ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
+.warn{background:#fff8e6;border-left:4px solid #d4a72c;padding:4px 8px;margin:5px 0 2px;border-radius:4px;font-size:13px}
+.tip{background:#eef6ff;border-left:4px solid #0969da;padding:4px 8px;margin:5px 0 2px;border-radius:4px;font-size:13px}
+.key{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eff1f3;border:1px solid #d0d7de;border-radius:4px;padding:0 4px;font-size:12px;white-space:nowrap}
+.star{color:#bf8700}
+#print{position:fixed;right:16px;bottom:16px;background:#0969da;color:#fff;border:none;border-radius:18px;padding:8px 14px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer}
+@media print{
+  body{padding:0;font-size:10.3px;line-height:1.3;max-width:none}
+  h1{font-size:15px} .sub{font-size:10px;margin-bottom:6px}
+  .grid{columns:2;column-gap:10px}
+  .card{padding:5px 7px;margin-bottom:7px;border-radius:4px}
+  .card h2{font-size:11.5px;margin-bottom:3px}
+  .f{font-size:11px} td,th{padding:1px 4px} .warn,.tip{font-size:9.8px;padding:2px 5px}
+  .key{font-size:9px} #print{display:none}
+  @page{size:A4;margin:9mm}
+}
+</style>
+</head>
+<body>
+<h1>MFML formula sheet: the night before</h1>
+<p class="sub">Mid-sem <b>Sat 26 Dec 2026, 1–3 pm</b> · 30 marks · closed book · Lectures 1–8 · Casio fx-991ES PLUS for checking only · <span class="star">★</span> = the professor flagged it. Full working: <a href="MFML_Exam_Ready_Guide.html">MFML_Exam_Ready_Guide.html</a></p>
+<div class="grid">
+
+<div class="card"><h2><span class="n">0</span>How every answer is written (for full marks)</h2>
+<ul>
+<li><b>Given</b> → <b>formula</b> → <b>substitute</b> → one step per line → <b>boxed answer</b> → one-line <b>check</b>.</li>
+<li>Name every row operation: <span class="f">R2 → R2 − 2R1</span>. "Same format as board exams."</li>
+<li>Keep letters until the last line; put numbers in at the end.</li>
+<li>Write the deciding sentence: "rank A = rank[A|b] = 3 = n ⇒ unique".</li>
+<li>Every quantity asked for gets its own labelled answer (eigenvalue <i>and</i> eigenvector).</li>
+<li>Homework comes in the exam: "I have a tendency to ask in exam".</li>
+</ul>
+</div>
+
+<div class="card"><h2><span class="n">1</span>Linear systems, REF, rank <span class="star">★ most important</span></h2>
+<table>
+<tr><td>Row ops</td><td>swap Ri ↔ Rj · scale Ri → cRi (c ≠ 0) · Ri → Ri + βRj</td></tr>
+<tr><td>REF</td><td>zero rows at bottom; each pivot right of the one above</td></tr>
+<tr><td>Unique</td><td class="f">rank A = rank[A|b] = n</td></tr>
+<tr><td>Infinite</td><td class="f">rank A = rank[A|b] &lt; n → x = x<sub>p</sub> + t·d</td></tr>
+<tr><td>None</td><td>a row <span class="f">0 0 … 0 | c</span>, c ≠ 0</td></tr>
+<tr><td>Nullity</td><td class="f">= columns − rank = number of free variables</td></tr>
+</table>
+<div class="tip">Check x<sub>p</sub> in Ax = b and d in Ad = 0. Do every op on the right-hand side too.</div>
+</div>
+
+<div class="card"><h2><span class="n">2</span>Inverse (Gauss–Jordan) <span class="star">★ ~3 marks</span></h2>
+<table>
+<tr><td>Method</td><td class="f">[A | I] → [I | A⁻¹]</td></tr>
+<tr><td>2×2</td><td class="f">[[a,b],[c,d]]⁻¹ = (1/(ad−bc))·[[d,−b],[−c,a]]</td></tr>
+<tr><td>No inverse</td><td>zero row appears on the left ⇔ det A = 0</td></tr>
+<tr><td>Shortcuts</td><td>diagonal → invert each entry; permutation → Pᵀ</td></tr>
+<tr><td>Why it works</td><td>each row op = elementary matrix E; E<sub>k</sub>…E<sub>1</sub>A = I ⇒ A⁻¹ = E<sub>k</sub>…E<sub>1</sub></td></tr>
+</table>
+</div>
+
+<div class="card"><h2><span class="n">3</span>Span, independence, basis, subspace</h2>
+<table>
+<tr><td>Machine</td><td>vectors as <b>columns</b> → REF → read pivots</td></tr>
+<tr><td>Independent</td><td>a pivot in every column</td></tr>
+<tr><td>Basis of span</td><td><b>ORIGINAL</b> vectors at the pivot columns</td></tr>
+<tr><td>b ∈ span?</td><td>add b as a column; consistent ⇒ yes, solution = coefficients</td></tr>
+<tr><td>Subspace</td><td>0 ∈ W · closed under + · closed under scaling (one counter-example disproves)</td></tr>
+<tr><td>Dimension</td><td>number of vectors in a basis; &gt; n vectors in ℝⁿ ⇒ dependent</td></tr>
+</table>
+</div>
+
+<div class="card"><h2><span class="n">4</span>Norms, inner products, angles</h2>
+<table>
+<tr><td>Inner product</td><td class="f">⟨x,y⟩ = xᵀAy, A symmetric positive definite (A = I → dot product)</td></tr>
+<tr><td>Length</td><td class="f">‖x‖ = √⟨x,x⟩ &nbsp; ‖x‖₁ = Σ|xᵢ| &nbsp; ‖x‖₂ = √Σxᵢ²</td></tr>
+<tr><td>Angle</td><td class="f">cos ω = ⟨x,y⟩ / (‖x‖‖y‖)</td></tr>
+<tr><td>Distance</td><td class="f">d(x,y) = ‖x − y‖ = √⟨x−y, x−y⟩</td></tr>
+<tr><td>Cauchy–Schwarz <span class="star">★</span></td><td class="f">|⟨x,y⟩| ≤ ‖x‖‖y‖ (use it, no proof)</td></tr>
+<tr><td>Triangle</td><td class="f">‖x + y‖ ≤ ‖x‖ + ‖y‖</td></tr>
+<tr><td>Norm axioms</td><td>‖x‖ ≥ 0, = 0 ⇔ x = 0 · ‖cx‖ = |c|‖x‖ · triangle</td></tr>
+</table>
+<div class="warn">With a matrix A, use xᵀAy for <b>all three</b> numbers. Compute Ay first. Negative ⟨x,y⟩ ⇒ angle &gt; 90°.</div>
+</div>
+
+<div class="card"><h2><span class="n">5</span>Orthogonal matrices, Gram–Schmidt <span class="star">★</span></h2>
+<table>
+<tr><td>Orthogonal Q</td><td class="f">QᵀQ = I, Qᵀ = Q⁻¹; keeps lengths and angles</td></tr>
+<tr><td>Gram–Schmidt (his way)</td><td>A = vectors as columns → <span class="f">[AᵀA | Aᵀ]</span> → REF of left side (stop, not RREF) → rows on the right are orthogonal → divide each by its length</td></tr>
+</table>
+<div class="tip">Example (3,1),(2,2) → (0.3, 0.1), (−0.25, 0.75) → (3,1)/√10, (−1,3)/√10.</div>
+</div>
+
+<div class="card"><h2><span class="n">6</span>Determinants (Course 0 rules expected)</h2>
+<table>
+<tr><td>2×2</td><td class="f">ad − bc</td></tr>
+<tr><td>3×3</td><td class="f">a(ei − fh) − b(di − fg) + c(dh − eg)</td></tr>
+<tr><td>Row ops</td><td>swap → −det · Ri + αRj → unchanged · one row × α → det × α</td></tr>
+<tr><td>Products</td><td class="f">det(AB) = det A·det B, det Aᵀ = det A, det A⁻¹ = 1/det A, det(cA) = cⁿ det A</td></tr>
+<tr><td>Triangular</td><td>det = product of the diagonal</td></tr>
+</table>
+</div>
+
+<div class="card"><h2><span class="n">7</span>Eigenvalues and eigenvectors <span class="star">★</span></h2>
+<table>
+<tr><td>Definition</td><td class="f">Av = λv, v ≠ 0</td></tr>
+<tr><td>Eigenvalues</td><td class="f">det(A − λI) = 0; 2×2: λ² − (tr A)λ + det A = 0</td></tr>
+<tr><td>Eigenvectors</td><td>Gaussian elimination on <span class="f">(A − λI)v = 0</span>; free variables give v</td></tr>
+<tr><td>AM / GM</td><td>AM = times λ is a root; GM = free variables; GM &lt; AM ⇒ not diagonalisable</td></tr>
+<tr><td>Facts</td><td>triangular → diagonal entries · A and Aᵀ same λ · A + αI → λ + α · cA → cλ</td></tr>
+</table>
+<div class="warn">If A − λI reduces to no zero row, your λ is wrong. Rotation [[0,−1],[1,0]] → λ = ±i is a valid answer.</div>
+</div>
+
+<div class="card"><h2><span class="n">8</span>Trace, det, diagonalisation <span class="star">★ "many many times"</span></h2>
+<table>
+<tr><td>Trace</td><td class="f">tr A = Σ aᵢᵢ = Σ λᵢ</td></tr>
+<tr><td>Det</td><td class="f">det A = Π λᵢ; a zero λ ⇒ not invertible</td></tr>
+<tr><td>Diagonalise</td><td class="f">A = PDP⁻¹ (P = eigenvectors as columns, D = λ's same order), Aᵏ = PDᵏP⁻¹</td></tr>
+<tr><td>Spectral thm</td><td>symmetric ⇒ real λ, orthogonal eigenvectors, <span class="f">A = QDQᵀ</span></td></tr>
+<tr><td>Distinct λ</td><td>n different eigenvalues ⇒ diagonalisable</td></tr>
+<tr><td>AᵀA symmetric</td><td class="f">(AᵀA)ᵀ = Aᵀ(Aᵀ)ᵀ = AᵀA</td></tr>
+</table>
+</div>
+
+<div class="card"><h2><span class="n">9</span>Cholesky A = LLᵀ <span class="star">★ "very common"</span></h2>
+<table>
+<tr><td>Column 1</td><td class="f">l₁₁ = √a₁₁, l₂₁ = a₂₁/l₁₁, l₃₁ = a₃₁/l₁₁</td></tr>
+<tr><td>Column 2</td><td class="f">l₂₂ = √(a₂₂ − l₂₁²), l₃₂ = (a₃₂ − l₃₁l₂₁)/l₂₂</td></tr>
+<tr><td>Column 3</td><td class="f">l₃₃ = √(a₃₃ − l₃₁² − l₃₂²)</td></tr>
+</table>
+<div class="tip">Only for symmetric positive definite A. Always take the <b>positive</b> root. Homework: [[1,2,2],[2,13,10],[2,10,33]] → L = [[1,0,0],[2,3,0],[2,2,5]].</div>
+</div>
+
+<div class="card"><h2><span class="n">10</span>SVD A = UΣVᵀ <span class="star">★ 5–6 marks</span></h2>
+<table>
+<tr><td>1</td><td>AᵀA (2×2 if A is 3×2) → eigenvalues λ₁ ≥ λ₂</td></tr>
+<tr><td>2</td><td class="f">σᵢ = √λᵢ; Σ has the same shape as A</td></tr>
+<tr><td>3</td><td>V = unit eigenvectors of AᵀA (columns)</td></tr>
+<tr><td>4</td><td class="f">uᵢ = Avᵢ / σᵢ; extra u's: unit, ⊥ the others</td></tr>
+<tr><td>Spectral norm</td><td class="f">‖A‖₂ = σ₁ (only Σ needed)</td></tr>
+<tr><td>Aᵀ</td><td>same singular values; U and V swap</td></tr>
+</table>
+</div>
+
+<div class="card"><h2><span class="n">11</span>Taylor in one variable <span class="star">★</span></h2>
+<table>
+<tr><td>Formula</td><td class="f">Tₙ(x) = Σ<sub>k=0..n</sub> f⁽ᵏ⁾(a)(x − a)ᵏ / k!</td></tr>
+<tr><td>Maclaurin</td><td>a = 0</td></tr>
+<tr><td>sin x</td><td class="f">x − x³/3! + x⁵/5! − …</td></tr>
+<tr><td>cos x</td><td class="f">1 − x²/2! + x⁴/4! − …</td></tr>
+<tr><td>eˣ</td><td class="f">1 + x + x²/2! + x³/3! + …</td></tr>
+</table>
+<div class="tip">Table: f, f′, f″ … then values at a. A polynomial of degree n: Tₙ is exact. Basic derivatives are <b>not</b> given.</div>
+</div>
+
+<div class="card"><h2><span class="n">12</span>Gradient, chain rule, identities <span class="star">★</span></h2>
+<table>
+<tr><td>Gradient</td><td><b>row</b> vector <span class="f">∇f = [∂f/∂x₁, …, ∂f/∂xₙ]</span></td></tr>
+<tr><td>Chain rule</td><td class="f">df/dt = Σ (∂f/∂xᵢ)(dxᵢ/dt)</td></tr>
+<tr><td>Jacobian</td><td>m×n table ∂fᵢ/∂xⱼ (outputs × inputs)</td></tr>
+<tr><td>1</td><td class="f">∂(aᵀx)/∂x = aᵀ</td></tr>
+<tr><td>2</td><td class="f">∂(aᵀXb)/∂X = abᵀ (a matrix)</td></tr>
+<tr><td>3 (most important)</td><td class="f">∂(Ax)/∂x = A</td></tr>
+<tr><td>4</td><td class="f">∂(xᵀBx)/∂x = xᵀ(B + Bᵀ)</td></tr>
+<tr><td>5</td><td class="f">∂/∂s (x−As)ᵀW(x−As) = −2(x−As)ᵀWA</td></tr>
+<tr><td>½‖z‖²</td><td class="f">gradient = zᵀ</td></tr>
+</table>
+</div>
+
+<div class="card"><h2><span class="n">13</span>Hessian, critical points, 2-D Taylor <span class="star">★ 6 marks</span></h2>
+<table>
+<tr><td>Hessian</td><td class="f">H = [[f<sub>xx</sub>, f<sub>xy</sub>], [f<sub>xy</sub>, f<sub>yy</sub>]], D = f<sub>xx</sub> f<sub>yy</sub> − f_xy²</td></tr>
+<tr><td>Tree diagram</td><td>∇f = 0 → H → D: <b>D &lt; 0 saddle</b> · <b>D = 0 inconclusive</b> · D &gt; 0: f<sub>xx</sub> &gt; 0 <b>min</b>, f<sub>xx</sub> &lt; 0 <b>max</b></td></tr>
+<tr><td>PD (2×2)</td><td>h₁₁ &gt; 0 and det H &gt; 0 ⇔ both eigenvalues &gt; 0</td></tr>
+<tr><td>2-D Taylor</td><td class="f">T₂ = f + f_xΔx + f_yΔy + ½[f_xxΔx² + <b>2</b>f_xyΔxΔy + f_yyΔy²]</td></tr>
+<tr><td>Linearisation</td><td class="f">L = f + f_xΔx + f_yΔy (= f at a critical point)</td></tr>
+</table>
+<div class="warn">Factor, don't divide: x⁴ = x gives x = 0 <b>and</b> 1. Table per point: point | H | D | f<sub>xx</sub> | type | f. A quadratic f: T₂ is exact.</div>
+</div>
+
+<div class="card"><h2><span class="n">14</span>Casio fx-991ES PLUS (checking only)</h2>
+<table>
+<tr><td>Eigenvalues</td><td><span class="key">MODE</span> <span class="key">5</span> <span class="key">3</span> quadratic (1, −tr, det) or <span class="key">4</span> cubic</td></tr>
+<tr><td>System</td><td><span class="key">MODE</span> <span class="key">5</span> <span class="key">1</span> (2 unknowns) / <span class="key">2</span> (3 unknowns)</td></tr>
+<tr><td>Matrix</td><td><span class="key">MODE</span> <span class="key">6</span> (≤ 3×3) → <span class="key">SHIFT</span> <span class="key">4</span> Det / Trn; inverse MatA <span class="key">x⁻¹</span></td></tr>
+<tr><td>Vector</td><td><span class="key">MODE</span> <span class="key">8</span> → <span class="key">SHIFT</span> <span class="key">5</span> Dot; length <span class="key">SHIFT</span> <span class="key">hyp</span> (Abs)</td></tr>
+<tr><td>d/dx</td><td><span class="key">SHIFT</span> <span class="key">∫</span>, other variables fixed at their values</td></tr>
+<tr><td>Angle</td><td><span class="key">SHIFT</span> <span class="key">cos</span> (value) → degrees (set <span class="key">SHIFT</span> <span class="key">MODE</span> Deg)</td></tr>
+</table>
+<div class="tip">Solve λ² + 1 = 0 by hand: the EQN mode may not show complex roots.</div>
+</div>
+
+<div class="card"><h2><span class="n">15</span>Last-minute traps and skips</h2>
+<ul>
+<li>Basis of a span = <b>original</b> vectors, not the reduced rows.</li>
+<li>Gram–Schmidt: stop at REF; read <b>rows</b> of the right side; then normalise.</li>
+<li>σ = √λ, not λ; Σ is the shape of A (add zero rows).</li>
+<li>aᵀb is a number, abᵀ is a matrix.</li>
+<li>Eigenvector can't be 0: write "t ≠ 0".</li>
+<li>2-D Taylor: the <b>2</b> on the mixed term.</li>
+<li><b>Skip:</b> every proof he named, LU and elementary-matrix finding, MATLAB, chain rules with 3+ middle variables, inflection definitions.</li>
+<li>Both past mid-sems: Q1 unique GE, Q2 infinite GE, Q3 independence, Q4–Q5 eigen / inner product, Q6 chain rule, Q7 Hessian + Taylor (6 M).</li>
+</ul>
+</div>
+
+</div>
+<button id="print" onclick="window.print()">Print / save as PDF</button>
+</body>
+</html>

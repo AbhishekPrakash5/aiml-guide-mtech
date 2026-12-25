@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNN Formula Sheet: the night before (mid-sem, Sun 27 Dec, 1–3 pm)</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{background:#fff;color:#1f2328}
+body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0 auto;max-width:1200px;padding:18px 22px 60px;font-size:14px;line-height:1.45}
+h1{font-size:21px;margin:0 0 4px}
+.sub{color:#57606a;margin:0 0 12px;font-size:13px}
+.grid{columns:2 520px;column-gap:18px}
+.card{break-inside:avoid;border:1px solid #d0d7de;border-radius:8px;padding:9px 12px 8px;margin:0 0 14px;background:#fff}
+.card h2{font-size:15px;margin:0 0 6px;padding-bottom:4px;border-bottom:2px solid #0969da;color:#0b3d91}
+.card h2 .n{display:inline-block;background:#0969da;color:#fff;border-radius:10px;padding:0 7px;margin-right:6px;font-size:12px}
+table{border-collapse:collapse;width:100%;margin:3px 0 4px}
+td,th{border:1px solid #e1e4e8;padding:3px 6px;vertical-align:top;text-align:left;background:#fff;color:#1f2328}
+th{background:#f6f8fa;font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600;color:#24292f;width:1%}
+.f{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:15px}
+ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
+.warn{background:#fff8e6;border-left:4px solid #d4a72c;padding:4px 8px;margin:5px 0 2px;border-radius:4px;font-size:13px}
+.tip{background:#eef6ff;border-left:4px solid #0969da;padding:4px 8px;margin:5px 0 2px;border-radius:4px;font-size:13px}
+.key{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eff1f3;border:1px solid #d0d7de;border-radius:4px;padding:0 4px;font-size:12px;white-space:nowrap}
+.star{color:#bf8700}
+#print{position:fixed;right:16px;bottom:16px;background:#0969da;color:#fff;border:none;border-radius:18px;padding:8px 14px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer}
+@media print{
+  body{padding:0;font-size:10.3px;line-height:1.3;max-width:none}
+  h1{font-size:15px} .sub{font-size:10px;margin-bottom:6px}
+  .grid{columns:2;column-gap:10px}
+  .card{padding:5px 7px;margin-bottom:7px;border-radius:4px}
+  .card h2{font-size:11.5px;margin-bottom:3px}
+  .f{font-size:11px} td,th{padding:1px 4px} .warn,.tip{font-size:9.8px;padding:2px 5px}
+  .key{font-size:9px} #print{display:none}
+  @page{size:A4;margin:9mm}
+}
+</style>
+</head>
+<body>
+<h1>DNN formula sheet: the night before</h1>
+<p class="sub">Mid-sem Sun 27 Dec, 1–3 pm. <b>5 questions × 6 marks</b>, no choice, always numericals. Syllabus: Sessions 1–8, up to CNNs. DNN uses <b>ln</b>, not log₂. Read once, then cover each card and write it from memory. Full working: <a href="DNN_Exam_Ready_Guide.html">DNN_Exam_Ready_Guide.html</a>.</p>
+
+<div class="grid">
+
+<div class="card"><h2><span class="n">0</span>How every answer is written (for full marks)</h2>
+<ul>
+<li><b>Given</b> (every value with its symbol) → <b>Formula</b> in symbols → <b>substitute</b>, one multiplication per line, 4 d.p. → <b>bold/box</b> every quantity asked → one-line <b>Check</b>.</li>
+<li>Use the slides' layout: a table where the slide uses one (metrics, CNN shapes, softmax), numbered steps or matrices otherwise (SGD, backprop).</li>
+<li>Gradient-descent questions: <b>write the loss every iteration</b>.</li>
+<li>Value missing (stride, padding, activation)? <b>State your assumption</b> at the top and carry on.</li>
+<li>"Design" = layers + neurons + activation per layer (one reason each) + loss + a block sketch.</li>
+</ul></div>
+
+<div class="card"><h2><span class="n">1</span>Neuron and perceptron</h2>
+<table>
+<tr><td>Neuron</td><td class="f">z = w₁x₁ + … + w_d x_d + b ; ŷ = f(z)</td></tr>
+<tr><td>Step</td><td>z ≥ 0 → 1, else 0 (or ±1 labels; both valid)</td></tr>
+<tr><td>Perceptron rule</td><td class="f">w ← w + η(T − O)x ; b ← b + η(T − O)</td></tr>
+<tr><td>Stop</td><td>after a full epoch with no change (epoch = one pass over all data)</td></tr>
+<tr><td>Gates (b, w₁, w₂)</td><td>AND (−1, 0.75, 0.75) · OR (−1, 1, 1) · NAND (1, −0.75, −0.75) · NOT (0, −1)</td></tr>
+<tr><td>Gate by inequalities</td><td>output 1 → z ≥ 0 ; output 0 → z &lt; 0, one per truth-table row</td></tr>
+<tr><td>XOR</td><td>inequalities contradict → no single line. Fix: hidden layer OR + NAND → AND, a 2–2–1 MLP, 9 parameters</td></tr>
+</table></div>
+
+<div class="card"><h2><span class="n">2</span>The one update recipe (every model)</h2>
+<table>
+<tr><th>Step</th><th>One example (SGD)</th><th>Batch of B (rows of X)</th></tr>
+<tr><td>1 Forward</td><td class="f">z = wᵀx, ŷ = f(z)</td><td class="f">z = Xw, ŷ = f(z)</td></tr>
+<tr><td>2 Error</td><td class="f">e = ŷ − y</td><td class="f">e = ŷ − y</td></tr>
+<tr><td>3 Gradient</td><td class="f">g = e·x (bias: g₀ = e)</td><td class="f">g = (1/B) Xᵀe</td></tr>
+<tr><td>4 Update</td><td colspan="2" class="f">w ← w − η·g &nbsp; and write the loss</td></tr>
+</table>
+<table>
+<tr><td>Linear</td><td>f = none; loss ½(ŷ − y)²</td></tr>
+<tr><td>Logistic</td><td>f = σ; loss BCE</td></tr>
+<tr><td>Softmax</td><td>f = softmax; loss −ln ŷ_true; capitals: <span class="f">Z = XW, E = Ŷ − Y, G = (1/B)XᵀE</span></td></tr>
+</table>
+<div class="tip">Batch GD: B = N (1 update/epoch). SGD: B = 1 (N updates). Mini-batch: ⌈N/B⌉ updates/epoch. "Update" = one new weight vector w⁽ᵏ⁾. Always w, η, ŷ − y with a <b>minus</b>.</div>
+</div>
+
+<div class="card"><h2><span class="n">3</span>Linear regression and gradient descent</h2>
+<table>
+<tr><td>Design matrix</td><td>X is N × (d + 1), first column all 1s; <span class="f">ŷ = Xw</span></td></tr>
+<tr><td>Loss (MSE)</td><td class="f">J = (1/2N) Σ (ŷ − y)² = (1/2N)‖Xw − y‖²</td></tr>
+<tr><td>Gradient</td><td class="f">∂J/∂wⱼ = (1/N) Σ (ŷ − y)xⱼ ; ∇J = (1/N) Xᵀ(Xw − y)</td></tr>
+<tr><td>Update</td><td class="f">w ← w − η∇J</td></tr>
+<tr><td>MAE, RMSE</td><td class="f">(1/N)Σ|ŷ − y| ; √MSE</td></tr>
+<tr><td>R²</td><td class="f">1 − SS_res/SS_tot</td></tr>
+<tr><td>Learning rate</td><td>too big → overshoot / diverge (loss explodes); too small → slow</td></tr>
+<tr><td>Stop when</td><td>‖∇J‖ &lt; ε, loss stops falling, or max iterations</td></tr>
+</table></div>
+
+<div class="card"><h2><span class="n">4</span>Logistic regression (sigmoid + BCE)</h2>
+<table>
+<tr><td>Sigmoid</td><td class="f">σ(z) = 1/(1 + e^(−z)) ; σ(0) = 0.5 ; σ(2) = 0.8808</td></tr>
+<tr><td>Slope</td><td class="f">σ′ = σ(1 − σ), max 0.25 at z = 0 ; σ′(2) = 0.1050</td></tr>
+<tr><td>Predict</td><td>class 1 if ŷ ≥ 0.5 (same as z ≥ 0)</td></tr>
+<tr><td>BCE (one)</td><td class="f">ℓ = −[y ln ŷ + (1 − y) ln(1 − ŷ)]</td></tr>
+<tr><td></td><td>y = 1 → −ln ŷ ; y = 0 → −ln(1 − ŷ)</td></tr>
+<tr><td>Gradient</td><td class="f">∂ℓ/∂w = (ŷ − y)·x</td></tr>
+<tr><td>J over data</td><td>average of every sample's ℓ <b>at the same w</b> (needs every ŷ again)</td></tr>
+</table>
+<div class="tip"><b>Show σ′ max:</b> let p = σ. d/dp [p − p²] = 1 − 2p = 0 → p = 0.5 → σ′ = 0.5 × 0.5 = 0.25 (second derivative −2 &lt; 0, so max).</div>
+</div>
+
+<div class="card"><h2><span class="n">5</span>Confusion matrix and metrics</h2>
+<table>
+<tr><th></th><th>Pred 1</th><th>Pred 0</th></tr>
+<tr><td>Actual 1</td><td>✅ TP</td><td>❌ FN (type II, missed)</td></tr>
+<tr><td>Actual 0</td><td>❌ FP (type I, false alarm)</td><td>✅ TN</td></tr>
+</table>
+<table>
+<tr><td>Accuracy</td><td class="f">(TP + TN) / total</td></tr>
+<tr><td>Precision</td><td class="f">TP / (TP + FP) &nbsp; (down the "Pred 1" column)</td></tr>
+<tr><td>Recall</td><td class="f">TP / (TP + FN) &nbsp; (across the "Actual 1" row)</td></tr>
+<tr><td>F1</td><td class="f">2PR / (P + R)</td></tr>
+<tr><td>K classes</td><td>K × K, rows actual. Pᵢ = TP/column sum, Rᵢ = TP/row sum. Macro = plain mean</td></tr>
+</table>
+<div class="warn">Accuracy trap: 990 healthy / 10 sick, "always healthy" → 0.99 accuracy but recall 0. Use recall for disease, precision for spam, F1 for imbalanced data.</div>
+</div>
+
+<div class="card"><h2><span class="n">6</span>Softmax and cross-entropy</h2>
+<table>
+<tr><td>Softmax</td><td class="f">ŷₖ = e^(zₖ) / Σⱼ e^(zⱼ) &nbsp;(subtract max z first; same answer)</td></tr>
+<tr><td>CCE (one)</td><td class="f">L = −Σₖ yₖ ln ŷₖ = −ln ŷ_true</td></tr>
+<tr><td>Batch</td><td class="f">J = (1/B) Σᵢ −ln ŷᵢ,true</td></tr>
+<tr><td>Gradient</td><td class="f">∂L/∂zₖ = ŷₖ − yₖ</td></tr>
+<tr><td>Logits</td><td>one example: <span class="f">z = Wᵀx</span> (K × 1); batch: <span class="f">Z = X_B W</span> (B × K)</td></tr>
+<tr><td>Example</td><td>z = [2, 1, 0.1] → [0.659, 0.242, 0.099], L = 0.417</td></tr>
+</table>
+<div class="tip">Probabilities add to 1; the largest z gets the largest ŷ. Gradient −ve for the true class → its z goes <b>up</b> after the update.</div>
+</div>
+
+<div class="card"><h2><span class="n">7</span>Activations, and output ↔ loss</h2>
+<table>
+<tr><th></th><th>Formula</th><th>Slope</th><th>Use</th></tr>
+<tr><td>Sigmoid</td><td class="f">1/(1 + e^(−z))</td><td class="f">σ(1 − σ) ≤ 0.25</td><td>binary output</td></tr>
+<tr><td>Tanh</td><td class="f">(e^z − e^(−z))/(e^z + e^(−z))</td><td class="f">1 − (tanh z)² ≤ 1</td><td>small nets</td></tr>
+<tr><td>ReLU</td><td class="f">max(0, z)</td><td>1 if z &gt; 0, else 0</td><td><b>hidden default</b></td></tr>
+<tr><td>Leaky ReLU</td><td class="f">max(0.01z, z)</td><td>1 or 0.01</td><td>fixes dying ReLU</td></tr>
+<tr><td>Softmax</td><td class="f">e^(zₖ)/Σe^(zⱼ)</td><td>with CCE: ŷ − y</td><td>multi-class output</td></tr>
+</table>
+<table>
+<tr><td>Regression</td><td>1 neuron, no activation, MSE</td></tr>
+<tr><td>Binary</td><td>1 neuron, sigmoid, BCE</td></tr>
+<tr><td>K classes</td><td>K neurons, softmax, CCE</td></tr>
+<tr><td>Multi-label</td><td>K neurons, sigmoid each, BCE each</td></tr>
+</table></div>
+
+<div class="card"><h2><span class="n">8</span>Parameter counting and forward pass</h2>
+<table>
+<tr><td>Dense layer</td><td class="f">n_(l−1) × n_l + n_l = n_l (n_(l−1) + 1)</td></tr>
+<tr><td>Weights only</td><td>"biases excluded" → drop + n_l</td></tr>
+<tr><td>Input layer</td><td>0 parameters</td></tr>
+<tr><td>Example</td><td>784-256-128-10 = 235,146 ; 20-15-10-5 no bias = 500</td></tr>
+<tr><td>Forward</td><td class="f">z[l] = W[l] a[l−1] + b[l] ; a[l] = g(z[l])</td></tr>
+<tr><td>Shapes</td><td>W[l] is (neurons out × neurons in); inner sizes must match</td></tr>
+</table></div>
+
+<div class="card"><h2><span class="n">9</span>Backpropagation: the four equations</h2>
+<table>
+<tr><td>1 Output error</td><td class="f">δ[2] = ŷ − y</td></tr>
+<tr><td>2 Output grads</td><td class="f">∂L/∂W[2] = δ[2]·a[1]ᵀ ; ∂L/∂b[2] = δ[2]</td></tr>
+<tr><td>3 Hidden error</td><td class="f">δ[1] = (W[2]ᵀ δ[2]) ⊙ a[1](1 − a[1])</td></tr>
+<tr><td>4 Hidden grads</td><td class="f">∂L/∂W[1] = δ[1]·xᵀ ; ∂L/∂b[1] = δ[1]</td></tr>
+<tr><td>Update</td><td class="f">w ← w − η·∂L/∂w</td></tr>
+</table>
+<div class="tip">Gradient of a weight = (error at the neuron it feeds) × (input through it). ReLU hidden: replace a(1 − a) by 1 (z &gt; 0) or 0. Check: ∂L/∂W has the same shape as W. Negative gradient → weight goes up.</div>
+</div>
+
+<div class="card"><h2><span class="n">10</span>Vanishing and exploding gradients</h2>
+<table>
+<tr><td>Why</td><td>backprop multiplies one factor (w × σ′) per layer</td></tr>
+<tr><td>Vanishing</td><td>sigmoid factor ≤ 0.25 → 0.25¹⁰ ≈ 9.5 × 10⁻⁷: early layers stop learning</td></tr>
+<tr><td>Exploding</td><td>factor &gt; 1 → 1.5¹⁰ ≈ 57.7: huge updates, loss → NaN</td></tr>
+<tr><td>Fixes</td><td>ReLU, He / Xavier init, batch norm, skip connections (ResNet), gradient clipping, smaller η</td></tr>
+</table></div>
+
+<div class="card"><h2><span class="n">11</span>CNN sizes and parameters</h2>
+<table>
+<tr><td>Output size</td><td class="f">O = ⌊(n + 2p − k)/s⌋ + 1 &nbsp;(floor first, then + 1)</td></tr>
+<tr><td>Defaults</td><td>p = 0, s = 1 if not given. Same padding: p = (k − 1)/2</td></tr>
+<tr><td>Conv params</td><td class="f">(k·k·C_in + 1)·C_out &nbsp;(C_in = depth just before)</td></tr>
+<tr><td>Output depth</td><td>= number of filters</td></tr>
+<tr><td>Pool / ReLU / flatten</td><td>0 parameters; pooling keeps the depth; 2 × 2, s = 2 halves H, W</td></tr>
+<tr><td>FC params</td><td class="f">N_in·N_out + N_out</td></tr>
+<tr><td>Why CNN</td><td>224×224×3 → 1000 dense: 150,529,000 vs 3×3×3 conv, 64 filters: 1,792</td></tr>
+</table>
+<div class="tip">Track a table: Layer | Output H × W × C | Parameters. Flatten = H × W × C.</div>
+</div>
+
+<div class="card"><h2><span class="n">12</span>Convolution, pooling, RF, dilation</h2>
+<table>
+<tr><td>Convolve</td><td>slide, multiply element-wise, sum, add <b>one</b> bias</td></tr>
+<tr><td>Multi-channel</td><td>add over all channels, then one bias → one feature map per filter</td></tr>
+<tr><td>Max / avg pool</td><td>largest / mean of each window</td></tr>
+<tr><td>1×1 conv</td><td>mixes channels, changes depth only: params (C_in + 1)·C_out</td></tr>
+<tr><td>Receptive field</td><td class="f">RF_l = RF_(l−1) + (k − 1)·J_(l−1) ; J_l = J_(l−1)·s_l</td></tr>
+<tr><td></td><td>start RF = 1, J = 1; count pooling layers too</td></tr>
+<tr><td>Dilated</td><td class="f">k_eff = k + (k − 1)(d − 1) &nbsp;(same params, bigger RF)</td></tr>
+</table></div>
+
+<div class="card"><h2><span class="n">13</span>Architectures (ideas, not layer counts)</h2>
+<table>
+<tr><td>VGG</td><td>stacked 3 × 3: two = 5 × 5 RF with 18C² vs 25C²; three = 7 × 7 RF with 27C² vs 49C², plus more ReLUs</td></tr>
+<tr><td>Inception</td><td>parallel 1×1, 3×3, 5×5, pool; 1×1 bottleneck first cuts the cost (≈10×)</td></tr>
+<tr><td>ResNet</td><td class="f">y = F(x) + x</td></tr>
+<tr><td></td><td>the "+ x" path passes the gradient straight back → no vanishing; bottleneck 1×1 → 3×3 → 1×1</td></tr>
+</table></div>
+
+<div class="card"><h2><span class="n">14</span>fx-991ES PLUS keys</h2>
+<table>
+<tr><td>eˣ</td><td><span class="key">SHIFT</span> <span class="key">ln</span>, then <span class="key">▶</span> to leave the exponent</td></tr>
+<tr><td>σ(X)</td><td><span class="key">1</span> <span class="key">÷</span> <span class="key">(</span> <span class="key">1</span> <span class="key">+</span> <span class="key">SHIFT</span> <span class="key">ln</span> <span class="key">(−)</span> <span class="key">ALPHA</span> <span class="key">)</span> <span class="key">▶</span> <span class="key">)</span> → <span class="key">CALC</span></td></tr>
+<tr><td>σ′, tanh′</td><td><span class="key">Ans</span> × ( 1 − <span class="key">Ans</span> ) ; tanh: <span class="key">hyp</span> <span class="key">3</span>, then 1 − Ans x²</td></tr>
+<tr><td>BCE</td><td class="f">−(M×ln(X) + (1 − M)×ln(1 − X))</td></tr>
+<tr><td></td><td>M = y (<span class="key">ALPHA</span> <span class="key">M+</span>), X = ŷ; one formula per table column</td></tr>
+<tr><td>Mean</td><td><span class="key">MODE</span> <span class="key">3</span> <span class="key">1</span>, data, <span class="key">AC</span> <span class="key">SHIFT</span> <span class="key">1</span> <span class="key">4</span> <span class="key">2</span> → x̄</td></tr>
+<tr><td>Matrix</td><td><span class="key">MODE</span> <span class="key">6</span>, up to 3 × 3; Trn = <span class="key">SHIFT</span> <span class="key">4</span>; store long values with <span class="key">SHIFT</span> <span class="key">RCL</span></td></tr>
+</table></div>
+
+<div class="card"><h2><span class="n">15</span>Not asked, and last-minute traps</h2>
+<ul>
+<li><b>Not asked:</b> history; deriving backprop; learning-rate schedules; LeNet/AlexNet/VGG layer counts; CNN memory (Problem 7); backprop through conv (Problem 14); RNN onwards.</li>
+<li>Error is <b>ŷ − y</b>, update has a <b>minus</b>. The perceptron rule is the only <b>plus</b>.</li>
+<li>Divide by N (or B) for J and the gradient: the total isn't the average.</li>
+<li>"Excluding biases" → drop the + 1 / + n_l.</li>
+<li>CNN size: <b>floor</b> before + 1; C_in is the depth of the layer just before.</li>
+<li>Type I = FP, type II = FN. Rows = actual.</li>
+<li>Squaring a negative: (−0.9051)² = +0.8193.</li>
+<li>Carry 4 d.p.; round only the boxed answer.</li>
+</ul>
+</div>
+
+</div>
+<button id="print" onclick="window.print()">Print / save as PDF</button>
+</body>
+</html>

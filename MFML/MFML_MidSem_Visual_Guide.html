@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFML Visual Guide: Mid-sem &amp; Assignment (AIMLCZC416)</title>
+<style>
+:root{
+  color-scheme: light;
+  --surface-0:#f4f3ef; --surface-1:#fcfcfb; --surface-2:#efeee9;
+  --text-primary:#0b0b0b; --text-secondary:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,0.10);
+  --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a;
+  --seq-1:#86b6ef; --seq-2:#3987e5; --seq-3:#1c5cab; --seq-4:#0d366b;
+  --warn-bg:#fff4e0; --warn-ink:#7a4a00; --good-bg:#e6f4ea; --good-ink:#0b5a1e;
+  --eli-bg:#eaf2fc; --eli-ink:#0d366b;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --surface-0:#121211; --surface-1:#1a1a19; --surface-2:#232321;
+    --text-primary:#f0efec; --text-secondary:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10);
+    --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70;
+    --seq-1:#184f95; --seq-2:#256abf; --seq-3:#5598e7; --seq-4:#9ec5f4;
+    --warn-bg:#3a2a0a; --warn-ink:#f5cf85; --good-bg:#12301a; --good-ink:#9bd8a8;
+    --eli-bg:#16243a; --eli-ink:#b7d3f6;
+  }
+}
+:root[data-theme="dark"]{
+    color-scheme: dark;
+    --surface-0:#121211; --surface-1:#1a1a19; --surface-2:#232321;
+    --text-primary:#f0efec; --text-secondary:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10);
+    --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70;
+    --seq-1:#184f95; --seq-2:#256abf; --seq-3:#5598e7; --seq-4:#9ec5f4;
+    --warn-bg:#3a2a0a; --warn-ink:#f5cf85; --good-bg:#12301a; --good-ink:#9bd8a8;
+    --eli-bg:#16243a; --eli-ink:#b7d3f6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--surface-0);color:var(--text-primary)}
+nav{position:fixed;top:0;left:0;bottom:0;width:230px;padding:20px 14px;background:var(--surface-1);border-right:1px solid var(--border);overflow-y:auto}
+nav h1{font-size:15px;margin:0 0 4px}
+nav .sub{font-size:12px;color:var(--text-secondary);margin-bottom:14px}
+nav a{display:block;padding:6px 10px;border-radius:8px;color:var(--text-secondary);text-decoration:none;font-size:14px}
+nav a:hover,nav a.active{background:var(--surface-2);color:var(--text-primary)}
+nav .count{margin-top:16px;padding:10px;border-radius:10px;background:var(--surface-2);font-size:13px}
+nav .count b{font-size:22px;display:block;font-variant-numeric:tabular-nums}
+#themeBtn{margin-top:12px;width:100%}
+main{margin-left:230px;padding:28px 40px 80px;max-width:1080px}
+section{background:var(--surface-1);border:1px solid var(--border);border-radius:16px;padding:28px 32px;margin-bottom:28px}
+h2{margin:0 0 4px;font-size:26px}
+h2 .tag{font-size:12px;font-weight:600;color:var(--text-secondary);background:var(--surface-2);padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:8px}
+h3{margin:28px 0 8px;font-size:19px}
+p{margin:8px 0}
+.lead{color:var(--text-secondary);margin-bottom:16px}
+.eli{background:var(--eli-bg);color:var(--eli-ink);border-radius:12px;padding:14px 18px;margin:14px 0}
+.eli::before{content:"In simple terms";display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px;opacity:.85}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:12px 16px;margin:14px 0}
+.exam{background:var(--good-bg);color:var(--good-ink);border-radius:12px;padding:12px 16px;margin:14px 0}
+.exam::before{content:"Exam tip  ";font-weight:700}
+.f{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--surface-2);border-radius:10px;padding:12px 16px;margin:10px 0;white-space:pre-wrap;font-size:14.5px;line-height:1.7;overflow-x:auto}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace;background:var(--surface-2);padding:1px 6px;border-radius:5px;font-size:.92em}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+th,td{border-bottom:1px solid var(--grid);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--text-secondary);font-weight:600;font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.widget{border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:16px 0;background:var(--surface-1)}
+.widget .wt{font-weight:650;margin-bottom:2px}
+.widget .wd{font-size:14px;color:var(--text-secondary);margin-bottom:10px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:8px 0 10px}
+.controls label{font-size:14px;color:var(--text-secondary);display:flex;align-items:center;gap:8px}
+.controls output{font-variant-numeric:tabular-nums;color:var(--text-primary);min-width:52px;display:inline-block}
+input[type=range]{width:170px;accent-color:var(--series-1)}
+input[type=text],input[type=number]{font:inherit;font-size:14px;padding:6px 9px;border-radius:8px;border:1px solid var(--axis);background:var(--surface-1);color:var(--text-primary)}
+input[type=number]{width:90px}
+button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--axis);background:var(--surface-2);color:var(--text-primary);cursor:pointer}
+button:hover{border-color:var(--text-secondary)}
+button.on{background:var(--series-1);border-color:var(--series-1);color:#fff}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.tile{background:var(--surface-2);border-radius:10px;padding:8px 14px;min-width:110px}
+.tile .k{font-size:12px;color:var(--text-secondary)}
+.tile .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:1000px){nav{display:none}main{margin-left:0;padding:16px}.grid2{grid-template-columns:1fr}}
+svg.plot{width:100%;height:auto;display:block;overflow:visible}
+svg .grid{stroke:var(--grid);stroke-width:1}
+svg .axis{stroke:var(--axis);stroke-width:1}
+svg .tick{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+svg .alabel{fill:var(--text-secondary);font-size:12px}
+svg .lab{fill:var(--text-primary);font-size:12px}
+svg .lab2{fill:var(--text-secondary);font-size:11.5px}
+svg .s1{stroke:var(--series-1);fill:none;stroke-width:2.5}
+svg .s2{stroke:var(--series-2);fill:none;stroke-width:2.5}
+svg .s3{stroke:var(--series-3);fill:none;stroke-width:2.5}
+svg .d1{fill:var(--series-1);stroke:var(--surface-1);stroke-width:2}
+svg .d2{fill:var(--series-2);stroke:var(--surface-1);stroke-width:2}
+svg .d3{fill:var(--series-3);stroke:var(--surface-1);stroke-width:2}
+svg .mut{stroke:var(--muted);fill:none;stroke-width:1.5;stroke-dasharray:5 4}
+svg .resid{stroke:var(--series-2);stroke-width:1.5;stroke-dasharray:3 3}
+svg .xh{stroke:var(--muted);stroke-width:1}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin:4px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+#tt{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);box-shadow:0 4px 18px rgba(0,0,0,.15);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;display:none;z-index:50;font-variant-numeric:tabular-nums;max-width:260px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--surface-2);border-radius:12px;padding:14px}
+.card b{display:block;margin-bottom:4px}
+.card small{color:var(--text-secondary)}
+.flash{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:10px 0;cursor:pointer;background:var(--surface-1)}
+.flash .a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--grid);color:var(--text-secondary)}
+.flash.open .a{display:block}
+.flash .q::before{content:"Q. ";font-weight:700;color:var(--series-1)}
+.tree ul{list-style:none;margin:0;padding-left:22px;border-left:1px dashed var(--axis)}
+.tree>ul{border-left:none;padding-left:0}
+.tree li{margin:6px 0}
+.node{display:inline-block;padding:3px 10px;border-radius:8px;background:var(--surface-2);font-size:14px}
+.leaf-yes{background:var(--good-bg);color:var(--good-ink);font-weight:600}
+.leaf-no{background:var(--warn-bg);color:var(--warn-ink);font-weight:600}
+.edge{font-size:13px;color:var(--text-secondary);margin-right:6px}
+tr.hl td{background:var(--eli-bg)}
+.steps{font-size:14px;color:var(--text-secondary)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.yes{background:var(--good-bg);color:var(--good-ink)}
+select{font:inherit;font-size:14px;padding:5px 8px;border-radius:8px;border:1px solid var(--axis);background:var(--surface-1);color:var(--text-primary)}
+h4{margin:16px 0 4px;font-size:15px}
+details summary{cursor:pointer;padding:6px 0}
+.pill.no{background:var(--warn-bg);color:var(--warn-ink)}
+.mat{display:inline-table;border-collapse:separate;border-spacing:0;margin:4px 6px;vertical-align:middle;width:auto;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13.5px;border-left:2px solid var(--text-secondary);border-right:2px solid var(--text-secondary);border-radius:6px}
+.mat td{border:none;padding:2px 8px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mat td.bar{border-left:1.5px dashed var(--axis)}
+.mat td.piv{background:var(--eli-bg);color:var(--eli-ink);font-weight:700;border-radius:4px}
+.mat tr.zero td{color:var(--muted)}
+.mat tr.bad td{background:var(--warn-bg);color:var(--warn-ink)}
+.stepbox{border-left:3px solid var(--series-1);padding:4px 0 4px 12px;margin:10px 0}
+.stepbox .op{font-size:13.5px;color:var(--text-secondary);font-family:ui-monospace,Menlo,monospace}
+textarea{font:13.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;padding:8px 10px;border-radius:8px;border:1px solid var(--axis);background:var(--surface-1);color:var(--text-primary);width:260px;height:92px}
+.out{margin-top:10px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.presets button{font-size:12.5px;padding:3px 10px}
+.vec{font-family:ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+<div id="tt"></div>
+<nav>
+  <h1>MFML Mid-Sem Guide</h1>
+  <div class="sub">AIMLCZC416 · BITS WILP</div>
+  <a href="#start">Start here</a>
+  <a href="#exam">Exam playbook</a>
+  <a href="#m1">M1 · Linear systems</a>
+  <a href="#m2">M2 · Vector spaces</a>
+  <a href="#m3">M3 · Analytic geometry</a>
+  <a href="#m4">M4 · Det, eigen, Cholesky</a>
+  <a href="#m5">M5 · EVD &amp; SVD</a>
+  <a href="#m6">M6 · Differentiation</a>
+  <a href="#m7">S7–8 · Hessian &amp; Taylor</a>
+  <a href="#webinar">Webinar 2 (solved)</a>
+  <a href="#assign">Assignment 1 (solved)</a>
+  <a href="#papers">Past papers (solved)</a>
+  <a href="#formulas">Formula sheet</a>
+  <a href="#errors">Slide errors</a>
+  <a href="#quiz">Self-quiz</a>
+  <div class="count"><span id="daysLeft" style="display:block;font-size:22px;font-weight:650">–</span>days to mid-sem<br><small>Sat 26 Dec 2026, 1–3 pm · closed book · 30%</small><br><small>Set date: <input type="date" id="msDate" style="width:130px;font-size:12px;padding:2px 4px"></small></div>
+  <button id="themeBtn">Toggle dark mode</button>
+</nav>
+
+<main>
+
+<!-- ============================ START ============================ -->
+<section id="start">
+  <h2>Start here</h2>
+  <p class="lead">Lectures 1–6, Webinar 2, Assignment 1 and the 2025-26 past papers, rewritten in plain language. Every hand-computation type has a <b>step-by-step solver</b> that uses exact fractions, so you can check your own working line by line.</p>
+  <div class="cards">
+    <div class="card"><b>Mid-sem: 30%, closed book</b><small>Covers sessions 1–8 (up to unconstrained max/min). <span style="font-weight:650">Sat 26 Dec 2026, 1–3 pm</span>, right after ISM (9–11 am).</small></div>
+    <div class="card"><b>What gets asked</b><small>Hand calculations: row reduction, basis, Gram–Schmidt, eigenvalues, SVD, Taylor, gradients. Plus short "justify" questions.</small></div>
+    <div class="card"><b>How to use this page</b><small>Do the problem on paper first. Then type the matrix into the solver and compare each step.</small></div>
+    <div class="card"><b>Gap</b><small>Sessions 7–8 have no deck in the folder yet. Their section here is from the textbook (T1 §5.4–5.8).</small></div>
+  </div>
+  <h3>The one-picture summary</h3>
+  <div class="eli">ML data is a <b>matrix</b>: rows are examples, columns are features. This course gives you the tools to work with it:<br>
+  • <b>Gaussian elimination</b>: solve Ax = b, find rank, and test independence. It's the engine behind almost every hand question.<br>
+  • <b>Inner products</b>: lengths, angles, orthogonality. Gram–Schmidt builds a "nice" perpendicular basis.<br>
+  • <b>Eigen / SVD</b>: break a matrix into simple pieces (rotate, stretch, rotate). PCA and low-rank approximation come from here.<br>
+  • <b>Gradients and Hessians</b>: slopes and curvature. They tell an optimiser which way is downhill and whether it has reached a minimum.</div>
+</section>
+
+<!-- ============================ EXAM ============================ -->
+<section id="exam">
+  <h2>Exam playbook <span class="tag">from the 2 past mid-sem papers</span></h2>
+  <p class="lead">Both past mid-sem sets (Jun 2026) had the same 7-question layout: <b>30 marks, 90 minutes, closed book</b>. Full solutions are in <a href="#papers">Past papers (solved)</a>.</p>
+  <table>
+    <tr><th>Q</th><th>Question type</th><th class="num">Marks</th><th>Practise with</th></tr>
+    <tr><td>1</td><td>Gaussian elimination, <b>unique</b> solution (state every row operation)</td><td class="num">4</td><td><a href="#m1">Row-reduction solver</a></td></tr>
+    <tr><td>2</td><td>Gaussian elimination, <b>infinite</b> solutions: ranks, x = x<sub>p</sub> + t·d</td><td class="num">4</td><td><a href="#m1">Row-reduction solver</a></td></tr>
+    <tr><td>3</td><td>Linear independence, subspace proof, basis and dimension (incl. "x's built from independent b's")</td><td class="num">4</td><td><a href="#m1">Solver, "Columns" mode</a></td></tr>
+    <tr><td>4</td><td>Eigenvalues with a repeated λ and eigenspace basis; or orthogonal complement + triangle and Cauchy–Schwarz</td><td class="num">4</td><td><a href="#m4">Eigen solver</a></td></tr>
+    <tr><td>5</td><td>Inner product xᵀAy: angle and distance; or eigenvalues of a rotation (complex ±i)</td><td class="num">4</td><td><a href="#m3">M3</a> · <a href="#m4">Eigen solver</a></td></tr>
+    <tr><td>6</td><td>Chain rule through intermediate variables; Jacobian of Ax and gradient of ½‖z‖²</td><td class="num">4</td><td><a href="#m6">M6</a></td></tr>
+    <tr><td>7</td><td>Gradient, Hessian, critical points and classification, 2nd-order Taylor, linearisation</td><td class="num">6</td><td><a href="#m7">Hessian solver</a></td></tr>
+  </table>
+  <div class="eli">The mid-sem is mostly <b>Gaussian elimination (8 marks), spaces and independence (4), eigen and inner products (8), and multivariable calculus (10)</b>. Neither set had SVD, Gram–Schmidt or Cholesky, <b>but the professor flagged SVD ("highly likely", 5–6 marks) and Cholesky ("very common") in class</b>, and Gram–Schmidt is in the lectures, so learn all three. The comprehensive (open book, 40 marks, 120 min) adds gradient descent, line search, PCA via Lagrange multipliers, hard-margin SVM via KKT, and kernel SVMs.</div>
+  <h3>Plan for the last days (mid-sem Sat 26 Dec 2026, 1–3 pm)</h3>
+  <p>Exams: <b>Sat 26</b> ISM 9–11 am, <b>MFML 1–3 pm</b>; <b>Sun 27</b> ML 9–11 am, DNN 1–3 pm. Wed 23 and Thu 24 go to ML/DNN and ISM. Combined timetable: <span title="not included online">MidSem_Master_Plan.md</span>.</p>
+  <table>
+    <tr><th>When</th><th>Focus</th><th>Do</th></tr>
+    <tr><td><b>Fri 25 Dec</b> morning</td><td>Lectures 4–5: eigenvalues/eigenvectors, trace/det, <b>Cholesky</b>, diagonalisation, <b>SVD + spectral norm</b>; Gram–Schmidt if not done</td><td>10 min marking the ISM paper first. <a href="#eigsteps">Eigen step by step</a>, <a href="#m4">M4 Cholesky</a>, <a href="#m5">M5</a>. SVD is "highly likely", worth 5–6 marks</td></tr>
+    <tr><td><b>Fri 25 Dec</b> afternoon</td><td>Lecture 6 + sessions 7–8: Taylor, partials, gradient, chain rule, Hessian, max/min (10 marks)</td><td><a href="#m6">M6</a>, then <a href="#maxmin">the max/min card</a>. The chain rule is the same skill as Wed's GD/backprop</td></tr>
+    <tr><td><b>Fri 25 Dec</b> evening</td><td>Finish SVD if needed; the professor's <span title="not included online">homework list</span>; quick Gaussian elimination redo</td><td><b>Before bed:</b> <a href="#formulas">formula sheet</a> from memory. Timed past paper only if time remains</td></tr>
+    <tr><td><b>Sat 26</b>, 11 am–1 pm</td><td>Break after ISM: revision only</td><td>Eat. Read the formula sheet once; one eigenvalue + one Hessian with a calculator check. Nothing new</td></tr>
+  </table>
+  <p><b>Cut rule:</b> if Friday runs short, keep <b>eigen + trace/det, SVD, Cholesky and the Hessian tree diagram</b>, and cut the homework list to its ★★★ items.</p>
+  <div class="warn"><b>What the professor said in class</b> (all 8 recordings, see <span title="not included online">MFML_Lecture_Analysis.md</span>): "the questions I give as homework, I have a tendency to ask in exam". Most likely: <b>Gaussian elimination</b> ("the most important topic"), <b>SVD</b> ("highly likely", 5–6 marks), <b>Cholesky</b> ("very common"), <b>trace = Σλ, det = Πλ</b>, <b>critical points by the D test</b> ("follow this and you get full marks"), Gram–Schmidt by elimination. Past papers "have no relevance" to the course team, so use them for timed practice only. <b>Safe to skip if short on time:</b> proofs, LU, group theory, and the 3-variable Hessian example.</div>
+  <h3 id="casio">Casio fx-991ES PLUS checks</h3>
+  <p>For the <b>Casio fx-991ES PLUS 2nd edition</b>. Same recipes as <span title="not included online">MidSem_Master_Plan.md §3.4</span>. <b>The exam marks your row operations and working; the calculator is only for checking the final number.</b> Limits: matrices up to 3×3, vectors up to 3-D, systems up to 3 unknowns.</p>
+  <table>
+    <tr><th>Check</th><th>Keys</th><th>Example</th></tr>
+    <tr><td>Eigenvalues</td><td><code>MODE</code> <code>5</code> (EQN) → <code>3</code> quadratic or <code>4</code> cubic</td><td>[[4,1],[2,3]]: 1, −7, 10 → 5, 2. 3×3: expand by hand, e.g. 1, −6, 9, −4 → 4, 1, 1. Rotation-type: solve λ² + 1 = 0 by hand</td></tr>
+    <tr><td>Linear system</td><td><code>MODE</code> <code>5</code> → <code>1</code> (2 unknowns) or <code>2</code> (3 unknowns)</td><td>Unique answers only; no unique answer confirms Q2-type systems</td></tr>
+    <tr><td>det / inverse / transpose</td><td><code>MODE</code> <code>6</code> (MATRIX, up to 3×3) → <code>SHIFT</code> <code>4</code> → Det / Trn; inverse = MatA <code>x⁻¹</code></td><td>det(A − λI) = 0 for your λ; det of the Hessian; LLᵀ = A for Cholesky</td></tr>
+    <tr><td>Partial derivative at a point</td><td><code>SHIFT</code> <code>∫</code> (d/dx), other variables frozen</td><td>∂/∂x of x²y at (1,2): d/dx(X²×2) at x = 1 → 4</td></tr>
+    <tr><td>Dot product / length</td><td><code>MODE</code> <code>8</code> (VECTOR) → <code>SHIFT</code> <code>5</code> → Dot; length = <code>SHIFT</code> <code>hyp</code> (Abs)</td><td>cos θ = A·B / (|A||B|)</td></tr>
+  </table>
+  <div class="exam">Write every row operation next to the matrix (e.g. <code>R3 ← R3 − 2R1</code>). Method marks are given for the operations even if you slip on arithmetic.</div>
+</section>
+
+<!-- ============================ M1 ============================ -->
+<section id="m1">
+  <h2>M1 · Systems of linear equations <span class="tag">Lecture 1</span></h2>
+  <div class="eli">Each equation is a line (2D) or a plane (3D). Solving the system means finding where they <b>all meet</b>. Lines can cross at one point (1 solution), lie on top of each other (∞ solutions) or be parallel (no solution). There is never a case with exactly 2 solutions.</div>
+  <div class="f">Ax = b    A ∈ ℝ^{m×n} (m equations, n unknowns)
+solvable ⇔ rank(A) = rank([A | b])       unique ⇔ also rank = n
+general solution = particular solution x_p + every solution of Ax = 0 (the null space)</div>
+  <h3>Elementary row operations (they keep the solutions the same)</h3>
+  <p>① swap two rows · ② multiply a row by λ ≠ 0 · ③ add a <b>multiple</b> of one row to another.
+  λ must be non-zero: multiplying by 0 would wipe out an equation.</p>
+  <h3>Row-echelon form (REF) vs reduced (RREF)</h3>
+  <p><b>REF</b>: zero rows at the bottom, and each pivot (first non-zero entry in a row) sits strictly to the right of the pivot above it, forming a staircase.
+  <b>RREF</b>: also every pivot is 1 and is the only non-zero entry in its column.
+  Pivot columns are <b>basic variables</b>; the other columns are <b>free variables</b>.</p>
+  <div class="eli"><b>Reading off the answer from RREF.</b> Set every free variable to 0 and read the basic variables from the right-hand side: that's x<sub>p</sub>. For each free column, set that free variable to 1 (the lecture uses −1, which is just as valid), the other free variables to 0, and solve Ax = 0. That gives one null-space vector.</div>
+  <div class="widget">
+    <div class="wt">Solver: row reduction, step by step (exact fractions)</div>
+    <div class="wd">One row per line, entries separated by spaces or commas. Put <code>|</code> before the right-hand side. Fractions like <code>3/2</code> work.</div>
+    <div class="presets" id="rrPresets"></div>
+    <div class="controls">
+      <textarea id="rrIn">-2 4 -2 -1 4 | -3
+4 -8 3 -3 1 | 2
+1 -2 1 -1 1 | 0
+1 -2 0 -3 4 | -1</textarea>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <label>Mode <select id="rrMode"><option value="solve">Solve Ax = b</option><option value="span">Columns: independence, basis, is b in span?</option><option value="inv">Inverse via [A | I]</option></select></label>
+        <label><input type="checkbox" id="rrFull" checked> Go all the way to RREF</label>
+        <button id="rrGo" class="on">Row-reduce</button>
+      </div>
+    </div>
+    <div id="rrOut" class="out"></div>
+  </div>
+  <h3>Lecture examples to know</h3>
+  <ul>
+    <li><b>Three tiny systems</b> (L1 p9–12): x1 + x2 + x3 = 3, x1 − x2 + 2x3 = 2, plus a third equation. Third = <code>2x1 + 3x3 = 1</code> → none. <code>x2 + x3 = 2</code> → unique (1, 1, 1). <code>2x1 + 3x3 = 5</code> → infinite, x1 = 5/2 − 3x3/2, x2 = 1/2 + x3/2.</li>
+    <li><b>Manufacturing</b> (4 equations, 3 unknowns): rank 3 = rank of the augmented matrix → unique: 2 chairs, 3 tables, 1 cabinet.</li>
+    <li><b>Parameter a</b> (L1 p41–49): the last row becomes [0 … 0 | a + 1], so the system is solvable only when <b>a = −1</b>. The solution is x = (2, 0, −1, 1, 0) + λ1(2, 1, 0, 0, 0) + λ2(2, 0, −1, 2, 1).</li>
+    <li><b>Inverse</b>: [A | I] → [I | A⁻¹]. It works because column i of A⁻¹ solves Ax = eᵢ, and all n systems are solved at once.</li>
+  </ul>
+  <div class="f">2×2 inverse:  [[a, b], [c, d]]⁻¹ = 1/(ad − bc) · [[d, −b], [−c, a]]
+(AB)ᵀ = BᵀAᵀ     (AB)⁻¹ = B⁻¹A⁻¹     (A + B)⁻¹ ≠ A⁻¹ + B⁻¹
+Permutation P: P⁻¹ = Pᵀ          Diagonal D: D⁻¹ = reciprocals of the diagonal</div>
+</section>
+
+<!-- ============================ M2 ============================ -->
+<section id="m2">
+  <h2>M2 · Vector spaces <span class="tag">Lecture 2</span></h2>
+  <div class="eli">A <b>vector space</b> is a set where you can add things and scale them without ever leaving the set. A <b>basis</b> is the smallest set of "ingredients" that can build every vector in the space, with each vector built in exactly one way. The <b>dimension</b> is how many ingredients you need.</div>
+  <h3>Groups → vector spaces</h3>
+  <p><b>Group (G, ⊗)</b>: closure, associativity, identity, inverses. If it is also commutative, it is <b>Abelian</b>.
+  (ℤ, +) is Abelian. (ℕ₀, +) is not a group (no inverses). (ℤ, ·) is not a group (2 has no integer inverse).<br>
+  A <b>vector space</b> is (V, +) Abelian, plus scalar multiplication with distributivity, associativity λ(ψx) = (λψ)x, and 1·x = x. ℝⁿ and ℝ^{m×n} are both vector spaces.</p>
+  <h3>Subspace test</h3>
+  <div class="f">U is a subspace ⇔ U ≠ ∅ (it must contain 0), x + y ∈ U, and λx ∈ U</div>
+  <table>
+    <tr><th>Set in ℝ²</th><th>Subspace?</th><th>Why</th></tr>
+    <tr><td>y-axis</td><td><span class="pill yes">yes</span></td><td>Closed under + and scaling</td></tr>
+    <tr><td>line x = 1</td><td><span class="pill no">no</span></td><td>Doesn't contain 0; 2·(1, y) leaves the line</td></tr>
+    <tr><td>square [−1, 1]²</td><td><span class="pill no">no</span></td><td>Scaling by 5 leaves the square</td></tr>
+    <tr><td>null space {x : Ax = 0}</td><td><span class="pill yes">yes</span></td><td>A(x + y) = 0 and A(λx) = 0</td></tr>
+  </table>
+  <h3>Linear independence</h3>
+  <p>Σλᵢxᵢ = 0 forces every λᵢ = 0. Otherwise the vectors are dependent: one of them is a combination of the others, so it is redundant.
+  A set containing 0 is always dependent. <b>More vectors than dimensions ⇒ dependent.</b></p>
+  <div class="exam">Test: put the vectors in as <b>columns</b> and row-reduce. Non-pivot columns are combinations of the pivot columns to their left. Use the solver above in "Columns" mode; the L2 presets are loaded there.</div>
+  <ul>
+    <li><b>L2 p19</b>: [[1,2,3],[2,4,4]] → column 2 = 2 × column 1.</li>
+    <li><b>L2 p20</b>: (1,2,−3,4), (1,1,0,2), (−1,−2,1,1) → all pivot → independent.</li>
+    <li><b>L2 p26</b>: if xⱼ = Bλⱼ with B's columns independent, the xⱼ are independent ⇔ the λⱼ are. RREF gives 7λ1 + 15λ2 + 18λ3 + λ4 = 0 → dependent.</li>
+    <li><b>L2 p41</b> (the slide is cut off): x3 = −x1 + 2x2, so the basis is {x1, x2, x4} and dim = 3.</li>
+  </ul>
+  <h3>Basis, span, dimension, rank</h3>
+  <div class="f">basis = minimal generating set = maximal independent set   (coordinates in a basis are unique)
+basis of span{x1 … xm}: columns → REF → the ORIGINAL vectors at the pivot columns
+rank(A) = number of pivots = dim(column space) = dim(row space)
+rank–nullity:  rank(A) + dim N(A) = n (number of columns)
+U ⊆ V ⇒ dim U ≤ dim V, with equality only if U = V</div>
+  <div class="eli">A basis isn't unique. (1,0,0), (1,1,0), (1,1,1) is just as good a basis of ℝ³ as the standard one. Its <i>size</i> is fixed, though. And "number of components" isn't the dimension: span{(0, 1)} lives in ℝ² but has dimension 1.</div>
+</section>
+
+<!-- ============================ M3 ============================ -->
+<section id="m3">
+  <h2>M3 · Analytic geometry <span class="tag">Lecture 3</span></h2>
+  <div class="eli">An <b>inner product</b> is a rule that gives a vector space lengths and angles. The everyday dot product is one example, but any symmetric positive-definite matrix A defines another: ⟨x, y⟩ = xᵀAy. Change the inner product and "perpendicular" changes with it.</div>
+  <div class="f">Norm: ‖λx‖ = |λ|‖x‖,  ‖x + y‖ ≤ ‖x‖ + ‖y‖,  ‖x‖ ≥ 0 with = 0 only at x = 0
+‖x‖₁ = Σ|xᵢ| (Manhattan)      ‖x‖₂ = √Σxᵢ² (Euclidean)
+Inner product = symmetric, positive-definite, bilinear;  in ℝⁿ: ⟨x, y⟩ = xᵀAy with A SPD
+Induced norm ‖x‖ = √⟨x, x⟩      (‖·‖₁ is NOT induced by any inner product)
+Cauchy–Schwarz: |⟨x, y⟩| ≤ ‖x‖‖y‖      distance d(x, y) = ‖x − y‖
+cos ω = ⟨x, y⟩ / (‖x‖‖y‖),  ω ∈ [0, π]      orthogonal ⇔ ⟨x, y⟩ = 0
+Orthogonal matrix: QᵀQ = QQᵀ = I ⇒ Q⁻¹ = Qᵀ; preserves lengths and angles</div>
+  <ul>
+    <li><b>SPD facts</b>: full rank, diagonal entries &gt; 0, eigenvalues &gt; 0. <b>AᵀA is SPD when A has independent columns.</b></li>
+    <li><b>Basis example</b> (L3 p8): basis {(1,1), (0,1)}, x = (2,1) → x̂ = (2, −1); y = (1,2) → ŷ = (1, 1); A = [[2,1],[1,3]] → ⟨x, y⟩ = x̂ᵀAŷ = <b>2</b>.</li>
+    <li><b>Orthogonality depends on the inner product</b>: (1,1) ⊥ (−1,1) under the dot product, but under A = diag(2, 1), cos ω = <b>−1/3</b>.</li>
+    <li><b>Cauchy–Schwarz proof</b>: 0 ≤ ‖u − αv‖². Put α = uᵀv / vᵀv to get (uᵀu)(vᵀv) ≥ (uᵀv)².</li>
+  </ul>
+  <div class="widget">
+    <div class="wt">See it: angle under a different inner product</div>
+    <div class="wd">x = (1, 1) and y = (−1, 1). Change A = diag(a, 1) and watch the "angle" between the same two arrows change.</div>
+    <div class="controls"><label>a <input type="range" id="ipA" min="0.2" max="5" step="0.1" value="2"><output id="ipAo"></output></label></div>
+    <div class="tiles"><div class="tile"><div class="k">⟨x, y⟩ = xᵀAy</div><div class="v" id="ipXY"></div></div><div class="tile"><div class="k">cos ω</div><div class="v" id="ipCos"></div></div><div class="tile"><div class="k">ω (degrees)</div><div class="v" id="ipW"></div></div></div>
+  </div>
+  <h3>Gram–Schmidt</h3>
+  <div class="eli">Take your vectors one at a time. From each one, <b>subtract its shadow</b> (projection) on every vector you've already kept. What's left points in a brand-new perpendicular direction. Finally, scale everything to length 1.</div>
+  <div class="f">u1 = v1
+uₖ = vₖ − Σ_{j&lt;k} (⟨vₖ, uⱼ⟩ / ⟨uⱼ, uⱼ⟩) uⱼ
+eₖ = uₖ / ‖uₖ‖
+Lecture method: row-reduce [AᵀA | Aᵀ] to upper-triangular form (no swaps needed, since AᵀA is SPD).
+   The right-hand rows come out orthogonal, because AᵀA = LU and Qᵀ = L⁻¹Aᵀ gives QᵀQ diagonal.</div>
+  <div class="widget">
+    <div class="wt">Solver: Gram–Schmidt (both methods, exact)</div>
+    <div class="wd">One vector per line. Default is the Webinar 2 example.</div>
+    <div class="presets" id="gsPresets"></div>
+    <div class="controls"><textarea id="gsIn">1 -1 1
+-2 -1 1
+2 2 3</textarea><button id="gsGo" class="on">Orthonormalise</button></div>
+    <div id="gsOut" class="out"></div>
+  </div>
+  <p><b>Elementary matrix</b>: "R2 ← R2 − 2R1" is I with −2 in position (2,1). A chain of these turns A into U, so L⁻¹A = U, i.e. <b>A = LU</b>.</p>
+</section>
+
+<!-- ============================ M4 ============================ -->
+<section id="m4">
+  <h2>M4 · Determinant, trace, eigenvalues, Cholesky <span class="tag">Lecture 4</span></h2>
+  <div class="eli">An <b>eigenvector</b> is a direction the matrix doesn't turn, only stretches. The <b>eigenvalue</b> is the stretch factor. The <b>determinant</b> is how much the matrix scales area or volume; 0 means it squashes space flat, so it can't be inverted.</div>
+  <div class="f">Cofactor expansion: det A = Σₖ aⱼₖ Cⱼₖ,  Cⱼₖ = (−1)^{j+k} Mⱼₖ
+Swap two rows → det × (−1)     add a multiple of a row → det unchanged     scale a row by c → det × c
+det(cA) = cⁿ det A    det(AB) = det A · det B    det Aᵀ = det A    triangular: det = Π diagonal
+rank A = n ⇔ det A ≠ 0           tr(A + B) = tr A + tr B,  tr(AB) = tr(BA)
+p_A(λ) = det(A − λI) = c₀ + c₁λ + … + (−1)ⁿλⁿ,   c₀ = det A,  c_{n−1} = (−1)^{n−1} tr A
+2×2:  λ² − (tr A)λ + det A = 0              Σλᵢ = tr A,   Πλᵢ = det A
+λ is an eigenvalue ⇔ det(A − λI) = 0 ⇔ rank(A − λI) &lt; n;   eigenspace E_λ = N(A − λI)
+1 ≤ geometric multiplicity (dim E_λ) ≤ algebraic multiplicity (root count)</div>
+  <ul>
+    <li>[[1,1],[1,1]]: λ = 2 → (1,1); λ = 0 → (1,−1).</li>
+    <li>[[0,1],[0,0]]: λ = 0 twice (AM 2) but only one eigenvector (GM 1), so it is <b>not diagonalisable</b>.</li>
+    <li>2D rotation by θ ∉ {0, π}: no real eigenvalues.</li>
+    <li>A and Aᵀ have the same eigenvalues. Eigenvectors for distinct eigenvalues are independent.</li>
+    <li><b>Spectral theorem</b>: if A is symmetric, all λ are real, eigenvectors for different λ are orthogonal, GM = AM, and <b>A = QΛQᵀ</b>.</li>
+    <li>Complex vectors use xᴴ = x̄ᵀ. Hermitian means Aᴴ = A, e.g. [[1, 3−i], [3+i, 4]].</li>
+  </ul>
+  <h3 id="eigsteps">Eigen step by step (beginner version)</h3>
+  <div class="eli">Ax = λx means (A − λI)x = 0. A non-zero x exists only if A − λI squashes space flat, so <b>det(A − λI) = 0</b>. Find λ from that, then find x as the null space.</div>
+  <ol>
+    <li><b>Eigenvalues.</b> 2×2 shortcut: <b>λ² − (tr A)λ + det A = 0</b>. [[4,1],[2,3]]: tr 7, det 10 → (λ − 5)(λ − 2) → <b>λ = 5, 2</b> (check: sum 7 = tr, product 10 = det).<br>
+    3×3: <b>λ³ − (tr)λ² + (sum of the 2×2 principal minors)λ − det = 0</b>. [[2,1,1],[1,2,1],[1,1,2]]: tr 6, minors 3 + 3 + 3 = 9, det 4 → λ³ − 6λ² + 9λ − 4. λ = 1 works, so it factors as (λ − 1)²(λ − 4) → <b>λ = 1, 1, 4</b>. Try divisors of the constant term (±1, ±2, ±4) first.</li>
+    <li><b>Eigenvectors = null space of A − λI.</b> [[4,1],[2,3]], λ = 5: [[−1,1],[2,−2]] → [[−1,1],[0,0]] → <b>(1, 1)</b>. λ = 2: [[2,1],[2,1]] → 2x + y = 0 → <b>(1, −2)</b>.<br>
+    [[2,1,1],[1,2,1],[1,1,2]], λ = 1: A − I is all ones → x + y + z = 0 → <b>(−1,1,0), (−1,0,1)</b>. λ = 4 → <b>(1,1,1)</b>.</li>
+    <li><b>Repeated λ: AM vs GM.</b> AM = root count; GM = number of free variables in A − λI. Above, λ = 1 has AM 2 = GM 2 → diagonalisable. B = [[2,0,0],[1,2,0],[0,0,3]]: λ = 2, 2, 3, but B − 2I = [[0,0,0],[1,0,0],[0,0,1]] leaves only y free → one eigenvector (0,1,0): <b>AM 2, GM 1 → not diagonalisable</b>.</li>
+    <li><b>Positive definite test (symmetric A):</b> all λ &gt; 0 ⇔ PD; mixed signs ⇔ indefinite. [[2,1],[1,2]] → 3, 1 → PD; [[1,2],[2,1]] → 3, −1 → indefinite. 2×2 shortcut: PD ⇔ a₁₁ &gt; 0 and det &gt; 0. 3×3: all leading minors &gt; 0. This is the Hessian test in <a href="#maxmin">the max/min card</a>.</li>
+  </ol>
+  <div class="widget">
+    <div class="wt">Solver: determinant, characteristic polynomial, eigenvalues and eigenvectors</div>
+    <div class="wd">Square matrix up to 5×5. Eigenvectors are exact when λ is rational. Also tells you whether the matrix is diagonalisable and, if it's symmetric, gives the spectral decomposition.</div>
+    <div class="presets" id="egPresets"></div>
+    <div class="controls"><textarea id="egIn">3 0 -1
+2 3 1
+-3 4 5</textarea>
+      <div style="display:flex;flex-direction:column;gap:8px"><label>Test a value λ = <input type="text" id="egTest" value="4" size="5"></label><button id="egGo" class="on">Analyse</button></div></div>
+    <div id="egOut" class="out"></div>
+  </div>
+  <div class="widget">
+    <div class="wt">See it: what a 2×2 matrix does to the unit circle</div>
+    <div class="wd">The circle becomes an ellipse. <span style="color:var(--series-1)">Blue</span>: eigenvector directions (if real), which only stretch. <span style="color:var(--series-2)">Orange</span>: the ellipse's axes σ₁u₁ and σ₂u₂ (the SVD). Area scales by |det A|.</div>
+    <div class="controls">
+      <label>a <input type="range" id="lmA" min="-3" max="3" step="0.1" value="2"><output id="lmAo"></output></label>
+      <label>b <input type="range" id="lmB" min="-3" max="3" step="0.1" value="1"><output id="lmBo"></output></label>
+      <label>c <input type="range" id="lmC" min="-3" max="3" step="0.1" value="1"><output id="lmCo"></output></label>
+      <label>d <input type="range" id="lmD" min="-3" max="3" step="0.1" value="2"><output id="lmDo"></output></label>
+    </div>
+    <div class="grid2"><div id="lmPlot"></div><div><div class="tiles" id="lmTiles"></div><div id="lmTxt" class="steps"></div></div></div>
+  </div>
+  <h3>Cholesky decomposition</h3>
+  <div class="f">SPD A = LLᵀ, with L lower-triangular and a positive diagonal
+l11 = √a11   l21 = a21/l11   l31 = a31/l11
+l22 = √(a22 − l21²)   l32 = (a32 − l31·l21)/l22   l33 = √(a33 − l31² − l32²)
+Use: to sample from N(μ, Σ), factor Σ = LLᵀ, draw z ~ N(0, I), and return μ + Lz</div>
+  <div class="widget">
+    <div class="wt">Solver: Cholesky, step by step</div>
+    <div class="controls"><textarea id="chIn">4 2 2
+2 5 3
+2 3 6</textarea><button id="chGo" class="on">Factor</button></div>
+    <div id="chOut" class="out"></div>
+  </div>
+</section>
+
+<!-- ============================ M5 ============================ -->
+<section id="m5">
+  <h2>M5 · Eigendecomposition &amp; SVD <span class="tag">Lecture 5</span></h2>
+  <div class="eli">Any matrix does three simple things in a row: <b>rotate</b> (Vᵀ), <b>stretch along the axes</b> (Σ), <b>rotate again</b> (U). That's the SVD, and it works for every matrix, square or not. Keep only the biggest stretches and you get the best low-rank approximation, which is the idea behind PCA and compression.</div>
+  <div class="f">Diagonalisable: A = PDP⁻¹ (columns of P are n independent eigenvectors)   ⇒  Aᵏ = PDᵏP⁻¹
+Symmetric: P can be orthogonal, so A = QΛQᵀ
+SVD: A = UΣVᵀ, U (m×m) and V (n×n) orthogonal, Σ m×n with σ₁ ≥ σ₂ ≥ … ≥ σᵣ &gt; 0
+V = eigenvectors of AᵀA     U = eigenvectors of AAᵀ     σᵢ = √λᵢ(AᵀA)
+uᵢ = A vᵢ / σᵢ      (use this so the signs of U and V match; complete U with Gram–Schmidt)
+A = Σᵢ σᵢ uᵢ vᵢᵀ      Â(k) = Σ_{i≤k} σᵢ uᵢ vᵢᵀ      ‖A − Â(k)‖₂ = σ_{k+1}  (Eckart–Young, T1 §4.6)
+spectral norm ‖A‖₂ = max ‖Ax‖/‖x‖ = σ₁        condition number κ = σ_max / σ_min</div>
+  <ul>
+    <li><b>L5 p6</b>: A = [[1,4],[2,3]], P = [[−2,1],[1,1]] → P⁻¹AP = diag(−1, 5).</li>
+    <li><b>L5 p8</b>: A = [[2.5, −1], [−1, 2.5]] → λ² − 5λ + 21/4 = 0 → λ = 3.5 with (1, −1)/√2, and λ = 1.5 with (1, 1)/√2.</li>
+    <li><b>L5 p18</b>: A = [[1,0,1],[−2,1,0]] → σ = √6, 1. V columns: (5,−2,1)/√30, (0,1,2)/√5, (−1,−2,1)/√6. U columns: (1,−2)/√5, (2,1)/√5.</li>
+    <li><b>L5 p30</b>: [[1,2],[3,4]] → σ = 5.465, 0.366, so ‖A‖₂ = 5.465.</li>
+  </ul>
+  <table>
+    <tr><th></th><th>EVD A = PDP⁻¹</th><th>SVD A = UΣVᵀ</th></tr>
+    <tr><td>Exists for</td><td>Square, and only with n independent eigenvectors</td><td><b>Every</b> m×n matrix</td></tr>
+    <tr><td>Basis matrices</td><td>P need not be orthogonal</td><td>U and V are orthonormal</td></tr>
+    <tr><td>Relation between them</td><td>P and P⁻¹ are inverses</td><td>U and V unrelated; domain and codomain can differ in size</td></tr>
+    <tr><td>Diagonal entries</td><td>Can be negative or complex</td><td>Real and ≥ 0</td></tr>
+  </table>
+  <div class="widget">
+    <div class="wt">Solver: SVD by hand (AᵀA route), with rank-k approximation</div>
+    <div class="wd">Any matrix up to 5×5. Shows AᵀA, its eigenvalues, Σ, V, U = AV/σ (completed to an orthonormal basis), and checks the result.</div>
+    <div class="presets" id="svPresets"></div>
+    <div class="controls"><textarea id="svIn">1 0 1
+-2 1 0</textarea><button id="svGo" class="on">Decompose</button></div>
+    <div id="svOut" class="out"></div>
+  </div>
+  <div class="widget">
+    <div class="wt">Power method (Lab 4): find the dominant eigenvalue by repeated multiplication</div>
+    <div class="wd">x<sub>k+1</sub> = Ax<sub>k</sub> / ‖Ax<sub>k</sub>‖. The Rayleigh quotient xᵀAx / xᵀx converges to λ₁. The speed depends on |λ₂/λ₁|.</div>
+    <div class="controls"><textarea id="pmIn" style="height:70px">2 1
+1 3</textarea><label>Iterations <input type="number" id="pmK" value="8" min="1" max="40"></label><button id="pmGo" class="on">Run</button></div>
+    <div id="pmOut" class="out"></div>
+  </div>
+</section>
+
+<!-- ============================ M6 ============================ -->
+<section id="m6">
+  <h2>M6 · Differentiation <span class="tag">Lecture 6</span></h2>
+  <div class="eli">A derivative is the slope: how fast f changes when you nudge x. With many inputs you nudge one at a time (a <b>partial</b> derivative) and stack the slopes into the <b>gradient</b>, which points uphill. A <b>Taylor polynomial</b> pretends f is a polynomial near a point, matching its value, slope, curvature and so on.</div>
+  <div class="f">f′(x) = lim_{h→0} (f(x + h) − f(x))/h         (xⁿ)′ = n xⁿ⁻¹
+Product (fg)′ = f′g + fg′    Quotient (f/g)′ = (f′g − fg′)/g²    Chain (g∘f)′ = g′(f(x))·f′(x)
+Taylor: Tₙ(x) = Σ_{k=0}^{n} f⁽ᵏ⁾(x₀)/k! · (x − x₀)ᵏ   (Maclaurin when x₀ = 0; exact for polynomials of degree ≤ n)
+Gradient (ROW vector in T1): ∇f = [∂f/∂x1, …, ∂f/∂xn] ∈ ℝ^{1×n}
+Chain: df/dt = Σᵢ (∂f/∂xᵢ)(dxᵢ/dt);   df/d(s, t) = (∂f/∂x) · (∂x/∂(s, t))
+Jacobian of f: ℝⁿ → ℝᵐ is m×n with Jᵢⱼ = ∂fᵢ/∂xⱼ;    d(Ax)/dx = A</div>
+  <ul>
+    <li>(2x + 1)⁴ → 8(2x + 1)³.</li>
+    <li>f = (x + 2y³)² → ∂f/∂x = 2(x + 2y³), ∂f/∂y = 12y²(x + 2y³).</li>
+    <li>f = x1²x2 + x1x2³ → ∇f = [2x1x2 + x2³, x1² + 3x1x2²].</li>
+    <li>f = x1² + 2x2 with x1 = sin t, x2 = cos t → df/dt = 2 sin t (cos t − 1).</li>
+    <li>h = exp(x1x2²) with x = (t cos t, t sin t) → exp(x1x2²)·[x2²(cos t − t sin t) + 2x1x2(sin t + t cos t)].</li>
+    <li>x⁴ at x₀ = 1: derivatives 1, 4, 12, 24, 24 → T = 1 + 4(x−1) + <b>6</b>(x−1)² + <b>4</b>(x−1)³ + (x−1)⁴. The slide forgot the k!.</li>
+  </ul>
+  <div class="widget">
+    <div class="wt">See it: Taylor polynomials hugging a function</div>
+    <div class="wd">Raise the degree and watch the approximation get good over a wider range around x₀.</div>
+    <div class="controls">
+      <label>f(x) <select id="tyF"><option value="sc">sin x + cos x</option><option value="exp">eˣ</option><option value="ln">ln(1 + x)</option><option value="x4">x⁴</option><option value="sin">sin x</option></select></label>
+      <label>x₀ <input type="range" id="tyX0" min="-2" max="2" step="0.1" value="0"><output id="tyX0o"></output></label>
+      <label>degree n <input type="range" id="tyN" min="0" max="10" step="1" value="3"><output id="tyNo"></output></label>
+    </div>
+    <div id="tyPlot"></div>
+    <div id="tyTxt" class="steps"></div>
+  </div>
+</section>
+
+<!-- ============================ S7-8 ============================ -->
+<section id="m7">
+  <h2>Sessions 7–8 · Matrix gradients, backprop, Hessian, multivariate Taylor <span class="tag">not from slides · T1 §5.4–5.8, §7.1</span></h2>
+  <div class="warn">The decks for these sessions aren't in the folder. This section comes from the textbook, now <b>checked against the 13 and 20 Dec recordings</b> (<span title="not included online">lecture analysis</span>). The professor taught the 2-variable D test ("tree diagram") only; the eigenvalue and 3-variable tests below are extras.</div>
+  <div class="f">∂(aᵀx)/∂x = aᵀ      ∂(Ax)/∂x = A      ∂(xᵀAx)/∂x = xᵀ(A + Aᵀ)  (= 2xᵀA if A is symmetric)
+∂‖x‖²/∂x = 2xᵀ        ∂‖Ax − b‖²/∂x = 2(Ax − b)ᵀA   → setting it to 0 gives the normal equations AᵀAx = Aᵀb
+Gradient of f ∈ ℝᵐ w.r.t. X ∈ ℝ^{p×q} has shape m×p×q (a tensor); flatten X if stuck
+Hessian Hᵢⱼ = ∂²f/∂xᵢ∂xⱼ (symmetric)      f convex ⇔ H ⪰ 0 everywhere
+2nd-order Taylor: f(x₀ + δ) ≈ f(x₀) + ∇f(x₀)δ + ½ δᵀH(x₀)δ   (the 1st-order part is the linearisation)
+2 variables (as taught 20 Dec): f(a,b) + f_x(x−a) + f_y(y−b) + ½[f_xx(x−a)² + 2f_xy(x−a)(y−b) + f_yy(y−b)²]
+From 13 Dec: gradient is a ROW vector;  ∂(aᵀXb)/∂X = abᵀ;  ∂/∂s (x−As)ᵀW(x−As) = −2(x−As)ᵀWA
+Critical point: ∇f = 0. H has all eigenvalues &gt; 0 ⇒ min; all &lt; 0 ⇒ max; mixed ⇒ saddle
+2 variables: D = f_xx·f_yy − f_xy²;  D &gt; 0 and f_xx &gt; 0 ⇒ min;  D &gt; 0 and f_xx &lt; 0 ⇒ max;  D &lt; 0 ⇒ saddle;  D = 0 ⇒ test fails</div>
+  <div class="eli"><b>Backprop</b> is just the chain rule run backwards through a computation graph. The forward pass stores every intermediate value. The backward pass multiplies local derivatives from the output toward the inputs. It is cheap when there are many inputs and one output (a loss).
+  T1 example: f = √(x² + eˣ²) + cos(x² + eˣ²). With a = x², b = eᵃ, c = a + b: ∂f/∂c = 1/(2√c) − sin c, ∂c/∂a = 1 + eᵃ, ∂a/∂x = 2x.</div>
+  <div class="widget">
+    <div class="wt">Solver: critical point of a quadratic f(x, y) = ax² + bxy + cy² + dx + ey</div>
+    <div class="wd">The default f = x² + xy + y² − 3x has a minimum at (2, −1). Try b = 3 for a saddle.</div>
+    <div class="controls">
+      <label>a <input type="number" id="hsA" value="1" step="0.5"></label><label>b <input type="number" id="hsB" value="1" step="0.5"></label><label>c <input type="number" id="hsC" value="1" step="0.5"></label><label>d <input type="number" id="hsD" value="-3" step="0.5"></label><label>e <input type="number" id="hsE" value="0" step="0.5"></label><button id="hsGo" class="on">Classify</button>
+    </div>
+    <div class="grid2"><div id="hsPlot"></div><div id="hsOut" class="steps"></div></div>
+  </div>
+  <h3 id="maxmin">Unconstrained max/min: the method card</h3>
+  <div class="exam">This is where the mid-sem syllabus ends (Q7, 6 marks). <b>1.</b> ∇f = 0 → <b>2.</b> solve for <b>all</b> critical points (factor; x² = 4 gives ±2) → <b>3.</b> Hessian at each point → <b>4.</b> classify. 2 variables: D = f_xx f_yy − f_xy² (D &gt; 0, f_xx &gt; 0 min; D &gt; 0, f_xx &lt; 0 max; D &lt; 0 saddle; <b>D = 0 inconclusive</b>). Any n: eigenvalues of H all &gt; 0 min, all &lt; 0 max, mixed saddle, a zero → inconclusive. Write a table: point | H | D or λ's | type | f.</div>
+  <p><b>Example 1 — several critical points:</b> f = x³ − 12x + y³ − 3y. ∇f = (3x² − 12, 3y² − 3) = 0 → x = ±2, y = ±1. H = [[6x, 0], [0, 6y]].</p>
+  <table>
+    <tr><th>Point</th><th>H</th><th class="num">D</th><th>Type</th><th class="num">f</th></tr>
+    <tr><td>(2, 1)</td><td>[[12,0],[0,6]]</td><td class="num">72 (f_xx &gt; 0)</td><td>local min</td><td class="num">−18</td></tr>
+    <tr><td>(−2, −1)</td><td>[[−12,0],[0,−6]]</td><td class="num">72 (f_xx &lt; 0)</td><td>local max</td><td class="num">18</td></tr>
+    <tr><td>(2, −1)</td><td>[[12,0],[0,−6]]</td><td class="num">−72</td><td>saddle</td><td class="num">−14</td></tr>
+    <tr><td>(−2, 1)</td><td>[[−12,0],[0,6]]</td><td class="num">−72</td><td>saddle</td><td class="num">14</td></tr>
+  </table>
+  <p><b>Example 2 — three variables:</b> f = x² + y² + z² − xy − yz − 2x + 2z. ∇f = (2x − y − 2, −x + 2y − z, −y + 2z + 2) = 0. From the first, y = 2x − 2; from the third, z = x − 2; the second becomes 2x − 2 = 0 → <b>(1, 0, −1)</b>, f = −2. H = [[2,−1,0],[−1,2,−1],[0,−1,2]]: leading minors 2, 3, 4 all &gt; 0 → PD → <b>minimum</b> (global, since f is quadratic). Eigenvalues: λ³ − 6λ² + 10λ − 4 = (λ − 2)(λ² − 4λ + 2) → 2, 2 ± √2, all &gt; 0 ✓. Load the "Hessian, 3-var example" preset in the <a href="#m4">eigen solver</a> to check.</p>
+  <p><b>Example 3 — D = 0:</b> x⁴ + y², −x⁴ + y² and x³ + y² all have H = [[0,0],[0,2]] at (0,0), so D = 0. They are a <b>min</b> (f ≥ 0), a <b>saddle</b> (−x⁴ &lt; 0 on the x-axis, y² &gt; 0 on the y-axis) and <b>neither</b> (x³ changes sign). Write "test inconclusive", then argue along the axes.</p>
+  <div class="eli"><b>MFML → ML/DNN</b> (full table: <span title="not included online">MidSem_Master_Plan.md §2</span>). Gradient descent is <b>w ← w − η∇f</b>, a step downhill. <b>The chain rule is backprop.</b> Hessian PD ⇒ convex ⇒ one global minimum, which is why "MSE has one global minimum" for linear regression. <b>Saddle points</b> (gradient 0, mixed-sign Hessian eigenvalues, like (2, −1) above) are what slows training in deep nets.</div>
+  <h3>Lab topics in the mid-sem range</h3>
+  <ul>
+    <li><b>Condition number</b> κ(A) = σ_max/σ_min. A large κ means tiny changes in b cause huge changes in the solution of Ax = b (Lab 1).</li>
+    <li><b>Aᵏ via EVD</b> = PDᵏP⁻¹, versus repeated multiplication (Lab 3).</li>
+    <li><b>Power method</b> for the dominant eigenvalue (Lab 4); see the widget in M5.</li>
+    <li><b>SVD via eig</b> = the AᵀA route (Lab 5).</li>
+  </ul>
+</section>
+
+<!-- ============================ WEBINAR ============================ -->
+<section id="webinar">
+  <h2>Webinar 2 · solved problems <span class="tag">exam-style, with marks</span></h2>
+  <details open><summary><b>Gram–Schmidt</b>: v1 = (1,−1,1), v2 = (−2,−1,1), v3 = (2,2,3)</summary>
+    <p>v1·v2 = 0, so u2 = v2. v3·u1 = 3 (÷ 3 = 1) and v3·u2 = −3 (÷ 6 = −½), so u3 = v3 − u1 + ½u2 = (0, 5/2, 5/2).
+    Then e1 = (1,−1,1)/√3, e2 = (−2,−1,1)/√6, e3 = (0,1,1)/√2. <button class="mini" data-gs="1 -1 1;-2 -1 1;2 2 3">Open in solver</button></p></details>
+  <details><summary><b>Diagonalisable?</b> A = [[1,0,0,0],[1,−1,0,0],[1,0,−2,0],[0,−1,0,2]]</summary>
+    <p>A is lower-triangular, so its eigenvalues are the diagonal: 1, −1, −2, 2. They're distinct, so there are 4 independent eigenvectors and A is diagonalisable with D = diag(1, −1, −2, 2). <button class="mini" data-eg="1 0 0 0;1 -1 0 0;1 0 -2 0;0 -1 0 2">Open in solver</button></p></details>
+  <details><summary><b>Q5 SVD</b> of [[−3,1],[6,−2],[6,−2]] (rank 1)</summary>
+    <p>AᵀA = [[81,−27],[−27,9]], tr = 90, det = 0 → λ = 90, 0. σ1 = √90, v1 = (−3,1)/√10, v2 = (1,3)/√10. u1 = Av1/√90 = (1,−2,−2)/3.
+    u2 and u3 are any orthonormal pair ⊥ u1: solve 10x − 20y − 20z = 0 → w = k1(2,1,0) + k2(2,0,1). Gram–Schmidt gives (2,1,0)/√5 and (2,−4,5)/√45. Σ = [[√90,0],[0,0],[0,0]]. <button class="mini" data-sv="-3 1;6 -2;6 -2">Open in solver</button></p></details>
+  <details><summary><b>Problem 1A</b> (4 marks): maximum of xᵀAx with ‖x‖ = 1, A = [[1,3],[5,2]]</summary>
+    <p>Only the symmetric part matters: xᵀAx = xᵀBx with B = (A + Aᵀ)/2 = [[1,4],[4,2]].
+    Write x = p·e1 + q·e2 in B's orthonormal eigenbasis, with p² + q² = 1. Then xᵀBx = p²λ1 + q²λ2 ≤ λ_max.
+    λ = (3 ± √65)/2, so the max is <b>(3 + √65)/2 ≈ 5.53</b>, reached at the top eigenvector. The optimistic student is right, and no calculus is needed. <button class="mini" data-eg="1 4;4 2">Open B in solver</button></p></details>
+  <details><summary><b>Problem 1B</b> (3 + 1 marks): is λ = 4 an eigenvalue of [[3,0,−1],[2,3,1],[−3,4,5]]?</summary>
+    <p>Row-reduce A − 4I = [[−1,0,−1],[2,−1,1],[−3,4,1]]. A zero row appears, so rank 2 &lt; 3 and yes, 4 is an eigenvalue. The eigenvector is (−1, −1, 1)t.
+    The bonus mark is for <i>not</i> computing all the eigenvalues: just show rank(A − 4I) &lt; 3, or det(A − 4I) = 0. <button class="mini" data-eg="3 0 -1;2 3 1;-3 4 5">Open in solver</button></p></details>
+  <details><summary><b>Problem 2</b>: characteristic equation of cA from that of A</summary>
+    <p>det(cA − λI) = cⁿ det(A − (λ/c)I). If A's characteristic equation is μⁿ + a_{n−1}μ^{n−1} + … + a₀ = 0, substitute μ = λ/c and multiply by cⁿ:
+    λⁿ + c·a_{n−1}λ^{n−1} + c²·a_{n−2}λ^{n−2} + … + cⁿa₀ = 0. So <b>multiply aₖ by c^{n−k}</b>; the entries of A aren't needed. The eigenvalues of cA are cλᵢ.</p></details>
+  <details><summary><b>Problem 3A</b> (6 marks): A = [[1,0,a],[0,2,0],[a,0,b]], eigenvalues 2, 2, −1, e3 = (1, 0, −√2)</summary>
+    <p>(a) trace: 1 + 2 + b = 2 + 2 − 1 ⇒ <b>b = 0</b>.
+    (b) A is symmetric, so GM = AM: λ = 2 has GM 2, λ = −1 has GM 1.
+    (c) The λ = 2 eigenvectors lie in the plane ⊥ e3: e1 = (0,1,0) and e2 = (√2, 0, 1).
+    (d) A = QΛQᵀ with Q = [(0,1,0) | (√2,0,1)/√3 | (1,0,−√2)/√3] and Λ = diag(2, 2, −1).
+    (e) Multiply out entry (1,3) ⇒ <b>a = √2</b>. Check: the eigenvalues of [[1,0,√2],[0,2,0],[√2,0,0]] are 2, 2, −1. <button class="mini" data-eg="1 0 1.41421356;0 2 0;1.41421356 0 0">Open (a ≈ √2)</button></p></details>
+  <details><summary><b>Problem 3B</b>: partial SVD of [[3,2,2],[2,3,−2]] with σ1 = 5</summary>
+    <p>Match entry (1,1) of UΣVᵀ: 5/2 + λ2/(√2·√18) = 3 ⇒ λ2/6 = ½ ⇒ <b>σ2 = λ2 = 3</b>.
+    U = [[1/√2, 1/√2], [1/√2, e22]] must be orthogonal ⇒ <b>e22 = −1/√2</b>. (The slide's answer of +1/√2 is a typo; its own U shows −1/√2.) <button class="mini" data-sv="3 2 2;2 3 -2">Open in solver</button></p></details>
+  <details><summary><b>Problem 4</b> (8 marks): SVD of [[2,1],[1,0],[0,1]]</summary>
+    <p>AAᵀ = [[5,2,1],[2,1,0],[1,0,1]] has λ = 6, 1, 0 → u1 = (5,2,1)/√30, u2 = (0,−1,2)/√5, u3 = (−1,2,1)/√6.
+    vᵢ = Aᵀuᵢ/σᵢ → v1 = (2,1)/√5, v2 = (−1,2)/√5. Σ = [[√6,0],[0,1],[0,0]]. <b>Spectral norm = √6.</b>
+    Notice that AAᵀ here equals AᵀA in L5's example. <button class="mini" data-sv="2 1;1 0;0 1">Open in solver</button></p></details>
+</section>
+
+<!-- ============================ ASSIGNMENT ============================ -->
+<section id="assign">
+<h2>Assignment 1 · step-by-step solutions <span class="tag">10% · handwritten</span></h2>
+<div class="warn">These are full worked solutions for checking your own work. The assignment must be <b>handwritten and done individually</b>, so write it out yourself in your own words, with every row operation shown. Submit one PDF named <code>BITSID-MFML1.pdf</code> on Taxila (no email). The deadline isn't in the PDF text, so check Taxila.</div><details open><summary><b>Q1 (3 marks) — inverse of the modified I₁₀₀</b></summary><p><button class="mini" data-rr="0 0 0 2 0;0 1 0 0 0;0 0 1 0 0;3 0 0 0 0;0 0 0 0 1" data-mode="inv">Try the 5×5 analogue in the inverse solver</button></p><p><b>Setup.</b> A is I₁₀₀ with two rows changed:</p>
+<ul><li>row 1 = (0, …, 0, p₇₉, 0, …, 0) = p₇₉·e₇₉ᵀ (only entry 79 is non-zero),</li><li>row 79 = (q₁, 0, …, 0) = q₁·e₁ᵀ (only entry 1 is non-zero),</li><li>every other row i is eᵢᵀ, as in the identity.</li></ul>
+<p><b>Fastest method: Gauss–Jordan on [A | I], which needs only 3 elementary operations.</b></p>
+<p>Only rows 1 and 79 differ from the identity, so only they need work:</p>
+<table><tr><th>Step</th><th>Operation</th><th>Row 1 of [A | I]</th><th>Row 79 of [A | I]</th></tr><tr><td>start</td><td>—</td><td>[ p₇₉·e₇₉ᵀ | e₁ᵀ ]</td><td>[ q₁·e₁ᵀ | e₇₉ᵀ ]</td></tr><tr><td>1</td><td>R1 ↔ R79</td><td>[ q₁·e₁ᵀ | e₇₉ᵀ ]</td><td>[ p₇₉·e₇₉ᵀ | e₁ᵀ ]</td></tr><tr><td>2</td><td>R1 ← R1 ÷ q₁ (allowed since q₁ ≠ 0)</td><td>[ e₁ᵀ | (1/q₁)·e₇₉ᵀ ]</td><td>unchanged</td></tr><tr><td>3</td><td>R79 ← R79 ÷ p₇₉ (allowed since p₇₉ ≠ 0)</td><td>unchanged</td><td>[ e₇₉ᵀ | (1/p₇₉)·e₁ᵀ ]</td></tr></table>
+<p>The left block is now I₁₀₀, so the right block is A⁻¹:</p>
+<p><b>A⁻¹ = I₁₀₀ with row 1 replaced by (1/q₁)·e₇₉ᵀ and row 79 replaced by (1/p₇₉)·e₁ᵀ.</b></p>
+<p>In entries: (A⁻¹)₁,₇₉ = 1/q₁, (A⁻¹)₇₉,₁ = 1/p₇₉, (A⁻¹)ᵢᵢ = 1 for i ≠ 1, 79, and every other entry is 0.</p>
+<p><b>Why it works (justification).</b></p>
+<ol><li>Each row operation is multiplication on the left by an elementary matrix: E₁ = the permutation P that swaps rows 1 and 79, E₂ = diag(1/q₁ in position 1), E₃ = diag(1/p₇₉ in position 79).</li><li>E₃E₂E₁A = I, so A⁻¹ = E₃E₂E₁. Applying the same operations to I builds exactly this product.</li><li>Equivalently, A = D·P, where P is the 1↔79 permutation and D = diag(p₇₉ at position 1, q₁ at position 79, 1 elsewhere). Then A⁻¹ = P⁻¹D⁻¹ = P·D⁻¹, because a permutation is its own inverse (P⁻¹ = Pᵀ = P here) and a diagonal matrix is inverted entry by entry.</li><li>The method costs a constant amount of work, against O(n³) for full elimination on a 100×100 matrix.</li></ol>
+<p><b>Check: AA⁻¹ = I.</b></p>
+<ul><li>Row 1 of A is p₇₉·e₇₉ᵀ, so row 1 of AA⁻¹ = p₇₉·(row 79 of A⁻¹) = p₇₉·(1/p₇₉)·e₁ᵀ = e₁ᵀ ✓.</li><li>Row 79 of A is q₁·e₁ᵀ, so row 79 of AA⁻¹ = q₁·(row 1 of A⁻¹) = q₁·(1/q₁)·e₇₉ᵀ = e₇₉ᵀ ✓.</li><li>Every other row i of A is eᵢᵀ, so row i of AA⁻¹ = row i of A⁻¹ = eᵢᵀ ✓.</li></ul>
+<p>(Small version to try in the solver: the 5×5 analogue, with 2 at position (1,4) and 3 at (4,1), has inverse entries 1/3 at (1,4) and 1/2 at (4,1).)</p></details>
+<details open><summary><b>Q2 (3.5 marks) — v1 = (1,0,1,2), v2 = (0,1,1,−1), v3 = (1,1,2,1), v4 = (1,−1,0,1)</b></summary><p><button class="mini" data-rr="1 0 1 1 | 1;0 1 1 -1 | 2;1 1 2 0 | 3;2 -1 1 1 | 2" data-mode="span">Check (a)–(c) in the span solver</button></p><p><b>(a) Independent? (1.5 M)</b> Solve c₁v1 + c₂v2 + c₃v3 + c₄v4 = 0. Put the vectors as columns and row-reduce:</p>
+<div class="f">      v1 v2 v3 v4
+    [ 1  0  1  1 ]
+    [ 0  1  1 −1 ]
+    [ 1  1  2  0 ]
+    [ 2 −1  1  1 ]
+
+R3 ← R3 − R1,  R4 ← R4 − 2R1      [ 1  0  1  1 ]
+                                   [ 0  1  1 −1 ]
+                                   [ 0  1  1 −1 ]
+                                   [ 0 −1 −1 −1 ]
+
+R3 ← R3 − R2,  R4 ← R4 + R2       [ 1  0  1  1 ]
+                                   [ 0  1  1 −1 ]
+                                   [ 0  0  0  0 ]
+                                   [ 0  0  0 −2 ]
+
+R3 ↔ R4                            [ 1  0  1  1 ]
+                                   [ 0  1  1 −1 ]
+                                   [ 0  0  0 −2 ]   ← row-echelon form
+                                   [ 0  0  0  0 ]</div>
+<p>The pivots are in columns 1, 2 and 4. <b>Column 3 has no pivot, so c₃ is free and the vectors are linearly dependent.</b></p>
+<p>To find the relation, back-substitute with c₃ = t:</p>
+<ul><li>Row 3: −2c₄ = 0 ⇒ c₄ = 0.</li><li>Row 2: c₂ + c₃ − c₄ = 0 ⇒ c₂ = −t.</li><li>Row 1: c₁ + c₃ + c₄ = 0 ⇒ c₁ = −t.</li></ul>
+<p>With t = 1: (c₁, c₂, c₃, c₄) = (−1, −1, 1, 0), so <b>−v1 − v2 + v3 = 0, i.e. v3 = v1 + v2</b>.</p>
+<p>Check: (1,0,1,2) + (0,1,1,−1) = (1,1,2,1) = v3 ✓.</p>
+<p><b>(b) Basis of U (0.5 M).</b> The original vectors in the pivot columns form a basis: <b>{v1, v2, v4}, so dim U = 3</b>. Dropping v3 loses nothing, because v3 = v1 + v2.</p>
+<p><b>(c) Is b = (1,2,3,2) in U? (1.5 M)</b> Solve a·v1 + b₂·v2 + c·v4 = b. Row-reduce [v1 v2 v4 | b]:</p>
+<div class="f">    [ 1  0  1 | 1 ]
+    [ 0  1 −1 | 2 ]
+    [ 1  1  0 | 3 ]
+    [ 2 −1  1 | 2 ]
+
+R3 ← R3 − R1,  R4 ← R4 − 2R1      [ 1  0  1 | 1 ]
+                                   [ 0  1 −1 | 2 ]
+                                   [ 0  1 −1 | 2 ]
+                                   [ 0 −1 −1 | 0 ]
+
+R3 ← R3 − R2,  R4 ← R4 + R2       [ 1  0  1 | 1 ]
+                                   [ 0  1 −1 | 2 ]
+                                   [ 0  0  0 | 0 ]
+                                   [ 0  0 −2 | 2 ]
+
+R3 ↔ R4                            [ 1  0  1 | 1 ]
+                                   [ 0  1 −1 | 2 ]
+                                   [ 0  0 −2 | 2 ]
+                                   [ 0  0  0 | 0 ]   ← no row reads 0 = non-zero, so the system is consistent</div>
+<p>The system is consistent, so <b>b ∈ U</b>. Back-substitute:</p>
+<ul><li>Row 3: −2c = 2 ⇒ c = −1.</li><li>Row 2: b₂ − c = 2 ⇒ b₂ = 1.</li><li>Row 1: a + c = 1 ⇒ a = 2.</li></ul>
+<p><b>b = 2v1 + v2 − v4.</b></p>
+<p>Check: 2(1,0,1,2) + (0,1,1,−1) − (1,−1,0,1) = (2+0−1, 0+1+1, 2+1−0, 4−1−1) = (1, 2, 3, 2) ✓.</p>
+<p>The coefficients are unique because {v1, v2, v4} is a basis.</p></details>
+<details open><summary><b>Q3 (3.5 marks) — 5 measurements, 4 ingredients</b></summary><p><button class="mini" data-rr="1 1 1 1 | 10;2 -1 1 3 | 18;1 2 -1 1 | 5;3 1 2 -1 | 9;2 3 1 2 | 18" data-mode="solve">Check in the row-reduction solver</button></p><p><b>(a) Unique? Find x. (2.5 M)</b> Row-reduce the augmented matrix [A | b]:</p>
+<div class="f">    [ 1  1  1  1 | 10 ]
+    [ 2 −1  1  3 | 18 ]
+    [ 1  2 −1  1 |  5 ]
+    [ 3  1  2 −1 |  9 ]
+    [ 2  3  1  2 | 18 ]
+
+Step 1 (clear column 1):  R2 ← R2 − 2R1,  R3 ← R3 − R1,  R4 ← R4 − 3R1,  R5 ← R5 − 2R1
+    [ 1  1  1  1 |  10 ]
+    [ 0 −3 −1  1 |  −2 ]
+    [ 0  1 −2  0 |  −5 ]
+    [ 0 −2 −1 −4 | −21 ]
+    [ 0  1 −1  0 |  −2 ]
+
+Step 2 (pivot 1 in column 2):  R2 ↔ R3,  then  R3 ← R3 + 3R2,  R4 ← R4 + 2R2,  R5 ← R5 − R2
+    [ 1  1  1  1 |  10 ]
+    [ 0  1 −2  0 |  −5 ]
+    [ 0  0 −7  1 | −17 ]
+    [ 0  0 −5 −4 | −31 ]
+    [ 0  0  1  0 |   3 ]
+
+Step 3 (pivot 1 in column 3):  R3 ↔ R5,  then  R4 ← R4 + 5R3,  R5 ← R5 + 7R3
+    [ 1  1  1  1 |  10 ]
+    [ 0  1 −2  0 |  −5 ]
+    [ 0  0  1  0 |   3 ]
+    [ 0  0  0 −4 | −16 ]
+    [ 0  0  0  1 |   4 ]
+
+Step 4:  R5 ← R5 + ¼R4
+    [ 1  1  1  1 |  10 ]
+    [ 0  1 −2  0 |  −5 ]
+    [ 0  0  1  0 |   3 ]
+    [ 0  0  0 −4 | −16 ]
+    [ 0  0  0  0 |   0 ]   ← row-echelon form</div>
+<p><b>Conclusion.</b> There are 4 pivots, so rank A = 4. The last row is 0 = 0, so rank [A | b] = 4 as well and the system is consistent. Since rank = 4 = the number of unknowns, there are no free variables and <b>the five measurements determine the quantities uniquely</b>. (One measurement is redundant: it is a combination of the other four.)</p>
+<p>Back-substitute:</p>
+<ul><li>−4x₄ = −16 ⇒ <b>x₄ = 4</b></li><li>x₃ = <b>3</b></li><li>x₂ − 2x₃ = −5 ⇒ <b>x₂ = 1</b></li><li>x₁ + x₂ + x₃ + x₄ = 10 ⇒ <b>x₁ = 2</b></li></ul>
+<p><b>x = (2, 1, 3, 4).</b> Check every equation: 2+1+3+4 = 10 ✓; 4−1+3+12 = 18 ✓; 2+2−3+4 = 5 ✓; 6+1+6−4 = 9 ✓; 4+3+3+8 = 18 ✓.</p>
+<p><b>(b) Columns 2 and 4 were interchanged (1 M).</b> Let P be the 4×4 permutation matrix that swaps coordinates 2 and 4. Swapping columns 2 and 4 of A gives the corrected matrix A_c = AP. Then:</p>
+<ol><li>The corrected system is A_c y = b, i.e. A(Py) = b.</li><li>From (a), the unique solution of Az = b is z = (2, 1, 3, 4). So Py = (2, 1, 3, 4).</li><li>P is its own inverse, so y = P(2, 1, 3, 4) = (2, 4, 3, 1).</li></ol>
+<p><b>Corrected solution: (x₁, x₂, x₃, x₄) = (2, 4, 3, 1).</b> In words: swapping two columns only swaps which unknown multiplies which column, so the values of x₂ and x₄ trade places. Rank and uniqueness don't change (column swaps preserve rank), so no new elimination is needed.</p></details>
+</section>
+
+<!-- ============================ PAST PAPERS ============================ -->
+<section id="papers">
+<h2>Past papers · solved step by step <span class="tag">2025-26 Sem 2: EC2 mid-sem ×2, EC3 comprehensive ×2</span></h2>
+<p>Every answer below was checked with sympy. Each solution follows the same layout you should use in the exam: <b>what to do → the working → the answer</b>.</p><h3>General method cards (use these on any paper)</h3><table><tr><th>Question says</th><th>Steps</th></tr><tr><td>"Reduce [A | b] to REF, unique/infinite/none?"</td><td>1. Write [A | b]. 2. Use row 1 to clear column 1 below it (write each op, e.g. <code>R2 ← R2 − 2R1</code>). 3. Use row 2 to clear column 2 below it. 4. Read the last rows: <code>0 … 0 | c≠0</code> → none; pivots in every column → unique; otherwise free variables → infinite. 5. Back-substitute from the bottom.</td></tr><tr><td>"General solution = particular + direction"</td><td>1. REF. 2. Free variable = t. 3. Express pivot variables in t. 4. Split x into the part without t (x_p) and the coefficient of t (d). 5. Check A·x_p = b and A·d = 0.</td></tr><tr><td>"Linearly independent?"</td><td>Put the vectors as <b>columns</b>, row-reduce. Every column has a pivot → independent. A free column → dependent; read the relation from the RREF.</td></tr><tr><td>"x's are combinations of independent b's"</td><td>Write each xⱼ's coefficient vector λⱼ as a column. x's independent ⇔ λ's independent ⇔ rank = number of x's.</td></tr><tr><td>"Is W a subspace?"</td><td>Show three things: 0 ∈ W; u, v ∈ W ⇒ u + v ∈ W; u ∈ W ⇒ cu ∈ W. For a span: write u = a·u1 + b·u2 and show the sum/scalar multiple is again of that form.</td></tr><tr><td>"Eigenvalues and eigenspace basis"</td><td>1. det(A − λI) = 0 (triangular → diagonal entries). 2. For each λ, row-reduce A − λI and solve (A − λI)x = 0. 3. The free variables give the basis vectors. 4. AM = root count, GM = number of basis vectors.</td></tr><tr><td>"Angle/distance in ⟨x, y⟩ = xᵀAy"</td><td>Compute three numbers: ⟨x1,x2⟩, ⟨x1,x1⟩, ⟨x2,x2⟩. cos θ = ⟨x1,x2⟩/√(⟨x1,x1⟩⟨x2,x2⟩). Distance = √⟨x1 − x2, x1 − x2⟩.</td></tr><tr><td>"Chain rule through intermediate variables"</td><td>1. Outer partials ∂f/∂a, ∂f/∂b. 2. Inner partials ∂a/∂xᵢ, ∂b/∂xᵢ. 3. ∂f/∂xᵢ = (∂f/∂a)(∂a/∂xᵢ) + (∂f/∂b)(∂b/∂xᵢ). 4. Substitute a, b back and evaluate.</td></tr><tr><td>"Critical points, classify, Taylor"</td><td>1. ∇f = 0, solve. 2. H = [[f_xx, f_xy], [f_xy, f_yy]]. 3. At each point D = f_xx f_yy − f_xy²: D &lt; 0 saddle; D &gt; 0 and f_xx &gt; 0 min; D &gt; 0 and f_xx &lt; 0 max. 4. Taylor at p: f(p) + ∇f(p)·(Δx, Δy) + ½[f_xx Δx² + 2f_xy ΔxΔy + f_yy Δy²], with Δx = x − p₁, Δy = y − p₂.</td></tr></table><h3>Mid-sem EC2 Set 1 (20 Jun 2026, closed book, 30 marks)</h3><details><summary><b>Q1 (4 M). A = [[1,2,−1],[2,5,−1],[−1,1,3]], b = (4, 9, 3).</b></summary><p><button class="mini" data-rr="1 2 -1 | 4;2 5 -1 | 9;-1 1 3 | 3" data-mode="solve">Open in solver</button></p><div class="f">[ 1  2 −1 | 4 ]
+[ 2  5 −1 | 9 ]      R2 ← R2 − 2R1      [ 1  2 −1 | 4 ]
+[−1  1  3 | 3 ]      R3 ← R3 + R1   →  [ 0  1  1 | 1 ]
+                                         [ 0  3  2 | 7 ]
+                     R3 ← R3 − 3R2  →  [ 1  2 −1 |  4 ]
+                                         [ 0  1  1 |  1 ]
+                                         [ 0  0 −1 |  4 ]   ← REF</div>
+<p>(b) 3 pivots in 3 columns, rank A = rank [A|b] = 3 ⇒ <b>unique solution</b>. Back-substitute:</p>
+<p>−x3 = 4 ⇒ <b>x3 = −4</b>; x2 + x3 = 1 ⇒ <b>x2 = 5</b>; x1 + 2(5) − (−4) = 4 ⇒ <b>x1 = −10</b>.</p>
+<p><b>x = (−10, 5, −4)</b>. Check row 3: −(−10) + 5 + 3(−4) = 3 ✓.</p></details>
+<details><summary><b>Q2 (4 M). A = [[1,2,3],[2,5,7],[1,3,4]], b = (6, 15, 9).</b></summary><p><button class="mini" data-rr="1 2 3 | 6;2 5 7 | 15;1 3 4 | 9" data-mode="solve">Open in solver</button></p><div class="f">R2 ← R2 − 2R1, R3 ← R3 − R1:   [1 2 3 | 6] [0 1 1 | 3] [0 1 1 | 3]
+R3 ← R3 − R2:                   [1 2 3 | 6] [0 1 1 | 3] [0 0 0 | 0]   ← REF</div>
+<p>rank A = 2, rank [A|b] = 2 (the zero row has 0 on the right) ⇒ consistent; 2 &lt; 3 unknowns ⇒ <b>infinitely many</b>.</p>
+<p>Free variable x3 = t: x2 = 3 − t; x1 = 6 − 2(3 − t) − 3t = −t.</p>
+<p><b>x = (0, 3, 0) + t(−1, −1, 1)</b>, t ∈ ℝ. Check: A(0,3,0) = (6,15,9) ✓, A(−1,−1,1) = 0 ✓.</p></details>
+<details><summary><b>Q3 (4 M). u1 = (1,0,1,0), u2 = (0,1,0,1), u3 = (1,1,1,1).</b></summary><p><button class="mini" data-rr="1 0 1;0 1 1;1 0 1;0 1 1" data-mode="span">Open in solver</button></p><p>(a) u1 + u2 = (1,1,1,1) = u3, so <b>u1 + u2 − u3 = 0</b> is a non-trivial combination ⇒ dependent.</p>
+<p>(b)(i) W = span{u1, u2} = {a·u1 + b·u2}.</p>
+<ul><li>0 = 0·u1 + 0·u2 ∈ W, so W ≠ ∅.</li><li>(a1u1 + b1u2) + (a2u1 + b2u2) = (a1 + a2)u1 + (b1 + b2)u2 ∈ W.</li><li>c(au1 + bu2) = (ca)u1 + (cb)u2 ∈ W.</li></ul>
+<p>So W is closed under + and scalar ·, hence a subspace of ℝ⁴.</p>
+<p>(ii) u1, u2 are independent: a·u1 + b·u2 = (a, b, a, b) = 0 forces a = b = 0. <b>Basis {u1, u2}, dim W = 2.</b></p></details>
+<details><summary><b>Q4 (4 M). A = [[1,1,0],[0,1,0],[0,0,1]].</b></summary><p><button class="mini" data-eg="1 1 0;0 1 0;0 0 1">Open in solver</button></p><p>(a) A is upper-triangular ⇒ det(A − λI) = (1 − λ)³ ⇒ <b>λ = 1 (AM 3)</b>.</p>
+<p>A − I = [[0,1,0],[0,0,0],[0,0,0]] ⇒ only equation x2 = 0; x1, x3 free.</p>
+<p><b>Eigenspace E₁ = span{(1,0,0), (0,0,1)}</b>, GM = 2 &lt; AM = 3 (so A is not diagonalisable).</p>
+<p>(b) (A + αI)x = (λ + α)x, so eigenvalues are <b>1 + α</b> (triple). A + αI is invertible ⇔ no zero eigenvalue ⇔ det = (1 + α)³ ≠ 0 ⇔ <b>α ≠ −1</b>.</p></details>
+<details><summary><b>Q5 (4 M). ⟨x, y⟩ = xᵀAy, A = [[2,0,−1],[0,2,0],[−1,0,2]], x1 = (1, α, 1), x2 = (1,1,1).</b></summary><div class="f">A·x2 = (2−1, 2, −1+2) = (1, 2, 1)
+⟨x1,x2⟩ = x1ᵀ(1,2,1) = 1 + 2α + 1 = 2α + 2
+⟨x2,x2⟩ = (1,1,1)·(1,2,1) = 4
+A·x1 = (1, 2α, 1)  ⇒  ⟨x1,x1⟩ = 1 + 2α² + 1 = 2α² + 2</div>
+<p>(a) cos 45° = 1/√2:</p>
+<p>(2α + 2)/√((2α² + 2)·4) = 1/√2 ⇒ square: (2α + 2)² = ½·4(2α² + 2) ⇒ 4α² + 8α + 4 = 4α² + 4 ⇒ 8α = 0 ⇒ <b>α = 0</b>.</p>
+<p>(Check the sign: ⟨x1,x2⟩ = 2 &gt; 0, so the angle is 45°, not 135°.)</p>
+<p>(b) x1 − x2 = (0, −1, 0); A(0,−1,0) = (0, −2, 0); ⟨x1 − x2, x1 − x2⟩ = 2 ⇒ <b>d = √2</b>.</p></details>
+<details><summary><b>Q6 (4 M). a = x1² + x2, b = x1x2, f = a² + b.</b></summary><p>(a) ∂f/∂a = <b>2a</b>, ∂f/∂b = <b>1</b>.</p>
+<p>(b) ∂a/∂x1 = <b>2x1</b>, ∂a/∂x2 = <b>1</b>, ∂b/∂x1 = <b>x2</b>, ∂b/∂x2 = <b>x1</b>.</p>
+<p>(c) Chain rule:</p>
+<div class="f">∂f/∂x1 = (∂f/∂a)(∂a/∂x1) + (∂f/∂b)(∂b/∂x1) = 2a·2x1 + x2 = 4x1(x1² + x2) + x2
+∂f/∂x2 = (∂f/∂a)(∂a/∂x2) + (∂f/∂b)(∂b/∂x2) = 2a·1 + x1  = 2(x1² + x2) + x1
+At (1, 2): a = 3, b = 2  ⇒  ∂f/∂x1 = 2·3·2 + 2 = 14,  ∂f/∂x2 = 2·3 + 1 = 7</div>
+<p><b>∇f(1,2) = [14, 7]</b> (a row vector in the T1 convention).</p></details>
+<details><summary><b>Q7 (6 M). f = x³ + y³ − 3xy.</b></summary><p>(a) <b>∇f = [3x² − 3y, 3y² − 3x]</b>, <b>H = [[6x, −3], [−3, 6y]]</b>.</p>
+<p>(b) ∇f = 0 ⇒ y = x² and x = y² ⇒ x = x⁴ ⇒ x(x³ − 1) = 0 ⇒ x = 0 or 1 (real) ⇒ points <b>(0,0)</b> and <b>(1,1)</b>.</p>
+<table><tr><th>Point</th><th>H</th><th>D = f_xx f_yy − f_xy²</th><th>f_xx</th><th>Type</th></tr><tr><td>(0,0)</td><td>[[0,−3],[−3,0]]</td><td>0 − 9 = −9 &lt; 0</td><td>0</td><td><b>saddle</b></td></tr><tr><td>(1,1)</td><td>[[6,−3],[−3,6]]</td><td>36 − 9 = 27 &gt; 0</td><td>6 &gt; 0</td><td><b>local min</b>, f = −1</td></tr></table>
+<p>(c) At (1,1): f = −1, ∇f = (0,0), H = [[6,−3],[−3,6]]. With Δx = x − 1, Δy = y − 1:</p>
+<p><b>T₂(x, y) = −1 + ½[6Δx² − 6ΔxΔy + 6Δy²] = −1 + 3(x−1)² − 3(x−1)(y−1) + 3(y−1)²</b>.</p>
+<p>The linear term vanishes because (1,1) is a critical point.</p></details>
+<h3>Mid-sem EC2 Set 2 (Jun 2026, closed book, 30 marks)</h3><details><summary><b>Q1 (4 M). A = [[1,1,2],[2,3,4],[1,2,5]], b = (5, 11, 9).</b></summary><p><button class="mini" data-rr="1 1 2 | 5;2 3 4 | 11;1 2 5 | 9" data-mode="solve">Open in solver</button></p><div class="f">R2 ← R2 − 2R1, R3 ← R3 − R1:  [1 1 2 | 5] [0 1 0 | 1] [0 1 3 | 4]
+R3 ← R3 − R2:                  [1 1 2 | 5] [0 1 0 | 1] [0 0 3 | 3]   ← REF</div>
+<p>Rank 3 = number of unknowns ⇒ <b>unique</b>. 3x3 = 3 ⇒ x3 = 1; x2 = 1; x1 = 5 − 1 − 2 = 2. <b>x = (2, 1, 1)</b>.</p></details>
+<details><summary><b>Q2 (4 M). A = [[1,2,1],[1,1,2],[2,3,3]], b = (4, 3, 7).</b></summary><p><button class="mini" data-rr="1 2 1 | 4;1 1 2 | 3;2 3 3 | 7" data-mode="solve">Open in solver</button></p><div class="f">R2 ← R2 − R1, R3 ← R3 − 2R1:  [1 2 1 | 4] [0 −1 1 | −1] [0 −1 1 | −1]
+R3 ← R3 − R2:                  [1 2 1 | 4] [0 −1 1 | −1] [0  0 0 |  0]   ← REF</div>
+<p><b>rank A = rank [A|b] = 2</b> &lt; 3 ⇒ infinitely many. Let x3 = t: −x2 + t = −1 ⇒ x2 = 1 + t; x1 = 4 − 2(1 + t) − t = 2 − 3t.</p>
+<p><b>x = (2, 1, 0) + t(−3, 1, 1)</b>. Check: A(−3,1,1) = (0,0,0) ✓.</p></details>
+<details><summary><b>Q3 (4 M). x1 = b1 + b2 + 2b3, x2 = 2b1 − b2 + b4, x3 = b1 + 3b2 + b3 + b5, x4 = 4b1 + b2 + 2b4 − b5, with b1…b5 independent.</b></summary><p><button class="mini" data-rr="1 2 1 4;1 -1 3 1;2 0 1 0;0 1 0 2;0 0 1 -1" data-mode="span">Open in solver</button></p><p>Since the b's are independent, the x's are independent ⇔ their coefficient vectors are. Put them as columns (rows = b1…b5):</p>
+<div class="f">      x1  x2  x3  x4
+b1 [  1   2   1   4 ]
+b2 [  1  −1   3   1 ]      R2 ← R2 − R1, R3 ← R3 − 2R1
+b3 [  2   0   1   0 ]   →  rows: [1 2 1 4] [0 −3 2 −3] [0 −4 −1 −8] [0 1 0 2] [0 0 1 −1]
+b4 [  0   1   0   2 ]      R2 ↔ R4 (pivot 1):  [1 2 1 4] [0 1 0 2] [0 −4 −1 −8] [0 −3 2 −3] [0 0 1 −1]
+b5 [  0   0   1  −1 ]      R3 ← R3 + 4R2, R4 ← R4 + 3R2:  [0 0 −1 0] [0 0 2 3]
+                           R4 ← R4 + 2R3, R5 ← R5 + R3:   [0 0 0 3] [0 0 0 −1]
+                           R5 ← R5 + ⅓R4:                  [0 0 0 0]</div>
+<p>Pivots in all 4 columns ⇒ rank 4 ⇒ the only solution of Σcⱼλⱼ = 0 is c = 0 ⇒ <b>x1, x2, x3, x4 are linearly independent</b>.</p></details>
+<details><summary><b>Q4 (4 M). Standard inner product on ℝ³.</b></summary><p>(a) (x, y, z)·(2, 0, 1) = 0 ⇔ <b>2x + z = 0</b> ⇔ z = −2x, y free. So W = {(x, y, −2x)} = span{<b>v1 = (1, 0, −2), v2 = (0, 1, 0)</b>} (a plane, dim 2).</p>
+<p>(b) v1 + v2 = (1, 1, −2): ‖v1 + v2‖ = √6 ≈ 2.449; ‖v1‖ + ‖v2‖ = √5 + 1 ≈ 3.236. 2.449 ≤ 3.236 ✓.</p>
+<p>(c) ⟨v1, v2⟩ = 0; ‖v1‖‖v2‖ = √5 ≈ 2.236. |0| ≤ 2.236 ✓ (equality would need v1, v2 parallel).</p></details>
+<details><summary><b>Q5 (4 M). A(90°) = [[0, −1], [1, 0]] (rotation by 90°).</b></summary><p><button class="mini" data-eg="0 -1;1 0">Open in solver</button></p><p>(a) det(A − λI) = λ² + 1 = 0 ⇒ <b>λ = ±i</b> (no real eigenvalues: a 90° rotation turns every real direction).</p>
+<p>(b) λ = i: (A − iI)x = 0 ⇒ [[−i, −1],[1, −i]]x = 0 ⇒ row 2: x1 − i·x2 = 0 ⇒ x1 = i·x2. Take x2 = 1: <b>x = (i, 1)</b>, equivalently (1, −i).</p>
+<p>λ = −i: [[i, −1],[1, i]]x = 0 ⇒ x1 = −i·x2 ⇒ <b>x = (−i, 1)</b>, equivalently (1, i).</p>
+<p>Check: A(i, 1) = (−1, i) = i·(i, 1) ✓. (The two eigenvectors are complex conjugates.)</p></details>
+<details><summary><b>Q6 (4 M). h(x) = g(f(x)), f(x) = Ax, g(z) = ½‖z‖², A = [[3,1],[0,2]], x = (1, 2).</b></summary><p>(a) z = Ax = (3·1 + 1·2, 0 + 2·2) = (5, 4). ∂g/∂zᵢ = zᵢ ⇒ <b>∇_z g = z = (5, 4)</b>. It is <b>2-dimensional</b> (ℝ²) because g maps ℝ² → ℝ, so there is one partial derivative per component of z.</p>
+<p>(b) fᵢ = Σⱼ Aᵢⱼxⱼ ⇒ ∂fᵢ/∂xⱼ = Aᵢⱼ ⇒ <b>J_f = A = [[3,1],[0,2]]</b>, <b>2×2</b> (2 outputs × 2 inputs).</p>
+<p>(Bonus: ∇h = J_fᵀ∇g = [[3,0],[1,2]](5,4) = (15, 13).)</p></details>
+<details><summary><b>Q7 (6 M). f = 2x² + 2y² + 2xy − 6x − 6y.</b></summary><p>(a) ∇f = (4x + 2y − 6, 4y + 2x − 6) = 0 ⇒ 2x + y = 3 and x + 2y = 3 ⇒ <b>(1, 1)</b>, f(1,1) = −6.</p>
+<p><b>H = [[4, 2], [2, 4]]</b>. Positive definite: leading minors 4 &gt; 0 and 16 − 4 = 12 &gt; 0 (or eigenvalues 6 and 2, both &gt; 0). So (1,1) is the global minimum.</p>
+<p>(b) <b>f = −6 + ½[4Δx² + 4ΔxΔy + 4Δy²] = −6 + 2(x−1)² + 2(x−1)(y−1) + 2(y−1)²</b>.</p>
+<p>It is <b>exact</b> because f is a quadratic: all third and higher derivatives are 0, so the Taylor series stops at order 2. (Expand it to check you get f back.)</p>
+<p>(c) <b>L(x, y) = f(1,1) + ∇f(1,1)·(Δx, Δy) = −6 + 0 = −6</b>, a constant. That is unusual: the linearisation is a horizontal plane, because the gradient is zero at a stationary point. It carries no information about which way f curves; you need the Hessian for that.</p></details>
+<h3>Comprehensive EC3 Set 1 (5 Sep 2026, open book, 40 marks)</h3><details><summary><b>Q1 (6 M). v1 = (1,3,0,1), v2 = (−1,2,1,0), v3 = (−1,7,2,1); A = [v1 v2 v3].</b></summary><p><button class="mini" data-rr="1 -1 -1;3 2 7;0 1 2;1 0 1" data-mode="span">Open in solver</button></p><div class="f">[1 −1 −1]
+[3  2  7]   R2 ← R2 − 3R1, R4 ← R4 − R1   [1 −1 −1] [0 5 10] [0 1 2] [0 1 2]
+[0  1  2]   R2 ↔ R3                         [1 −1 −1] [0 1 2] [0 5 10] [0 1 2]
+[1  0  1]   R3 ← R3 − 5R2, R4 ← R4 − R2   [1 −1 −1] [0 1 2] [0 0 0] [0 0 0]
+            R1 ← R1 + R2                    RREF = [1 0 1] [0 1 2] [0 0 0] [0 0 0]</div>
+<p>(a) <b>rank A = 2</b>. Pivot columns 1, 2 ⇒ <b>basis {v1, v2}</b>. Column 3 of the RREF says <b>v3 = v1 + 2v2</b>.</p>
+<p>(b) Row-reduce [v1 v2 | u1] with u1 = (1, 13, 2, 3): RREF [[1,0 | 3],[0,1 | 2],[0,0 | 0],[0,0 | 0]] ⇒ consistent ⇒ <b>u1 ∈ span</b>, <b>u1 = 3v1 + 2v2</b>. Check: 3(1,3,0,1) + 2(−1,2,1,0) = (1,13,2,3) ✓.</p></details>
+<details><summary><b>Q2 (6 M).</b></summary><p>(a) f = ax² + 2bxy + cy². ∇f = (2ax + 2by, 2bx + 2cy) = 0 ⇔ [[a, b],[b, c]](x, y) = 0. (0,0) is the <b>only</b> critical point ⇔ the matrix is invertible ⇔ <b>ac − b² ≠ 0</b>. H = [[2a, 2b],[2b, 2c]], D = 4(ac − b²).</p>
+<ul><li>(i) <b>local max</b>: ac − b² &gt; 0 and a &lt; 0.</li><li>(ii) <b>local min</b>: ac − b² &gt; 0 and a &gt; 0.</li><li>(iii) <b>saddle</b>: ac − b² &lt; 0.</li></ul>
+<p>(b) EVD A = PDP⁻¹ and SVD A = UΣVᵀ coincide when we can take U = V = P orthogonal and Σ = D. That needs:</p>
+<ul><li>A square, with an <b>orthonormal</b> eigenbasis ⇒ A <b>symmetric</b> (spectral theorem: A = QΛQᵀ), and</li><li>Σ has entries ≥ 0 ⇒ all eigenvalues <b>λᵢ ≥ 0</b>.</li></ul>
+<p>So: <b>A symmetric positive semi-definite</b>. (If some λᵢ &lt; 0, then σᵢ = |λᵢ| and the sign moves into U, so the two decompositions differ.)</p></details>
+<details><summary><b>Q3 (5 M). f = 2x² + y² + xy, start (1, 2).</b></summary><p>(a) ∇f = (4x + y, 2y + x). <b>GD update: (x, y)ₖ₊₁ = (x, y)ₖ − η(4xₖ + yₖ, 2yₖ + xₖ)</b>.</p>
+<p>(b) At (1,2): ∇f = (6, 5), f = 8.</p>
+<ul><li>η = 0.1: (1 − 0.6, 2 − 0.5) = <b>(0.4, 1.5)</b>, f = 3.17 (decreased).</li><li>η = 0.5: (1 − 3, 2 − 2.5) = <b>(−2, −0.5)</b>, f = 9.25 (increased!).</li></ul>
+<p>(c) η = 0.1 moves steadily downhill. η = 0.5 overshoots the minimum at (0,0) and f goes up: too large a step. The Hessian [[4,1],[1,2]] has λ_max ≈ 4.41, so GD needs η &lt; 2/4.41 ≈ 0.45 to converge.</p></details>
+<details><summary><b>Q4 (6 M). F(x) = (x − 2)²[(x − 4)² − 4].</b></summary><p>Simplify first: (x − 4)² − 4 = (x − 2)(x − 6) ⇒ <b>F = (x − 2)³(x − 6)</b>.</p>
+<p>(a) F′ = 3(x − 2)²(x − 6) + (x − 2)³ = (x − 2)²(4x − 20) = <b>4(x − 2)²(x − 5)</b> ⇒ critical points <b>x = 2, x = 5</b>.</p>
+<p>(b) F″ = 12(x − 2)(x − 4).</p>
+<ul><li>x = 5: F″ = 12·3·1 = 36 &gt; 0 ⇒ <b>local minimum</b>.</li><li>x = 2: F″ = 0 ⇒ the test is inconclusive. F′ = 4(x−2)²(x−5) is negative on both sides of 2, so F keeps decreasing through x = 2: it is a <b>stationary inflection point</b>, neither min nor max.</li></ul>
+<p>(c) F(5) = 27·(−1) = <b>−27 = global minimum</b> (F → +∞ as x → ±∞, and x = 5 is the only minimum). F(2) = 0.</p>
+<p>From x0 = 1: F′(1) = 4·1·(−4) = −16 &lt; 0, so GD moves right toward 2. Near x = 2 the gradient is ~(x − 2)², which shrinks faster than the distance, so the steps shrink and GD <b>stalls at the flat point x = 2</b>. It is unlikely to reach x = 5 (unless the step size is large enough to jump past 2).</p></details>
+<details><summary><b>Q5 (6 M). Σ = [[2,1],[1,2]], Y1 = αᵀX, αᵀα = 1.</b></summary><p><button class="mini" data-eg="2 1;1 2">Open in solver</button></p><p>(a) Var(Y1) = αᵀΣα. Problem: <b>maximise αᵀΣα subject to αᵀα = 1</b>. Lagrangian L = αᵀΣα − λ(αᵀα − 1); ∂L/∂α = 2Σα − 2λα = 0 ⇒ <b>Σα = λα</b>. So α is an eigenvector and Var(Y1) = αᵀΣα = λ: pick the largest λ.</p>
+<p>(b) det(Σ − λI) = (2 − λ)² − 1 = 0 ⇒ <b>λ = 3, 1</b>. λ = 3: (1, 1)/√2; λ = 1: (1, −1)/√2.</p>
+<p>(c) <b>Y1 = (X1 + X2)/√2</b>.</p>
+<p>(d) <b>Var(Y1) = 3</b> (75% of the total variance 3 + 1 = 4).</p></details>
+<details><summary><b>Q6 (5 M). Hard-margin SVM, x1 = 3 (y = +1), x2 = 1 (y = −1).</b></summary><p>(a) Lagrangian L = ½w² − Σαᵢ[yᵢ(wxᵢ + b) − 1]. KKT:</p>
+<div class="f">stationarity:  ∂L/∂w = 0 ⇒ w = Σαᵢyᵢxᵢ = 3α1 − α2        ∂L/∂b = 0 ⇒ Σαᵢyᵢ = α1 − α2 = 0
+primal feasibility: yᵢ(wxᵢ + b) ≥ 1      dual feasibility: αᵢ ≥ 0
+complementary slackness: αᵢ[yᵢ(wxᵢ + b) − 1] = 0</div>
+<p>With only two points (one per class), both must be support vectors (active): 3w + b = 1 and w + b = −1 ⇒ <b>w* = 1, b* = −2</b>. Then α1 = α2 = α and w = 3α − α = 2α = 1 ⇒ <b>α1* = α2* = ½</b>. (Boundary at x = 2, margin 2/|w| = 2.)</p>
+<p>(b) x3 = 5, y3 = +1: y3(w·5 + b) = 5 − 2 = 3 &gt; 1 ⇒ constraint inactive ⇒ complementary slackness gives <b>α3* = 0</b>. The old solution still satisfies every KKT condition, so <b>(w*, b*) is unchanged</b>. <b>Support vectors: x1 = 3 and x2 = 1.</b></p></details>
+<details><summary><b>Q7 (6 M). XNOR data, K(x, z) = (xᵀz)².</b></summary><p>(a) xᵢᵀxⱼ is ±2 within a class pair and 0 across: (1,1)·(−1,−1) = −2 → 4; (1,1)·(1,−1) = 0 → 0; etc.</p>
+<div class="f">      x1 x2 x3 x4
+K = [ 4  4  0  0 ]
+    [ 4  4  0  0 ]
+    [ 0  0  4  4 ]
+    [ 0  0  4  4 ]</div>
+<p>(b) Dual: max Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼKᵢⱼ s.t. Σαᵢyᵢ = 0, αᵢ ≥ 0. By symmetry, try αᵢ = a for all i (this satisfies a + a − a − a = 0).</p>
+<p>ΣαᵢαⱼyᵢyⱼKᵢⱼ = a²·(4+4+4+4 from the (+,+) block + 4+4+4+4 from the (−,−) block) = 32a² ⇒ objective W(a) = 4a − 16a² ⇒ W′ = 4 − 32a = 0 ⇒ <b>a = 1/8</b>.</p>
+<p>So <b>α1 = α2 = α3 = α4 = 1/8</b>, and <b>all four points are support vectors</b>. Check: f(x1) = Σαⱼyⱼ K(xⱼ, x1) = ⅛(4 + 4 − 0 − 0) = 1 ✓ (on the margin). (Only α1 + α2 = α3 + α4 = ¼ is forced, since x1 and x2 have the same feature vector; the symmetric choice is the standard answer.)</p>
+<p>(c) xnew = (2, 0): K(xᵢ, xnew) = (2·xᵢ₁)² = 4 for all four points. f = ⅛·4·(1 + 1 − 1 − 1) + 0 = <b>0</b> ⇒ sign(0): xnew lies <b>exactly on the decision boundary</b>, so it cannot be assigned to either class. (The decision function simplifies to f(x) = x1x2, which is 0 for (2, 0).) State that in the answer.</p></details>
+<h3>Comprehensive EC3 Set 2 (5 Sep 2026, open book, 40 marks)</h3><details><summary><b>Q1 (6 M). v1 = (1,1,1,4), v2 = (−1,3,2,−2), v3 = (−2,10,7,−2).</b></summary><p><button class="mini" data-rr="1 -1 -2;1 3 10;1 2 7;4 -2 -2" data-mode="span">Open in solver</button></p><div class="f">R2 ← R2 − R1, R3 ← R3 − R1, R4 ← R4 − 4R1:  [1 −1 −2] [0 4 12] [0 3 9] [0 2 6]
+R2 ← R2 ÷ 4:                                  [0 1 3]
+R3 ← R3 − 3R2, R4 ← R4 − 2R2:                 [0 0 0] [0 0 0]
+R1 ← R1 + R2:                                 RREF = [1 0 1] [0 1 3] [0 0 0] [0 0 0]</div>
+<p>(a) <b>rank 2</b>, <b>basis {v1, v2}</b>, and <b>v3 = v1 + 3v2</b>.</p>
+<p>(b) [v1 v2 | (2,22,17,18)] → RREF [[1,0 | 7],[0,1 | 5],0,0] ⇒ <b>u1 = 7v1 + 5v2</b> ∈ span. Check: 7(1,1,1,4) + 5(−1,3,2,−2) = (2,22,17,18) ✓.</p></details>
+<details><summary><b>Q2 (6 M).</b></summary><p>(a) <b>AAᵀ and AᵀA are similar.</b> Take the SVD A = UΣVᵀ (A is n×n, so U, Σ, V are all n×n). Then</p>
+<p>AᵀA = VΣᵀUᵀUΣVᵀ = VΣ²Vᵀ and AAᵀ = UΣVᵀVΣᵀUᵀ = UΣ²Uᵀ.</p>
+<p>So Σ² = VᵀAᵀAV and AAᵀ = U(VᵀAᵀAV)Uᵀ = (UVᵀ)·AᵀA·(UVᵀ)ᵀ. With P = UVᵀ (orthogonal, so P⁻¹ = Pᵀ): <b>AAᵀ = P(AᵀA)P⁻¹</b>, which is the definition of similar. ∎</p>
+<p>(b) f = x³ + 6x² + 3y² − 12xy + 9x.</p>
+<div class="f">f_x = 3x² + 12x − 12y + 9 = 0      f_y = 6y − 12x = 0 ⇒ y = 2x
+substitute: 3x² + 12x − 24x + 9 = 3x² − 12x + 9 = 3(x − 1)(x − 3) = 0 ⇒ x = 1, 3
+H = [[6x + 12, −12], [−12, 6]]</div>
+<table><tr><th>Point</th><th>H</th><th>D</th><th>Type</th></tr><tr><td>(1, 2)</td><td>[[18, −12], [−12, 6]]</td><td>108 − 144 = −36 &lt; 0</td><td><b>saddle</b>, f = 4</td></tr><tr><td>(3, 6)</td><td>[[30, −12], [−12, 6]]</td><td>180 − 144 = 36 &gt; 0, f_xx = 30 &gt; 0</td><td><b>local min</b>, f = 0</td></tr></table></details>
+<details><summary><b>Q3 (5 M). f = x² + 4, x = 3, exact line search.</b></summary><p>(a) f′(x) = 2x ⇒ <b>f′(3) = 6</b>. Descent direction d = −6.</p>
+<p>(b) x(α) = 3 − 6α ⇒ <b>h(α) = f(3 − 6α) = (3 − 6α)² + 4 = 36α² − 36α + 13</b>.</p>
+<p>(c) h′(α) = 72α − 36 = 0 ⇒ <b>α* = ½</b> (h″ = 72 &gt; 0, so it is a minimum). The new point is x = 0, f = 4: the exact minimum in one step.</p></details>
+<details><summary><b>Q4 (6 M). f = x² + e⁻ˣ, x0 = 1, α = 0.2.</b></summary><p>(a) <b>f′ = 2x − e⁻ˣ, f″ = 2 + e⁻ˣ &gt; 0</b> for every x ⇒ f is (strictly) convex on [−2, 2] (in fact on all of ℝ).</p>
+<p>(b) x_{k+1} = x_k − 0.2(2x_k − e^{−x_k}):</p>
+<table><tr><th>k</th><th>x_k</th><th>f′(x_{k−1}) used</th><th>f(x_k)</th></tr><tr><td>0</td><td>1</td><td>—</td><td>1.3679</td></tr><tr><td>1</td><td><b>0.6736</b></td><td>1.6321</td><td><b>0.9636</b></td></tr><tr><td>2</td><td><b>0.5061</b></td><td>0.8372</td><td><b>0.8590</b></td></tr><tr><td>3</td><td><b>0.4242</b></td><td>0.4093</td><td><b>0.8342</b></td></tr><tr><td>4</td><td><b>0.3854</b></td><td>0.1942</td><td><b>0.8287</b></td></tr></table>
+<p>f decreases every step, converging to the minimiser x* ≈ 0.3517 (where 2x = e⁻ˣ), f* ≈ 0.8272.</p></details>
+<details><summary><b>Q5 (6 M). PCA on (1,2), (2,1), (3,4), (4,3).</b></summary><p>(a) <b>Mean x̄ = (2.5, 2.5)</b>.</p>
+<p>(b) <b>Centred data</b> X_c = [(−1.5, −0.5), (−0.5, −1.5), (0.5, 1.5), (1.5, 0.5)].</p>
+<p>(c) S = X_cᵀX_c/(n − 1): Σx² = 2.25 + 0.25 + 0.25 + 2.25 = 5, Σxy = 0.75 + 0.75 + 0.75 + 0.75 = 3 ⇒ <b>S = [[5/3, 1], [1, 5/3]] ≈ [[1.667, 1], [1, 1.667]]</b>. (With 1/n instead: [[1.25, 0.75],[0.75, 1.25]]. State which you use.)</p>
+<p>(d) det(S − λI) = (5/3 − λ)² − 1 = 0 ⇒ <b>λ1 = 8/3 ≈ 2.667, λ2 = 2/3 ≈ 0.667</b>. Eigenvectors <b>e1 = (1, 1)/√2, e2 = (1, −1)/√2</b>.</p>
+<p>(e) <b>PC1 = e1 = (1,1)/√2</b>, i.e. Y1 = ((X1 − 2.5) + (X2 − 2.5))/√2. It explains 8/3 ÷ 10/3 = <b>80%</b> of the variance.</p></details>
+<details><summary><b>Q6 (5 M). Hard-margin SVM, x1 = 1 (+), x2 = 4 (+), x3 = 0 (−).</b></summary><p>(a) The closest opposite-class pair is x3 = 0 and x1 = 1, so those constraints are active:</p>
+<p>w·1 + b = 1 and −(w·0 + b) = 1 ⇒ <b>b* = −1, w* = 2</b> (boundary at x = 0.5).</p>
+<p>x2: 1·(2·4 − 1) = 7 &gt; 1 ⇒ inactive ⇒ <b>α2* = 0</b>.</p>
+<p>Σαᵢyᵢ = 0 ⇒ α1 − α3 = 0; w = Σαᵢyᵢxᵢ = α1·1 + 0 − α3·0 = α1 = 2 ⇒ <b>α1* = α3* = 2</b>.</p>
+<p>(b) <b>Margin = 2/|w| = 1</b> (each class is 0.5 from the boundary).</p>
+<p>Move x2 to 0.5: y2(w·0.5 + b) = 1 − 1 = 0 &lt; 1 ⇒ the constraint is <b>violated</b>, so (w*, b*) is <b>no longer optimal</b> (not even feasible). New active pair x3 = 0, x2 = 0.5: 0.5w + b = 1, b = −1 ⇒ w = 4, margin 0.5 (with α2 = α3 = 8, α1 = 0).</p></details>
+<details><summary><b>Q7 (6 M). x1 = (2,2) (−), x2 = (0,0) (−), x3 = (2,0) (+), x4 = (0,2) (+), K = (xᵀz + 1)².</b></summary><p>(a) Dot products then (·+1)²: x1·x1 = 8 → 81; x1·x3 = 4 → 25; x3·x4 = 0 → 1; anything with x2 = 0 → 1.</p>
+<div class="f">      x1  x2  x3  x4
+K = [ 81   1  25  25 ]
+    [  1   1   1   1 ]
+    [ 25   1  25   1 ]
+    [ 25   1   1  25 ]</div>
+<p>(b) Support vectors = points with αᵢ &gt; 0. <b>All four are support vectors</b> (0.05, 0.45, 0.25, 0.25 are all &gt; 0). Check Σαᵢyᵢ = −0.05 − 0.45 + 0.25 + 0.25 = 0 ✓.</p>
+<p>(c) xnew = (1, 1): K(x1, xnew) = (4 + 1)² = 25, K(x2, ·) = 1, K(x3, ·) = (2 + 1)² = 9, K(x4, ·) = 9.</p>
+<p>f = 0.05(−1)(25) + 0.45(−1)(1) + 0.25(+1)(9) + 0.25(+1)(9) + b = −1.25 − 0.45 + 2.25 + 2.25 − 0.2 = <b>2.6 &gt; 0 ⇒ class +1</b>.</p></details>
+</section>
+
+<!-- ============================ FORMULAS ============================ -->
+<section id="formulas">
+  <h2>Formula sheet: memorise all of this</h2>
+  <div class="grid2">
+  <div class="f"><b>Linear systems</b>
+Ax = b solvable ⇔ rank A = rank [A|b]
+unique ⇔ rank = n
+x = x_p + N(A)
+[A | I] → [I | A⁻¹]
+2×2⁻¹ = 1/(ad − bc)[[d, −b], [−c, a]]
+(AB)ᵀ = BᵀAᵀ, (AB)⁻¹ = B⁻¹A⁻¹
+rank + nullity = n</div>
+  <div class="f"><b>Spaces &amp; geometry</b>
+subspace: 0 ∈ U, closed under + and ·
+independent ⇔ every column pivots
+basis = original vectors at pivots
+‖x‖₁ = Σ|xᵢ|, ‖x‖₂ = √Σxᵢ²
+⟨x, y⟩ = xᵀAy (A SPD)
+|⟨x, y⟩| ≤ ‖x‖‖y‖
+cos ω = ⟨x, y⟩/(‖x‖‖y‖)
+QᵀQ = I ⇒ Q⁻¹ = Qᵀ
+uₖ = vₖ − Σ(⟨vₖ, uⱼ⟩/⟨uⱼ, uⱼ⟩)uⱼ</div>
+  <div class="f"><b>Determinant &amp; eigen</b>
+swap: × −1; add a multiple: no change; scale a row: × c
+det(cA) = cⁿ det A, det(AB) = det A·det B
+p(λ) = det(A − λI); c₀ = det A
+c_{n−1} = (−1)^{n−1} tr A
+2×2: λ² − tr·λ + det = 0
+3×3: λ³ − tr·λ² + (Σ principal 2×2 minors)·λ − det = 0;  symmetric A PD ⇔ all λ &gt; 0
+Σλ = tr, Πλ = det
+1 ≤ GM ≤ AM
+symmetric: A = QΛQᵀ
+max_{‖x‖=1} xᵀAx = λ_max((A + Aᵀ)/2)
+Cholesky: A = LLᵀ (A SPD)</div>
+  <div class="f"><b>Decompositions</b>
+A = PDP⁻¹, Aᵏ = PDᵏP⁻¹
+A = UΣVᵀ (any A)
+V ← eig(AᵀA), U ← eig(AAᵀ)
+σᵢ = √λᵢ(AᵀA), uᵢ = Avᵢ/σᵢ
+A = Σσᵢuᵢvᵢᵀ
+‖A‖₂ = σ₁, ‖A − Â(k)‖₂ = σ_{k+1}
+κ = σ_max/σ_min</div>
+  <div class="f"><b>Calculus</b>
+Tₙ = Σ f⁽ᵏ⁾(x₀)/k! (x − x₀)ᵏ
+product, quotient, chain rules
+∇f is a row vector (1×n)
+df/dt = Σ ∂f/∂xᵢ · dxᵢ/dt
+Jacobian m×n, d(Ax)/dx = A
+d(xᵀAx)/dx = xᵀ(A + Aᵀ)
+d‖Ax − b‖²/dx = 2(Ax − b)ᵀA</div>
+  <div class="f"><b>Optimisation (S7–8)</b>
+H = [∂²f/∂xᵢ∂xⱼ]
+f ≈ f₀ + ∇f·δ + ½δᵀHδ
+∇f = 0, then: H ≻ 0 min; H ≺ 0 max; indefinite: saddle
+D = f_xx f_yy − f_xy²
+Max/min: ∇f = 0 → all critical points → H at each → D (D = 0 inconclusive) or eigenvalues of H
+convex ⇔ H ⪰ 0</div>
+  </div>
+</section>
+
+<!-- ============================ ERRORS ============================ -->
+<section id="errors">
+  <h2>Mistakes in the slides: don't copy these</h2>
+  <p class="lead">Each was checked against the rendered slide image, not just the extracted text.</p>
+  <table>
+    <tr><th>Deck</th><th>Slide says</th><th>Correct</th></tr>
+    <tr><td>Lecture 6 p9 (Taylor of x⁴ at 1)</td><td>1 + 4(x−1) + 12(x−1)² + 24(x−1)³ + 24(x−1)⁴</td><td>Divide by k!: <b>1 + 4(x−1) + 6(x−1)² + 4(x−1)³ + (x−1)⁴</b></td></tr>
+    <tr><td>Webinar 2, Problem 3B(b)</td><td>e22 = 1/√2</td><td><b>−1/√2</b> (U must be orthogonal; the slide's own U shows −1/√2)</td></tr>
+    <tr><td>Webinar 2, diagonalisation</td><td>"Hence D is diagonalizable"</td><td><b>A</b> is diagonalisable</td></tr>
+    <tr><td>Lecture 5 p9</td><td>"eigenvector corresponding to λ1 = 1.5"</td><td><b>λ2</b> = 1.5</td></tr>
+    <tr><td>Lecture 5 p24</td><td>"singular vector matrices P and P"</td><td><b>U and V</b></td></tr>
+    <tr><td>Lecture 5 p13</td><td>Σii &gt; Σjj for i &lt; j</td><td><b>≥</b> (singular values can repeat)</td></tr>
+    <tr><td>Lecture 6 p19</td><td>"f : ℝ → ℝ of two variables"</td><td><b>f : ℝ² → ℝ</b></td></tr>
+    <tr><td>Lecture 6 p26</td><td>fᵢ(x) = Σ_{i=1}^{N} Aᵢⱼxⱼ</td><td>Sum over <b>j</b></td></tr>
+    <tr><td>Lecture 1 p40</td><td>"Adding a row to another row"</td><td>Adding a <b>multiple</b> of a row</td></tr>
+    <tr><td>Lecture 2 p41</td><td>Example cut off with no answer</td><td>x3 = −x1 + 2x2, so the basis is <b>{x1, x2, x4}</b></td></tr>
+    <tr><td>Reading list (xlsx)</td><td>Thomas 14.7 exercises shown as "1931-01-03"</td><td>Excel mangled the exercise numbers; check the original. The sheet is also last year's schedule (2025 dates).</td></tr>
+  </table>
+</section>
+
+<!-- ============================ QUIZ ============================ -->
+<section id="quiz">
+  <h2>Self-quiz</h2>
+  <p class="lead">Click a card to reveal the answer. Say your answer out loud first.</p>
+  <div class="controls"><button id="qzShuffle">Shuffle</button><button id="qzOpen">Reveal all</button><button id="qzClose">Hide all</button></div>
+  <div id="qz"></div>
+</section>
+
+</main>
+
+<script>
+/* ================= helpers ================= */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+function S(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in (attrs||{}))e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+/* ---- exact fractions (BigInt) ---- */
+const bgcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a;};
+class Fr{
+  constructor(n,d=1n){if(d===0n)throw new Error('division by zero');if(d<0n){n=-n;d=-d;}const g=bgcd(n,d)||1n;this.n=n/g;this.d=d/g;}
+  static of(x){if(x instanceof Fr)return x;if(typeof x==='bigint')return new Fr(x);if(typeof x==='number'){return Fr.parse(String(x));}return Fr.parse(x);}
+  static parse(s){s=String(s).trim();if(!s)throw new Error('empty entry');
+    if(s.includes('/')){const [a,b]=s.split('/');const A=Fr.parse(a),B=Fr.parse(b);return A.div(B);}
+    if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s))throw new Error('cannot read "'+s+'"');
+    let m=s.toLowerCase().split('e');let exp=m[1]?parseInt(m[1]):0;let t=m[0];let neg=false;if(t[0]==='-'){neg=true;t=t.slice(1);}else if(t[0]==='+')t=t.slice(1);
+    let [ip,fp='']=t.split('.');let n=BigInt((ip||'0')+fp);let d=10n**BigInt(fp.length);
+    if(exp>0)n*=10n**BigInt(exp);else if(exp<0)d*=10n**BigInt(-exp);
+    return new Fr(neg?-n:n,d);}
+  add(o){o=Fr.of(o);return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+  sub(o){o=Fr.of(o);return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+  mul(o){o=Fr.of(o);return new Fr(this.n*o.n,this.d*o.d);}
+  div(o){o=Fr.of(o);if(o.n===0n)throw new Error('division by zero');return new Fr(this.n*o.d,this.d*o.n);}
+  neg(){return new Fr(-this.n,this.d);}
+  isZero(){return this.n===0n;}
+  eq(o){o=Fr.of(o);return this.n===o.n&&this.d===o.d;}
+  val(){return Number(this.n)/Number(this.d);}
+  toString(){return this.d===1n?String(this.n):this.n+'/'+this.d;}
+}
+const F0=new Fr(0n),F1=new Fr(1n);
+
+function parseMat(txt){
+  const rows=txt.split(/\n|;/).map(r=>r.trim()).filter(r=>r.length);
+  if(!rows.length)throw new Error('empty matrix');
+  let bar=-1;const M=rows.map(r=>{const parts=r.split('|');if(parts.length>2)throw new Error('only one | per row');
+    const L=parts[0].trim().split(/[\s,]+/).filter(Boolean);const R=parts[1]!==undefined?parts[1].trim().split(/[\s,]+/).filter(Boolean):[];
+    if(parts.length===2){if(bar===-1)bar=L.length;else if(bar!==L.length)throw new Error('| must be in the same place in every row');}
+    return L.concat(R).map(Fr.parse);});
+  const n=M[0].length;if(M.some(r=>r.length!==n))throw new Error('rows have different lengths');
+  return {M,bar};
+}
+const clone=M=>M.map(r=>r.slice());
+
+function matHTML(M,o){o=o||{};const piv=o.piv||{};
+  let h='<table class="mat">';
+  M.forEach((r,i)=>{const z=r.every(x=>(x instanceof Fr?x.isZero():Math.abs(x)<1e-12));const bad=o.bad&&o.bad.includes(i);
+    h+=`<tr class="${bad?'bad':z?'zero':''}">`+r.map((x,j)=>`<td class="${(o.bar>0&&j===o.bar)?'bar ':''}${piv[i]===j?'piv':''}">${o.fmt?o.fmt(x):(x instanceof Fr?x.toString():nfmt(x))}</td>`).join('')+'</tr>';});
+  return h+'</table>';}
+function nfmt(x,d){d=d===undefined?4:d;if(Math.abs(x)<1e-10)return '0';const r=+x.toFixed(d);return String(r);}
+function vecHTML(v){return '<span class="vec">('+v.map(x=>x instanceof Fr?x.toString():nfmt(x)).join(', ')+')</span>';}
+function sqrtNice(fr){ /* show √(fraction) nicely */
+  fr=Fr.of(fr);if(fr.n<0n)return '√('+fr+')';
+  const isq=b=>{if(b<0n)return null;let r=BigInt(Math.round(Math.sqrt(Number(b))));for(const c of [r-1n,r,r+1n])if(c>=0n&&c*c===b)return c;return null;};
+  const a=isq(fr.n),b=isq(fr.d);
+  if(a!==null&&b!==null)return new Fr(a,b).toString();
+  if(fr.d===1n){ // pull out squares
+    let n=fr.n,out=1n;for(let k=2n;k*k<=n;k++){while(n%(k*k)===0n){n/=k*k;out*=k;}}
+    return (out===1n?'':out)+'√'+n;}
+  return '√('+fr+')';
+}
+
+/* ---- row reduction with recorded steps ---- */
+function rref(Min,ncoef,full,noSwap){
+  const M=clone(Min),m=M.length,n=M[0].length;const steps=[];const pivots=[];let r=0;
+  const lim=ncoef;
+  for(let c=0;c<lim&&r<m;c++){
+    let p=-1;for(let i=r;i<m;i++)if(!M[i][c].isZero()){p=i;break;}
+    if(p!==-1&&!noSwap&&!M[p][c].eq(F1)){ /* prefer a pivot of 1 (then −1), like hand working */
+      let q=-1;for(let i=r;i<m;i++)if(M[i][c].eq(F1)){q=i;break;}
+      if(q===-1)for(let i=r;i<m;i++)if(M[i][c].eq(F1.neg())){q=i;break;}
+      if(q!==-1)p=q;}
+    if(p===-1)continue;
+    if(p!==r){if(noSwap)return {M,steps,pivots,swapNeeded:true};[M[p],M[r]]=[M[r],M[p]];steps.push({op:`R${r+1} ↔ R${p+1}`,M:clone(M)});}
+    const ops=[];
+    for(let i=r+1;i<m;i++){if(M[i][c].isZero())continue;const f=M[i][c].div(M[r][c]);M[i]=M[i].map((x,j)=>x.sub(f.mul(M[r][j])));ops.push(`R${i+1} ← R${i+1} ${f.n<0n?'+ '+f.neg():'− '+f}·R${r+1}`);}
+    if(ops.length)steps.push({op:ops.join(',  '),M:clone(M)});
+    pivots.push([r,c]);r++;
+  }
+  const refM=clone(M);
+  if(full){
+    const sc=[];pivots.forEach(([i,c])=>{if(!M[i][c].eq(F1)){const f=M[i][c];M[i]=M[i].map(x=>x.div(f));sc.push(`R${i+1} ← R${i+1} ÷ ${f}`);}});
+    if(sc.length)steps.push({op:sc.join(',  '),M:clone(M)});
+    for(let k=pivots.length-1;k>=0;k--){const [i,c]=pivots[k];const ops=[];
+      for(let u=0;u<i;u++){if(M[u][c].isZero())continue;const f=M[u][c];M[u]=M[u].map((x,j)=>x.sub(f.mul(M[i][j])));ops.push(`R${u+1} ← R${u+1} ${f.n<0n?'+ '+f.neg():'− '+f}·R${i+1}`);}
+      if(ops.length)steps.push({op:ops.join(',  '),M:clone(M)});}
+  }
+  return {M,refM,steps,pivots};
+}
+function combo(v,name){let s='';v.forEach((x,j)=>{if(x.isZero())return;const neg=x.n<0n;const a=neg?x.neg():x;const t=(a.eq(F1)?'':a+'·')+name+(j+1);s+=s===''?(neg?'−':'')+t:(neg?' − ':' + ')+t;});return s||'0';}
+function pivMap(pivots){const o={};pivots.forEach(([i,c])=>o[i]=c);return o;}
+function nullBasis(R,pivots,n){ // R in RREF over first n cols
+  const pc=pivots.map(p=>p[1]);const free=[];for(let j=0;j<n;j++)if(!pc.includes(j))free.push(j);
+  return {free,basis:free.map(f=>{const v=Array(n).fill(F0);v[f]=F1;pivots.forEach(([i,c])=>{v[c]=R[i][f].neg();});return v;})};
+}
+function stepsHTML(steps,bar){return steps.map(s=>`<div class="stepbox"><div class="op">${esc(s.op)}</div>${matHTML(s.M,{bar})}</div>`).join('');}
+
+/* ================= M1/M2 solver ================= */
+const RR_PRESETS=[
+ ['L1 p41 (a = −1)','-2 4 -2 -1 4 | -3\n4 -8 3 -3 1 | 2\n1 -2 1 -1 1 | 0\n1 -2 0 -3 4 | -1','solve'],
+ ['L1 no-solution example','1 1 1 | 3\n1 -1 2 | 2\n2 0 3 | 1','solve'],
+ ['L1 infinite example','1 1 1 | 3\n1 -1 2 | 2\n2 0 3 | 5','solve'],
+ ['L1 manufacturing','1 2 1 | 9\n2 1 1 | 8\n1 1 2 | 7\n3 1 2 | 11','solve'],
+ ['L1 p30 (2 eq, 4 unknowns)','1 0 8 -4 | 42\n0 1 2 12 | 8','solve'],
+ ['L2 p20 independent?','1 1 -1\n2 1 -2\n-3 0 1\n4 2 1','span'],
+ ['L2 p41 basis of U ⊆ ℝ⁵','1 2 3 -1\n2 -1 -4 8\n-1 1 3 -5\n-1 2 5 -6\n-1 -2 -3 1','span'],
+ ['L2 p28 λ-vectors','1 -4 2 17\n-2 -2 3 -10\n1 0 -1 11\n-1 4 -3 1','span'],
+ ['Inverse of L1 p28 matrix','2 3 5\n4 -2 -7\n9 5 -3','inv'],
+ ['A1-Q1 analogue (5×5)','0 0 0 2 0\n0 1 0 0 0\n0 0 1 0 0\n3 0 0 0 0\n0 0 0 0 1','inv'],
+];
+function mkPresets(el,list,fn){el.innerHTML='';list.forEach(p=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>fn(p);el.appendChild(b);});}
+mkPresets($('rrPresets'),RR_PRESETS,p=>{$('rrIn').value=p[1];$('rrMode').value=p[2];runRR();});
+function runRR(){
+  const out=$('rrOut');
+  try{
+    const {M:M0,bar}=parseMat($('rrIn').value);const mode=$('rrMode').value;const full=$('rrFull').checked;
+    let h='';
+    if(mode==='inv'){
+      const n=M0.length;const A=bar>0?M0.map(r=>r.slice(0,bar)):M0;if(A[0].length!==n)throw new Error('inverse needs a square matrix');
+      const Aug=A.map((r,i)=>r.concat(Array.from({length:n},(_,j)=>i===j?F1:F0)));
+      const R=rref(Aug,n,true);
+      h+=`<p><b>Start:</b> [A | I]</p>${matHTML(Aug,{bar:n})}`+stepsHTML(R.steps,n);
+      if(R.pivots.length<n){h+=`<p><span class="pill no">singular</span> Only ${R.pivots.length} pivots for ${n} columns, so det A = 0 and A has no inverse.</p>`;}
+      else{const inv=R.M.map(r=>r.slice(n));h+=`<p><span class="pill yes">invertible</span> The left block is I, so the right block is A⁻¹:</p>${matHTML(inv)}`;}
+      out.innerHTML=h;return;
+    }
+    const hasB=bar>0;const ncoef=hasB?bar:M0[0].length;
+    const R=rref(M0,ncoef,full);
+    h+=`<p><b>Start</b> (${hasB?'augmented [A | b]':'A'}):</p>${matHTML(M0,{bar})}`;
+    h+=stepsHTML(R.steps,bar);
+    const fin=R.M;const pm=pivMap(R.pivots);
+    const rank=R.pivots.length;
+    const badRows=[];if(hasB)fin.forEach((r,i)=>{if(r.slice(0,ncoef).every(x=>x.isZero())&&r.slice(ncoef).some(x=>!x.isZero()))badRows.push(i);});
+    h+=`<p><b>Result</b> (${full?'RREF':'REF'}; pivots highlighted):</p>${matHTML(fin,{bar,piv:pm,bad:badRows})}`;
+    const pcols=R.pivots.map(p=>p[1]+1);
+    h+=`<div class="tiles"><div class="tile"><div class="k">rank A</div><div class="v">${rank}</div></div><div class="tile"><div class="k">pivot columns</div><div class="v">${pcols.join(', ')||'–'}</div></div><div class="tile"><div class="k">free columns</div><div class="v">${ncoef-rank}</div></div>${hasB?`<div class="tile"><div class="k">rank [A | b]</div><div class="v">${rank+(badRows.length?1:0)}</div></div>`:''}</div>`;
+    // need RREF to read off solution
+    const RF=full?R:rref(M0,ncoef,true);const rr=RF.M;
+    const nb=nullBasis(rr,RF.pivots,ncoef);
+    if(mode==='solve'){
+      if(badRows.length){h+=`<p><span class="pill no">no solution</span> Row ${badRows[0]+1} reads 0 = ${fin[badRows[0]][ncoef]}, which is impossible. rank A &lt; rank [A | b].</p>`;}
+      else{
+        if(hasB){const xp=Array(ncoef).fill(F0);RF.pivots.forEach(([i,c])=>{xp[c]=rr[i][ncoef];});
+          h+=`<p><span class="pill yes">${nb.free.length?'infinitely many solutions':'unique solution'}</span> rank A = rank [A | b] = ${rank}${nb.free.length?` &lt; n = ${ncoef}`:` = n`}.</p>`;
+          h+=`<p><b>Particular solution</b> (free variables = 0): x<sub>p</sub> = ${vecHTML(xp)}</p>`;}
+        if(nb.free.length){h+=`<p><b>Null space</b> (set one free variable x${nb.free.map(f=>f+1).join(', x')} to 1 at a time):</p><p>`+nb.basis.map((v,k)=>`λ${k+1}·${vecHTML(v)}`).join(' + ')+'</p>';
+          if(hasB)h+=`<p class="steps">General solution: x = x<sub>p</sub> + ${nb.basis.map((_,k)=>'λ'+(k+1)+'·n'+(k+1)).join(' + ')}. The lecture's "−1 trick" gives the same vectors times −1, which is equally correct.</p>`;}
+        else if(!hasB)h+='<p>Only x = 0 solves Ax = 0: the columns are independent.</p>';
+      }
+    }else{ // span mode
+      const nc=ncoef;
+      if(rank===nc)h+=`<p><span class="pill yes">independent</span> Every column is a pivot column, so the only combination giving 0 is the trivial one.</p>`;
+      else{h+=`<p><span class="pill no">dependent</span> Column(s) ${nb.free.map(f=>f+1).join(', ')} have no pivot. Relations (Σλᵢ·colᵢ = 0):</p>`;
+        nb.basis.forEach(v=>{h+='<p class="vec">'+combo(v,'c')+' = 0</p>';});}
+      h+=`<p><b>Basis of the span</b>: the original columns ${pcols.map(c=>'c'+c).join(', ')}, so dimension = ${rank}.</p>`;
+      if(hasB){if(badRows.length)h+=`<p><span class="pill no">b ∉ span</span> The system is inconsistent.</p>`;
+        else{const xp=Array(ncoef).fill(F0);RF.pivots.forEach(([i,c])=>{xp[c]=rr[i][ncoef];});
+          h+=`<p><span class="pill yes">b ∈ span</span> b = `+combo(xp,'c')+` (taking the free coefficients as 0).</p>`;}}
+    }
+    out.innerHTML=h;
+  }catch(e){out.innerHTML=`<p class="warn">${esc(e.message)}</p>`;}
+}
+$('rrGo').onclick=runRR;
+
+/* ================= Gram–Schmidt ================= */
+const GS_PRESETS=[['Webinar 2','1 -1 1\n-2 -1 1\n2 2 3'],['L3 p25: (3,1), (2,2)','3 1\n2 2'],['L2 p20 vectors','1 2 -3 4\n1 1 0 2\n-1 -2 1 1']];
+mkPresets($('gsPresets'),GS_PRESETS,p=>{$('gsIn').value=p[1];runGS();});
+const dot=(a,b)=>a.reduce((s,x,i)=>s.add(x.mul(b[i])),F0);
+function intDir(v){ // scale fraction vector to coprime integers
+  let L=1n;v.forEach(x=>{L=L/bgcd(L,x.d)*x.d;});let w=v.map(x=>x.n*(L/x.d));let g=0n;w.forEach(x=>g=bgcd(g,x));if(g===0n)g=1n;w=w.map(x=>x/g);return w;}
+function unitHTML(v){const w=intDir(v);const s=w.reduce((a,x)=>a+x*x,0n);return `${vecHTML(w.map(x=>new Fr(x)))} / ${sqrtNice(new Fr(s))}`;}
+function runGS(){
+  const out=$('gsOut');
+  try{const V=parseMat($('gsIn').value).M;const k=V.length;let h='<h4>Method 1: projections</h4>';const U=[];
+    for(let i=0;i<k;i++){let u=V[i].slice();let parts=[];
+      for(let j=0;j<U.length;j++){const c=dot(V[i],U[j]).div(dot(U[j],U[j]));parts.push(`⟨v${i+1},u${j+1}⟩/⟨u${j+1},u${j+1}⟩ = ${dot(V[i],U[j])}/${dot(U[j],U[j])} = ${c}`);u=u.map((x,t)=>x.sub(c.mul(U[j][t])));}
+      if(u.every(x=>x.isZero())){h+=`<p><span class="pill no">dependent</span> u${i+1} = 0, so v${i+1} is in the span of the earlier vectors. Gram–Schmidt needs independent input; v${i+1} is skipped.</p>`;continue;}
+      U.push(u);h+=`<div class="stepbox"><div class="op">u${U.length} = v${i+1}${parts.length?' − Σ projections':''}</div>${parts.map(p=>'<div class="steps">'+p+'</div>').join('')}<p>u${U.length} = ${vecHTML(u)},  ‖u${U.length}‖² = ${dot(u,u)}</p></div>`;}
+    h+='<p><b>Orthonormal basis</b>:</p>'+U.map((u,i)=>`<p>e${i+1} = ${unitHTML(u)}</p>`).join('');
+    // check
+    let ok=true;for(let i=0;i<U.length;i++)for(let j=i+1;j<U.length;j++)if(!dot(U[i],U[j]).isZero())ok=false;
+    h+=`<p class="steps">Check: every uᵢ·uⱼ (i ≠ j) = 0 ${ok?'✓':'✗'}</p>`;
+    // method 2
+    const A=V; // rows are vectors => A^T has vectors as rows
+    const n=V[0].length;const ATA=V.map(a=>V.map(b=>dot(a,b)));const Aug=ATA.map((r,i)=>r.concat(V[i]));
+    const R=rref(Aug,k,false,true);
+    h+=`<h4>Method 2 (lecture): row-reduce [AᵀA | Aᵀ] without swaps</h4>${matHTML(Aug,{bar:k})}`+stepsHTML(R.steps,k);
+    if(!R.swapNeeded){h+='<p>The right-hand rows are orthogonal (the same directions as Method 1):</p>'+R.M.map((r,i)=>{const v=r.slice(k);return v.every(x=>x.isZero())?'':`<p>row ${i+1}: ${vecHTML(v)} → ${unitHTML(v)}</p>`;}).join('');}
+    else h+='<p class="steps">A zero pivot appeared, so the vectors are dependent and AᵀA is not positive-definite.</p>';
+    out.innerHTML=h;
+  }catch(e){out.innerHTML=`<p class="warn">${esc(e.message)}</p>`;}
+}
+$('gsGo').onclick=runGS;
+
+/* ================= numeric linear algebra ================= */
+const toNum=M=>M.map(r=>r.map(x=>x instanceof Fr?x.val():x));
+const T=M=>M[0].map((_,j)=>M.map(r=>r[j]));
+const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>s+x*B[k][j],0)));
+function jacobi(Ain){ // symmetric eigen
+  const n=Ain.length;const A=Ain.map(r=>r.slice());const V=A.map((r,i)=>r.map((_,j)=>i===j?1:0));
+  for(let sweep=0;sweep<100;sweep++){let off=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)off+=A[i][j]**2;if(off<1e-22)break;
+    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-15)continue;
+      const th=(A[q][q]-A[p][p])/(2*A[p][q]);const t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1));const c=1/Math.sqrt(t*t+1),s=t*c;
+      for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq;}
+      for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk;}
+      for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq;}}}
+  const idx=[...Array(n).keys()].sort((a,b)=>A[b][b]-A[a][a]);
+  return {vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))};
+}
+function nfix(v){ // make first nonzero entry positive & clean
+  const k=v.findIndex(x=>Math.abs(x)>1e-9);if(k>=0&&v[k]<0)v=v.map(x=>-x);return v.map(x=>Math.abs(x)<1e-12?0:x);}
+const nrm=v=>Math.sqrt(v.reduce((s,x)=>s+x*x,0));
+function completeONB(cols,m){ // cols: list of orthonormal m-vectors
+  const Q=cols.map(c=>c.slice());for(let e=0;e<m&&Q.length<m;e++){let v=Array(m).fill(0);v[e]=1;Q.forEach(q=>{const d=q.reduce((s,x,i)=>s+x*v[i],0);v=v.map((x,i)=>x-d*q[i]);});const L=nrm(v);if(L>1e-8)Q.push(v.map(x=>x/L));}return Q;}
+function niceNum(x){ // recognise √(p/q) with small q
+  if(Math.abs(x)<1e-10)return '0';const s=x<0?'−':'';const a=Math.abs(x);
+  if(Math.abs(a-Math.round(a))<1e-7)return s+Math.round(a);
+  for(let q=1;q<=60;q++){const p=a*a*q;if(Math.abs(p-Math.round(p))<1e-7&&Math.round(p)>0){const P=Math.round(p);const fr=new Fr(BigInt(P),BigInt(q));
+      const r=sqrtNice(fr);if(r.length<12&&!/^\d+$/.test(r)&&!/^\d+\/\d+$/.test(r))return s+r+' ≈ '+a.toFixed(4).replace(/\.?0+$/,'');if(r.length<12)return s+r;}}
+  return s+a.toFixed(4);
+}
+
+function niceVec(v){ /* show unit vector as integer-vector / √k when possible */
+  let big=0;v.forEach(x=>{if(Math.abs(x)>Math.abs(big))big=x;});if(Math.abs(big)<1e-12)return vecHTML(v);
+  const fr=v.map(x=>ratGuess(x/big));if(fr.some(f=>f===null))return vecHTML(v);
+  let w=intDir(fr);const dir=w.reduce((s,x,i)=>s+Number(x)*v[i],0);if(dir<0)w=w.map(x=>-x);
+  const ss=w.reduce((a,x)=>a+x*x,0n);return ss===1n?vecHTML(w.map(x=>new Fr(x))):`${vecHTML(w.map(x=>new Fr(x)))} / ${sqrtNice(new Fr(ss))}`;}
+/* ---- characteristic polynomial (exact, Faddeev–LeVerrier) ---- */
+function charPoly(A){ // returns coeffs c[0..n] of det(λI − A) = Σ c_k λ^k, c_n = 1
+  const n=A.length;const I=A.map((r,i)=>r.map((_,j)=>i===j?F1:F0));let Mk=A.map(r=>r.map(()=>F0));const c=Array(n+1).fill(F0);c[n]=F1;
+  const mulF=(X,Y)=>X.map(r=>Y[0].map((_,j)=>r.reduce((s,x,k)=>s.add(x.mul(Y[k][j])),F0)));
+  for(let k=1;k<=n;k++){const AM=mulF(A,Mk);Mk=AM.map((r,i)=>r.map((x,j)=>x.add(i===j?c[n-k+1]:F0)));
+    const AMk=mulF(A,Mk);let tr=F0;for(let i=0;i<n;i++)tr=tr.add(AMk[i][i]);c[n-k]=tr.neg().div(new Fr(BigInt(k)));}
+  return c;
+}
+function detF(A){const n=A.length;const R=rref(A,n,false);let d=F1;if(R.pivots.length<n)return F0;
+  const swaps=R.steps.filter(s=>s.op.includes('↔')).length;for(let i=0;i<n;i++)d=d.mul(R.refM[i][i]);return swaps%2?d.neg():d;}
+function polyStr(c,v){ // c[k] coeff of v^k, highest first
+  const n=c.length-1;let s='';for(let k=n;k>=0;k--){const x=c[k];if(x.isZero())continue;const neg=x.n<0n;const ab=neg?x.neg():x;
+    const coef=(ab.eq(F1)&&k>0)?'':ab.toString();const term=k===0?ab.toString():coef+(coef&&coef.includes('/')?'·':'')+v+(k>1?sup(k):'');
+    s+=s===''?(neg?'−':'')+term:(neg?' − ':' + ')+term;}return s||'0';}
+function sup(k){return String(k).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');}
+function roots(cf){ // numeric roots of monic poly (Durand–Kerner), cf numbers low→high, monic
+  const n=cf.length-1;if(n===0)return [];if(n===1)return [[-cf[0],0]];
+  const ev=(z)=>{let re=1,im=0;for(let k=n-1;k>=0;k--){const r2=re*z[0]-im*z[1]+cf[k],i2=re*z[1]+im*z[0];re=r2;im=i2;}return [re,im];};
+  let Z=[...Array(n).keys()].map(k=>{const a=2*Math.PI*k/n+0.4;const R=1+Math.max(...cf.map(Math.abs));return [R*Math.cos(a)*0.7,R*Math.sin(a)*0.7];});
+  for(let it=0;it<2000;it++){let mv=0;Z=Z.map((z,i)=>{let num=ev(z);let den=[1,0];Z.forEach((w,j)=>{if(i!==j){const d=[z[0]-w[0],z[1]-w[1]];den=[den[0]*d[0]-den[1]*d[1],den[0]*d[1]+den[1]*d[0]];}});
+      const dd=den[0]**2+den[1]**2||1e-30;const q=[(num[0]*den[0]+num[1]*den[1])/dd,(num[1]*den[0]-num[0]*den[1])/dd];mv=Math.max(mv,Math.hypot(q[0],q[1]));return [z[0]-q[0],z[1]-q[1]];});
+    if(mv<1e-14)break;}
+  return Z.map(z=>[z[0],Math.abs(z[1])<1e-7?0:z[1]]);
+}
+function ratGuess(x){for(let q=1;q<=24;q++){const p=Math.round(x*q);if(Math.abs(p/q-x)<1e-7)return new Fr(BigInt(p),BigInt(q));}return null;}
+function numNull(M,tol){ // numeric null space via RREF with tolerance
+  const A=M.map(r=>r.slice()),m=A.length,n=A[0].length;const piv=[];let r=0;
+  for(let c=0;c<n&&r<m;c++){let p=r,best=Math.abs(A[r][c]);for(let i=r+1;i<m;i++)if(Math.abs(A[i][c])>best){best=Math.abs(A[i][c]);p=i;}
+    if(best<tol)continue;[A[p],A[r]]=[A[r],A[p]];const pv=A[r][c];A[r]=A[r].map(x=>x/pv);for(let i=0;i<m;i++)if(i!==r){const f=A[i][c];A[i]=A[i].map((x,j)=>x-f*A[r][j]);}piv.push(c);r++;}
+  const free=[];for(let j=0;j<n;j++)if(!piv.includes(j))free.push(j);
+  return free.map(f=>{const v=Array(n).fill(0);v[f]=1;piv.forEach((c,i)=>v[c]=-A[i][f]);return v;});
+}
+
+/* ================= eigen solver ================= */
+const EG_PRESETS=[['Webinar P1B','3 0 -1\n2 3 1\n-3 4 5'],['[[1,1],[1,1]]','1 1\n1 1'],['Defective [[0,1],[0,0]]','0 1\n0 0'],['Rotation 90°','0 -1\n1 0'],['L5 p8 symmetric','2.5 -1\n-1 2.5'],['L5 p6','1 4\n2 3'],['Webinar diagonalise','1 0 0 0\n1 -1 0 0\n1 0 -2 0\n0 -1 0 2'],['Repeated λ, symmetric','2 1 1\n1 2 1\n1 1 2'],['Defective 3×3 (AM 2, GM 1)','2 0 0\n1 2 0\n0 0 3'],['[[4,1],[2,3]]','4 1\n2 3'],['Hessian, 3-var example','2 -1 0\n-1 2 -1\n0 -1 2']];
+mkPresets($('egPresets'),EG_PRESETS,p=>{$('egIn').value=p[1];runEG();});
+function runEG(){
+  const out=$('egOut');
+  try{const A=parseMat($('egIn').value).M;const n=A.length;if(A[0].length!==n)throw new Error('needs a square matrix');if(n>5)throw new Error('max 5×5');
+    let tr=F0;for(let i=0;i<n;i++)tr=tr.add(A[i][i]);const det=detF(A);const c=charPoly(A);
+    const sign=n%2?-1n:1n;const cA=c.map(x=>x.mul(new Fr(sign)));
+    let h=`<div class="tiles"><div class="tile"><div class="k">trace</div><div class="v">${tr}</div></div><div class="tile"><div class="k">det</div><div class="v">${det}</div></div><div class="tile"><div class="k">rank</div><div class="v">${rref(A,n,false).pivots.length}</div></div></div>`;
+    h+=`<p><b>Characteristic polynomial</b> det(A − λI) = ${polyStr(cA,'λ')}</p><p class="steps">Check: constant term = det A = ${det}; λ${sup(n-1)} coefficient = (−1)${sup(n-1)}·tr A = ${cA[n-1]}.</p>`;
+    // test value
+    const tv=$('egTest').value.trim();
+    if(tv){try{const lam=Fr.parse(tv);const B=A.map((r,i)=>r.map((x,j)=>i===j?x.sub(lam):x));const R=rref(B,n,true);const nb=nullBasis(R.M,R.pivots,n);
+      h+=`<div class="stepbox"><div class="op">Is λ = ${lam} an eigenvalue? Row-reduce A − ${lam}I:</div>${matHTML(B)} → ${matHTML(R.M,{piv:pivMap(R.pivots)})}`+
+        (nb.basis.length?`<p><span class="pill yes">yes</span> rank(A − ${lam}I) = ${R.pivots.length} &lt; ${n}. Eigenvector(s): ${nb.basis.map(vecHTML).join(', ')}</p>`:`<p><span class="pill no">no</span> Full rank, so only x = 0 solves (A − ${lam}I)x = 0.</p>`)+'</div>';}catch(e){}}
+    const sym=A.every((r,i)=>r.every((x,j)=>x.eq(A[j][i])));
+    const cf=c.map(x=>x.val());const rs=sym?jacobi(toNum(A)).vals.map(v=>[v,0]):roots(cf);
+    // cluster
+    const groups=[];rs.forEach(z=>{const g=groups.find(g=>Math.hypot(g.z[0]-z[0],g.z[1]-z[1])<1e-5*(1+Math.abs(z[0])));if(g){g.am++;g.z=[(g.z[0]*(g.am-1)+z[0])/g.am,(g.z[1]*(g.am-1)+z[1])/g.am];}else groups.push({z,am:1});});
+    groups.sort((a,b)=>b.z[0]-a.z[0]||b.z[1]-a.z[1]);
+    let totalGM=0,allReal=true;
+    h+='<table><tr><th>λ</th><th class="num">AM</th><th class="num">GM</th><th>Eigenvectors (basis of E<sub>λ</sub>)</th></tr>';
+    groups.forEach(g=>{const [re,im]=g.z;if(im!==0){allReal=false;h+=`<tr><td>${nfmt(re)} ${im>0?'+':'−'} ${nfmt(Math.abs(im))}i</td><td class="num">${g.am}</td><td class="num">–</td><td>complex, so no real eigenvector</td></tr>`;return;}
+      const rg=ratGuess(re);let vecs,lamS;
+      if(rg&&charPoly(A).reduce((s,x,k)=>s.add(x.mul(powF(rg,k))),F0).isZero()){const B=A.map((r,i)=>r.map((x,j)=>i===j?x.sub(rg):x));const R=rref(B,n,true);vecs=nullBasis(R.M,R.pivots,n).basis.map(vecHTML);lamS=rg.toString();}
+      if(!vecs||(sym&&vecs.length<g.am)){ /* symmetric ⇒ GM = AM; numeric path handles near-repeated roots */const B=toNum(A).map((r,i)=>r.map((x,j)=>i===j?x-re:x));const sc=Math.max(1,...B.flat().map(Math.abs));vecs=numNull(B,1e-6*sc).map(v=>{const L=nrm(v);return niceVec(nfix(v.map(x=>x/L)));});lamS=niceNum(re);}
+      totalGM+=vecs.length;h+=`<tr><td>${lamS}</td><td class="num">${g.am}</td><td class="num">${vecs.length}</td><td>${vecs.join(', ')}</td></tr>`;});
+    h+='</table>';
+    const diag=allReal&&totalGM===n;
+    h+=`<p>${diag?'<span class="pill yes">diagonalisable</span> There are n independent eigenvectors, so A = PDP⁻¹ with D = diag(λ).':'<span class="pill no">not diagonalisable over ℝ</span> '+(allReal?'GM &lt; AM for some λ: there are too few eigenvectors.':'Some eigenvalues are complex.')}</p>`;
+    if(sym){const J=jacobi(toNum(A));h+=`<p><b>Symmetric ⇒ spectral theorem:</b> A = QΛQᵀ with orthonormal Q (columns = unit eigenvectors) and Λ = diag(${J.vals.map(niceNum).join(', ')})</p>${matHTML(T(J.vecs.map(nfix)),{fmt:x=>nfmt(x)})}`;
+      if(J.vals.every(v=>v>1e-10))h+='<p class="steps">All λ &gt; 0, so A is symmetric positive-definite (it has a Cholesky factor).</p>';}
+    out.innerHTML=h;
+  }catch(e){out.innerHTML=`<p class="warn">${esc(e.message)}</p>`;}
+}
+function powF(x,k){let r=F1;for(let i=0;i<k;i++)r=r.mul(x);return r;}
+$('egGo').onclick=runEG;
+
+/* ================= Cholesky ================= */
+function runCH(){
+  const out=$('chOut');
+  try{const A=toNum(parseMat($('chIn').value).M);const n=A.length;if(A[0].length!==n)throw new Error('needs a square matrix');
+    if(!A.every((r,i)=>r.every((x,j)=>Math.abs(x-A[j][i])<1e-12)))throw new Error('Cholesky needs a symmetric matrix');
+    const L=A.map(r=>r.map(()=>0));let h='';
+    for(let j=0;j<n;j++){let s=A[j][j];let terms=[];for(let k=0;k<j;k++){s-=L[j][k]**2;terms.push(`l${j+1}${k+1}²`);}
+      if(s<=1e-12){h+=`<p><span class="pill no">not positive-definite</span> l${j+1}${j+1}² = ${nfmt(s)} ≤ 0, so Cholesky fails.</p>`;out.innerHTML=h;return;}
+      L[j][j]=Math.sqrt(s);h+=`<p class="vec">l${j+1}${j+1} = √(a${j+1}${j+1}${terms.length?' − '+terms.join(' − '):''}) = √${nfmt(s)} = ${niceNum(L[j][j])}</p>`;
+      for(let i=j+1;i<n;i++){let t=A[i][j];let tt=[];for(let k=0;k<j;k++){t-=L[i][k]*L[j][k];tt.push(`l${i+1}${k+1}·l${j+1}${k+1}`);}L[i][j]=t/L[j][j];
+        h+=`<p class="vec">l${i+1}${j+1} = (a${i+1}${j+1}${tt.length?' − '+tt.join(' − '):''}) / l${j+1}${j+1} = ${niceNum(L[i][j])}</p>`;}}
+    h+=`<p><b>L</b> = ${matHTML(L,{fmt:x=>nfmt(x)})}  so A = LLᵀ = ${matHTML(mm(L,T(L)),{fmt:x=>nfmt(x)})} ✓</p>`;
+    out.innerHTML=h;
+  }catch(e){out.innerHTML=`<p class="warn">${esc(e.message)}</p>`;}
+}
+$('chGo').onclick=runCH;
+
+/* ================= SVD ================= */
+const SV_PRESETS=[['L5 p18','1 0 1\n-2 1 0'],['Webinar P4','2 1\n1 0\n0 1'],['Webinar Q5 (rank 1)','-3 1\n6 -2\n6 -2'],['Webinar P3B','3 2 2\n2 3 -2'],['L5 p30 spectral norm','1 2\n3 4'],['Ill-conditioned','1 1\n1 1.001']];
+mkPresets($('svPresets'),SV_PRESETS,p=>{$('svIn').value=p[1];runSV();});
+function runSV(){
+  const out=$('svOut');
+  try{const AF=parseMat($('svIn').value).M;const m=AF.length,n=AF[0].length;if(m>5||n>5)throw new Error('max 5×5');
+    const A=toNum(AF);
+    const ATAF=AF[0].map((_,i)=>AF[0].map((_,j)=>AF.reduce((s,r)=>s.add(r[i].mul(r[j])),F0)));
+    const cp=charPoly(ATAF);const sign=n%2?-1n:1n;
+    let h=`<div class="stepbox"><div class="op">Step 1: AᵀA (${n}×${n}, symmetric)</div>${matHTML(ATAF)}</div>`;
+    h+=`<div class="stepbox"><div class="op">Step 2: eigenvalues of AᵀA</div><p>det(AᵀA − λI) = ${polyStr(cp.map(x=>x.mul(new Fr(sign))),'λ')}</p>`;
+    const J=jacobi(toNum(ATAF));const lam=J.vals.map(v=>Math.abs(v)<1e-10?0:v);
+    h+=`<p>λ = ${lam.map(niceNum).join(', ')}</p></div>`;
+    const r=lam.filter(v=>v>1e-10).length;const sig=lam.slice(0,Math.min(m,n)).map(v=>Math.sqrt(Math.max(0,v)));
+    const Sig=Array.from({length:m},(_,i)=>Array.from({length:n},(_,j)=>i===j&&i<sig.length?sig[i]:0));
+    h+=`<div class="stepbox"><div class="op">Step 3–4: σᵢ = √λᵢ (decreasing), Σ is ${m}×${n} like A. rank = ${r}</div><p>σ = ${sig.map(niceNum).join(', ')}</p>${matHTML(Sig,{fmt:x=>nfmt(x)})}</div>`;
+    const V=J.vecs.map(nfix);
+    h+=`<div class="stepbox"><div class="op">Step 5: V = unit eigenvectors of AᵀA (columns). Signs are arbitrary: flipping vᵢ flips uᵢ too, so your answer may differ by a sign from the slides.</div>${V.map((v,i)=>`<p>v${i+1} = ${niceVec(v)}</p>`).join('')}</div>`;
+    const Ucols=[];for(let i=0;i<r;i++){const Av=A.map(row=>row.reduce((s,x,k)=>s+x*V[i][k],0));Ucols.push(Av.map(x=>x/sig[i]));}
+    const Ufull=completeONB(Ucols,m).map(v=>v.map(x=>Math.abs(x)<1e-12?0:x));
+    h+=`<div class="stepbox"><div class="op">Step 6: uᵢ = A vᵢ / σᵢ for σᵢ &gt; 0${m>r?', then complete to an orthonormal basis of ℝ'+sup(m)+' (Gram–Schmidt)':''}</div>${Ufull.map((u,i)=>`<p>u${i+1} = ${niceVec(u)}${i>=r?' <span class="steps">(completion)</span>':''}</p>`).join('')}</div>`;
+    const Um=T(Ufull),Vm=T(V);const Rec=mm(mm(Um,Sig),T(Vm));let err=0;Rec.forEach((row,i)=>row.forEach((x,j)=>err=Math.max(err,Math.abs(x-A[i][j]))));
+    h+=`<div class="stepbox"><div class="op">Step 7: A = UΣVᵀ</div>${matHTML(Um,{fmt:x=>nfmt(x,3)})}${matHTML(Sig,{fmt:x=>nfmt(x,3)})}${matHTML(T(Vm),{fmt:x=>nfmt(x,3)})}<p class="steps">max |UΣVᵀ − A| = ${err.toExponential(1)} ✓</p></div>`;
+    const kap=(r===Math.min(m,n))?sig[0]/sig[r-1]:Infinity;
+    h+=`<div class="tiles"><div class="tile"><div class="k">spectral norm ‖A‖₂ = σ₁</div><div class="v">${nfmt(sig[0])}</div></div><div class="tile"><div class="k">condition number κ</div><div class="v">${isFinite(kap)?nfmt(kap,2):'∞ (singular)'}</div></div></div>`;
+    if(r>1){h+=`<div class="controls"><label>Rank-k approximation, k = <input type="range" id="svK" min="1" max="${r}" value="1"><output id="svKo"></output></label></div><div id="svKout"></div>`;}
+    out.innerHTML=h;
+    if(r>1){const upd=()=>{const k=+$('svK').value;$('svKo').textContent=k;const Ak=A.map((row,i)=>row.map((_,j)=>{let s=0;for(let t=0;t<k;t++)s+=sig[t]*Ufull[t][i]*V[t][j];return s;}));
+        $('svKout').innerHTML=`Â(${k}) = Σ_{i≤${k}} σᵢuᵢvᵢᵀ = ${matHTML(Ak,{fmt:x=>nfmt(x,3)})} <span class="steps">‖A − Â(${k})‖₂ = σ${k+1} = ${nfmt(sig[k]||0)}</span>`;};$('svK').oninput=upd;upd();}
+  }catch(e){out.innerHTML=`<p class="warn">${esc(e.message)}</p>`;}
+}
+$('svGo').onclick=runSV;
+
+/* ================= power method ================= */
+$('pmGo').onclick=()=>{const out=$('pmOut');try{const A=toNum(parseMat($('pmIn').value).M);const n=A.length;if(A[0].length!==n)throw new Error('square matrix needed');
+  let x=Array(n).fill(1);let h='<table><tr><th>k</th><th>x_k (normalised)</th><th class="num">Rayleigh xᵀAx / xᵀx</th></tr>';const K=Math.min(40,Math.max(1,+$('pmK').value||8));
+  for(let k=1;k<=K;k++){const y=A.map(r=>r.reduce((s,a,j)=>s+a*x[j],0));const L=nrm(y);if(L<1e-14)throw new Error('Ax = 0: the start vector is in the null space');x=y.map(v=>v/L);
+    const Ax=A.map(r=>r.reduce((s,a,j)=>s+a*x[j],0));const rq=x.reduce((s,v,i)=>s+v*Ax[i],0);h+=`<tr><td>${k}</td><td>${vecHTML(x)}</td><td class="num">${nfmt(rq,6)}</td></tr>`;}
+  h+='</table>';const sym=A.every((r,i)=>r.every((v,j)=>Math.abs(v-A[j][i])<1e-12));if(sym){const J=jacobi(A);h+=`<p class="steps">True eigenvalues: ${J.vals.map(v=>nfmt(v,6)).join(', ')} → convergence ratio |λ₂/λ₁| = ${nfmt(Math.abs(J.vals[1]/J.vals[0]),3)}</p>`;}
+  out.innerHTML=h;}catch(e){out.innerHTML=`<p class="warn">${esc(e.message)}</p>`;}};
+
+/* ================= inner product widget ================= */
+function ipUpd(){const a=+$('ipA').value;$('ipAo').textContent=a;const xy=-a+1,xx=a+1,yy=a+1;const c=xy/Math.sqrt(xx*yy);$('ipXY').textContent=nfmt(xy,3);$('ipCos').textContent=nfmt(c,3);$('ipW').textContent=nfmt(Math.acos(c)*180/Math.PI,1)+'°';}
+$('ipA').oninput=ipUpd;ipUpd();
+
+/* ================= linear map visual ================= */
+function lmUpd(){const a=+$('lmA').value,b=+$('lmB').value,c=+$('lmC').value,d=+$('lmD').value;['A','B','C','D'].forEach((k,i)=>$('lm'+k+'o').textContent=[a,b,c,d][i]);
+  const el=$('lmPlot');el.innerHTML='';const W=320,R=4.2;const svg=S('svg',{viewBox:`0 0 ${W} ${W}`,class:'plot'},el);const P=v=>W/2+v/R*(W/2-10);const Q=v=>W/2-v/R*(W/2-10);
+  for(let g=-4;g<=4;g++){S('line',{x1:P(g),x2:P(g),y1:Q(-4),y2:Q(4),class:'grid'},svg);S('line',{y1:Q(g),y2:Q(g),x1:P(-4),x2:P(4),class:'grid'},svg);}
+  S('line',{x1:P(-4),x2:P(4),y1:Q(0),y2:Q(0),class:'axis'},svg);S('line',{y1:Q(-4),y2:Q(4),x1:P(0),x2:P(0),class:'axis'},svg);
+  let p1='',p2='';for(let t=0;t<=64;t++){const th=t/64*2*Math.PI,x=Math.cos(th),y=Math.sin(th);p1+=(t?'L':'M')+P(x)+','+Q(y);p2+=(t?'L':'M')+P(a*x+b*y)+','+Q(c*x+d*y);}
+  S('path',{d:p1,class:'mut'},svg);S('path',{d:p2,class:'s3',style:'fill:var(--series-3);fill-opacity:.08'},svg);
+  const tr=a+d,det=a*d-b*c,disc=tr*tr-4*det;let tiles=`<div class="tile"><div class="k">det (area ×)</div><div class="v">${nfmt(det,2)}</div></div><div class="tile"><div class="k">trace</div><div class="v">${nfmt(tr,2)}</div></div>`;
+  let txt='';
+  if(disc>=-1e-12){const l1=(tr+Math.sqrt(Math.max(0,disc)))/2,l2=(tr-Math.sqrt(Math.max(0,disc)))/2;tiles+=`<div class="tile"><div class="k">eigenvalues</div><div class="v">${nfmt(l1,2)}, ${nfmt(l2,2)}</div></div>`;
+    [l1,l2].forEach(l=>{let v=Math.abs(b)>1e-9?[b,l-a]:Math.abs(c)>1e-9?[l-d,c]:(Math.abs(l-a)<1e-9?[1,0]:[0,1]);const L=nrm(v)||1;v=v.map(x=>x/L);
+      S('line',{x1:P(-v[0]*4),y1:Q(-v[1]*4),x2:P(v[0]*4),y2:Q(v[1]*4),style:'stroke:var(--series-1);stroke-width:1;stroke-dasharray:4 3;opacity:.7'},svg);
+      S('line',{x1:P(0),y1:Q(0),x2:P(v[0]*l),y2:Q(v[1]*l),class:'s1'},svg);});
+    txt=`Real eigenvalues: along each blue line, A just scales by λ.`;}
+  else{tiles+=`<div class="tile"><div class="k">eigenvalues</div><div class="v">${nfmt(tr/2,2)} ± ${nfmt(Math.sqrt(-disc)/2,2)}i</div></div>`;txt='Complex eigenvalues: A rotates every direction, so no real eigenvector exists.';}
+  const J=jacobi([[a*a+c*c,a*b+c*d],[a*b+c*d,b*b+d*d]]);const s=J.vals.map(v=>Math.sqrt(Math.max(0,v)));
+  J.vecs.forEach((v,i)=>{const u=[a*v[0]+b*v[1],c*v[0]+d*v[1]];S('line',{x1:P(0),y1:Q(0),x2:P(u[0]),y2:Q(u[1]),class:'s2'},svg);});
+  tiles+=`<div class="tile"><div class="k">σ₁, σ₂</div><div class="v">${nfmt(s[0],2)}, ${nfmt(s[1],2)}</div></div>`;
+  txt+=` The ellipse's half-axes have lengths σ₁ and σ₂, and σ₁σ₂ = |det|. ${Math.abs(b-c)<1e-9?'A is symmetric, so the eigenvectors are perpendicular and coincide with the singular directions.':'A is not symmetric, so the eigen and singular directions differ.'}`;
+  $('lmTiles').innerHTML=tiles;$('lmTxt').innerHTML=txt;}
+['lmA','lmB','lmC','lmD'].forEach(k=>$(k).oninput=lmUpd);lmUpd();
+
+/* ================= Taylor ================= */
+const TY={
+  sc:{f:x=>Math.sin(x)+Math.cos(x),d:(k,x)=>[Math.sin(x)+Math.cos(x),Math.cos(x)-Math.sin(x),-Math.sin(x)-Math.cos(x),-Math.cos(x)+Math.sin(x)][k%4],yd:[-3,3]},
+  exp:{f:Math.exp,d:(k,x)=>Math.exp(x),yd:[-1,8]},
+  ln:{f:x=>x>-1?Math.log(1+x):NaN,d:(k,x)=>k===0?Math.log(1+x):((k%2?1:-1)*fact(k-1)/Math.pow(1+x,k)),yd:[-3,2],min:-0.95},
+  x4:{f:x=>x**4,d:(k,x)=>k>4?0:fact(4)/fact(4-k)*x**(4-k),yd:[-1,10]},
+  sin:{f:Math.sin,d:(k,x)=>[Math.sin(x),Math.cos(x),-Math.sin(x),-Math.cos(x)][k%4],yd:[-2,2]}};
+function fact(k){let r=1;for(let i=2;i<=k;i++)r*=i;return r;}
+function tyUpd(){const key=$('tyF').value,F=TY[key];let x0=+$('tyX0').value;if(F.min!==undefined&&x0<=F.min)x0=F.min+0.05;const n=+$('tyN').value;$('tyX0o').textContent=x0;$('tyNo').textContent=n;
+  const co=[...Array(n+1).keys()].map(k=>F.d(k,x0)/fact(k));const Tn=x=>co.reduce((s,c,k)=>s+c*Math.pow(x-x0,k),0);
+  const el=$('tyPlot');el.innerHTML='';const W=620,H=280,m={l:40,r:12,t:10,b:28};const xd=[-4,4],yd=F.yd;
+  const svg=S('svg',{viewBox:`0 0 ${W} ${H}`,class:'plot'},el);const X=v=>m.l+(v-xd[0])/(xd[1]-xd[0])*(W-m.l-m.r),Y=v=>H-m.b-(v-yd[0])/(yd[1]-yd[0])*(H-m.t-m.b);
+  for(let g=-4;g<=4;g++){S('line',{x1:X(g),x2:X(g),y1:Y(yd[0]),y2:Y(yd[1]),class:'grid'},svg);S('text',{x:X(g),y:H-10,class:'tick','text-anchor':'middle'},svg).textContent=g;}
+  S('line',{x1:X(xd[0]),x2:X(xd[1]),y1:Y(0),y2:Y(0),class:'axis'},svg);
+  const path=(fn,cls)=>{let d='',pen=false;for(let i=0;i<=400;i++){const x=xd[0]+i/400*(xd[1]-xd[0]);const y=fn(x);if(!isFinite(y)||y<yd[0]-5||y>yd[1]+5){pen=false;continue;}const yy=Math.max(yd[0]-1,Math.min(yd[1]+1,y));d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(yy).toFixed(1);pen=true;}S('path',{d,class:cls},svg);};
+  const cp=S('clipPath',{id:'tyc'},svg);S('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b},cp);
+  const g=S('g',{'clip-path':'url(#tyc)'},svg);const p0=svg;
+  path(F.f,'s1');path(Tn,'s2');[...svg.querySelectorAll('path')].forEach(p=>g.appendChild(p));
+  S('circle',{cx:X(x0),cy:Y(F.f(x0)),r:5,class:'d2'},svg);
+  $('tyTxt').innerHTML=`<span style="color:var(--series-1)">■</span> f(x)   <span style="color:var(--series-2)">■</span> T${n}(x) = `+co.map((c,k)=>Math.abs(c)<1e-12?null:`${nfmt(c,4)}${k?'·(x'+(x0>=0?' − '+x0:' + '+(-x0))+')'+(k>1?sup(k):''):''}`).filter(Boolean).join(' + ').replace(/\+ -/g,'− ').replace(/\(x − 0\)/g,'x')+`<br>Coefficients are f⁽ᵏ⁾(x₀)/k!. ${key==='x4'&&n>=4?'For x⁴, T₄ is already exact (all later derivatives are 0).':''}`;}
+['tyF','tyX0','tyN'].forEach(k=>$(k).oninput=tyUpd);tyUpd();
+
+/* ================= Hessian / critical point ================= */
+function hsUpd(){const a=+$('hsA').value,b=+$('hsB').value,c=+$('hsC').value,d=+$('hsD').value,e=+$('hsE').value;
+  const H=[[2*a,b],[b,2*c]];const D=4*a*c-b*b;let h=`<p>∇f = (${2*a}x + ${b}y + ${d},  ${b}x + ${2*c}y + ${e})</p>`.replace(/\+ -/g,'− ');h+=`<p>H = [[${2*a}, ${b}], [${b}, ${2*c}]]   (constant for a quadratic)</p>`;
+  const J=jacobi(H);h+=`<p>eig(H) = ${J.vals.map(v=>nfmt(v,3)).join(', ')};  D = f_xx·f_yy − f_xy² = ${nfmt(D,3)}</p>`;let pt=null;
+  if(Math.abs(D)<1e-12)h+='<p><span class="pill no">D = 0</span> H is singular: there is no unique critical point (a line of them, or none), and the test is inconclusive.</p>';
+  else{const x=(b*e-2*c*d)/D,y=(b*d-2*a*e)/D;pt=[x,y];const f=a*x*x+b*x*y+c*y*y+d*x+e*y;const cls=D>0?(a>0?'minimum':'maximum'):'saddle point';
+    h+=`<p>Solve ∇f = 0 → (x, y) = (${nfmt(x,3)}, ${nfmt(y,3)}), f = ${nfmt(f,3)}</p><p><span class="pill ${cls==='saddle point'?'no':'yes'}">${cls}</span> ${D>0?(a>0?'D &gt; 0 and f_xx &gt; 0: H is positive-definite, so f is convex.':'D &gt; 0 and f_xx &lt; 0: H is negative-definite.'):'D &lt; 0: the eigenvalues of H have mixed signs.'}</p>`;}
+  $('hsOut').innerHTML=h;
+  const el=$('hsPlot');el.innerHTML='';const W=300,N=40;const cx=pt?pt[0]:0,cy=pt?pt[1]:0,R=4;const svg=S('svg',{viewBox:`0 0 ${W} ${W}`,class:'plot'},el);
+  const vals=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=cx-R+(i+.5)/N*2*R,y=cy+R-(j+.5)/N*2*R;vals.push([i,j,a*x*x+b*x*y+c*y*y+d*x+e*y]);}
+  const lo=Math.min(...vals.map(v=>v[2])),hi=Math.max(...vals.map(v=>v[2]));const cs=['--seq-1','--seq-2','--seq-3','--seq-4'];
+  vals.forEach(([i,j,v])=>{const t=(v-lo)/(hi-lo||1);const k=Math.min(3,Math.floor(t*4));const r=S('rect',{x:i*W/N,y:j*W/N,width:W/N+.5,height:W/N+.5,style:`fill:var(${cs[k]});opacity:${0.25+0.6*((t*4)%1*0.3+0.7)}`},svg);});
+  if(pt)S('circle',{cx:W/2,cy:W/2,r:6,class:'d2'},svg);
+  S('rect',{x:6,y:6,width:12,height:12,style:'fill:var(--seq-1)'},svg);S('text',{x:22,y:16,class:'lab2'},svg).textContent='low f';S('rect',{x:66,y:6,width:12,height:12,style:'fill:var(--seq-4)'},svg);S('text',{x:82,y:16,class:'lab2'},svg).textContent='high f';
+}
+$('hsGo').onclick=hsUpd;['hsA','hsB','hsC','hsD','hsE'].forEach(k=>$(k).oninput=hsUpd);hsUpd();
+
+/* ================= webinar "open in solver" ================= */
+document.querySelectorAll('button.mini').forEach(b=>{b.style.fontSize='12px';b.style.padding='2px 8px';b.onclick=()=>{
+  if(b.dataset.rr){$('rrIn').value=b.dataset.rr.split(';').join('\n');$('rrMode').value=b.dataset.mode||'solve';runRR();$('rrIn').scrollIntoView({behavior:'smooth',block:'center'});}
+  if(b.dataset.gs){$('gsIn').value=b.dataset.gs.split(';').join('\n');runGS();$('gsIn').scrollIntoView({behavior:'smooth',block:'center'});}
+  if(b.dataset.eg){$('egIn').value=b.dataset.eg.split(';').join('\n');$('egTest').value=b.dataset.eg.startsWith('3 0 -1')?'4':'';runEG();$('egIn').scrollIntoView({behavior:'smooth',block:'center'});}
+  if(b.dataset.sv){$('svIn').value=b.dataset.sv.split(';').join('\n');runSV();$('svIn').scrollIntoView({behavior:'smooth',block:'center'});}};});
+
+/* ================= quiz ================= */
+const QZ=[
+ ['How many solutions can a linear system have?','0, 1 or infinitely many. Never exactly 2: if x and y are solutions, so is every point on the line through them.'],
+ ['When is Ax = b solvable? When is the solution unique?','Solvable ⇔ rank A = rank [A | b]. Unique ⇔ also rank = n (no free variables).'],
+ ['What are the three elementary row operations, and why must the scale factor be non-zero?','Swap; multiply a row by λ ≠ 0; add a multiple of a row to another. Scaling by 0 destroys an equation, so the solution set changes.'],
+ ['General solution of Ax = b?','A particular solution plus any combination of a basis of the null space N(A).'],
+ ['Is the line x = 1 in ℝ² a subspace?','No: it doesn\'t contain 0 and isn\'t closed under scaling.'],
+ ['Why is the null space a subspace?','A(x + y) = Ax + Ay = 0 and A(λx) = λAx = 0. It also contains 0.'],
+ ['5 vectors in ℝ⁴: independent?','Never. There are at most 4 pivots, so at least one column is free.'],
+ ['How do you get a basis of span{x1 … xm}?','Put them as columns, row-reduce, and take the ORIGINAL vectors at the pivot columns.'],
+ ['State rank–nullity.','rank(A) + dim N(A) = number of columns n.'],
+ ['When does xᵀAy define an inner product?','When A is symmetric positive-definite.'],
+ ['Is the Manhattan norm induced by an inner product?','No (it fails the parallelogram law).'],
+ ['State Cauchy–Schwarz and the trick in its proof.','|⟨x, y⟩| ≤ ‖x‖‖y‖. Expand ‖u − αv‖² ≥ 0 with α = uᵀv/vᵀv.'],
+ ['What does an orthogonal matrix preserve? What is its inverse?','Lengths and angles. Q⁻¹ = Qᵀ.'],
+ ['Why does row-reducing [AᵀA | Aᵀ] give orthogonal rows?','AᵀA = LU, the right block becomes Qᵀ = L⁻¹Aᵀ, and QᵀQ = U(L⁻¹)ᵀ is both triangular and symmetric, hence diagonal.'],
+ ['Effect on det of: swapping rows, adding a multiple of a row, scaling the whole matrix by c?','×(−1); unchanged; ×cⁿ.'],
+ ['Coefficients c₀ and c_{n−1} of det(A − λI)?','c₀ = det A; c_{n−1} = (−1)^{n−1} tr A.'],
+ ['Sum and product of the eigenvalues?','Sum = trace, product = determinant.'],
+ ['Eigenvalues of a triangular matrix?','The diagonal entries.'],
+ ['Give a matrix with AM ≠ GM.','[[0,1],[0,0]]: λ = 0 has AM 2 but GM 1. It is not diagonalisable.'],
+ ['What does the spectral theorem say?','Real symmetric A has real eigenvalues and an orthonormal eigenbasis: A = QΛQᵀ.'],
+ ['Show that the eigenvalues of a symmetric matrix are real.','xᴴAx is its own conjugate, hence real; xᴴx is real; so λ = xᴴAx / xᴴx is real.'],
+ ['Max of xᵀAx subject to ‖x‖ = 1?','λ_max of the symmetric part (A + Aᵀ)/2, reached at its eigenvector.'],
+ ['How do you get the characteristic polynomial of cA from A\'s?','Multiply the coefficient aₖ (of λᵏ, monic form) by c^{n−k}.'],
+ ['When does a Cholesky factorisation exist? One use?','For symmetric positive-definite A. Sampling from N(μ, Σ) as μ + Lz.'],
+ ['How do you compute Aᵏ quickly?','A = PDP⁻¹ ⇒ Aᵏ = PDᵏP⁻¹.'],
+ ['Where do U, V and σ come from in the SVD?','V: eigenvectors of AᵀA. U: eigenvectors of AAᵀ. σᵢ = √λᵢ(AᵀA). Use uᵢ = Avᵢ/σᵢ so the signs match.'],
+ ['What shape is Σ for A ∈ ℝ^{3×2}?','3×2, the same as A, with zero padding.'],
+ ['Spectral norm of A? Best rank-k error?','σ₁. ‖A − Â(k)‖₂ = σ_{k+1}.'],
+ ['Three differences between EVD and SVD?','SVD exists for every matrix (EVD: square and diagonalisable only); U and V are orthonormal (P need not be); σ ≥ 0 is real (λ can be negative or complex).'],
+ ['Taylor coefficients of x⁴ around 1?','1, 4, 6, 4, 1, i.e. f⁽ᵏ⁾(1)/k!. Not 1, 4, 12, 24, 24.'],
+ ['Is the gradient a row or a column in T1?','A row vector (1×n). The Jacobian of f: ℝⁿ → ℝᵐ is m×n.'],
+ ['d(xᵀAx)/dx?','xᵀ(A + Aᵀ), which is 2xᵀA if A is symmetric.'],
+ ['How do you classify a critical point with the Hessian?','All eigenvalues of H &gt; 0 ⇒ min; all &lt; 0 ⇒ max; mixed signs ⇒ saddle; some = 0 ⇒ inconclusive.'],
+ ['Columns 2 and 4 of A are swapped. How does the solution of Ax = b change?','Entries x₂ and x₄ trade places: (AP)(P⁻¹x) = b, and rank/uniqueness are unchanged.'],
+ ['Linearisation of f at a stationary point?','The constant f(x₀): the gradient is zero there, so the tangent plane is flat.'],
+ ['When do the EVD and SVD of A coincide?','When A is symmetric positive semi-definite (orthonormal eigenvectors and λ ≥ 0).'],
+ ['What does a large condition number mean?','κ = σ_max/σ_min is large, so small changes in b cause big changes in the solution of Ax = b (ill-conditioned).'],
+];
+function drawQZ(list){$('qz').innerHTML=list.map(([q,a])=>`<div class="flash"><div class="q">${q}</div><div class="a">${a}</div></div>`).join('');document.querySelectorAll('.flash').forEach(f=>f.onclick=()=>f.classList.toggle('open'));}
+drawQZ(QZ);
+$('qzShuffle').onclick=()=>{const l=QZ.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]];}drawQZ(l);};
+$('qzOpen').onclick=()=>document.querySelectorAll('.flash').forEach(f=>f.classList.add('open'));
+$('qzClose').onclick=()=>document.querySelectorAll('.flash').forEach(f=>f.classList.remove('open'));
+
+/* ================= chrome: countdown, theme, nav ================= */
+(function(){
+  const setDays=v=>{if(!v){$('daysLeft').textContent='TBA';return;}const d=Math.ceil((new Date(v+'T13:00:00')-new Date())/864e5);$('daysLeft').textContent=d>0?d:'0';};
+  let saved='';try{saved=localStorage.getItem('mfmlMidsem')||'';}catch(e){}if(!saved)saved='2026-12-26';
+  $('msDate').value=saved;setDays(saved);
+  $('msDate').onchange=()=>{try{localStorage.setItem('mfmlMidsem',$('msDate').value);}catch(e){}setDays($('msDate').value);};
+  $('themeBtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+  const links=[...document.querySelectorAll('nav a')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));});},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section').forEach(s=>io.observe(s));
+})();
+
+runRR();runGS();runEG();runCH();runSV();
+</script>
+</body>
+</html>
