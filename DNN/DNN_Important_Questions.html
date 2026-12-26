@@ -1,0 +1,2127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNN Mid-Sem: Important Questions by Topic</title>
+<style>
+:root{color-scheme:light;--nav:300px} html{background:#fff}
+body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;line-height:1.65;color:#1f2328;font-size:16.5px;background:#fff}
+main{max-width:900px;margin:0 auto;padding:24px 28px 120px;margin-left:calc(var(--nav) + 24px)}
+#nav{position:fixed;top:0;left:0;bottom:0;width:var(--nav);overflow-y:auto;background:#f6f8fa;border-right:1px solid #d0d7de;padding:12px 10px 40px;box-sizing:border-box;font-size:13.5px;line-height:1.35;z-index:10}
+#nav .ttl{font-weight:700;font-size:14.5px;margin:2px 4px 8px;display:block;color:#1f2328;text-decoration:none}
+#nav input{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d0d7de;border-radius:6px;margin-bottom:8px;font-size:13px}
+#nav ul{list-style:none;margin:0;padding-left:12px} #nav li{margin:1px 0}
+#nav a{display:block;padding:3px 6px;border-radius:5px;color:#1f2328;text-decoration:none}
+#nav a:hover{background:#e7ecf0} #nav a.on{background:#ddf4ff;color:#0969da;font-weight:600}
+#nav a.lv2{font-weight:600} #nav a.lv4{color:#57606a;font-size:12.8px}
+#nav summary{list-style:none;cursor:pointer;display:flex;align-items:center} #nav summary::-webkit-details-marker{display:none}
+#nav summary::before{content:"▸";width:12px;color:#57606a;flex:none} #nav details[open]>summary::before{content:"▾"}
+#nav summary a{flex:1} #nav .solo{padding-left:12px} #nav .grp{margin:2px 0}
+#navbtn{display:none;position:fixed;top:10px;left:10px;z-index:20;background:#0969da;color:#fff;border:none;border-radius:6px;padding:7px 11px;font-size:16px}
+h1{font-size:2em;border-bottom:2px solid #d0d7de;padding-bottom:.3em}
+h2{margin-top:2.4em;border-bottom:1px solid #d0d7de;padding-bottom:.25em}
+h3{margin-top:1.8em} h4{margin-top:2em;font-size:1.12em;background:#f6f8fa;padding:8px 12px;border-left:4px solid #0969da;border-radius:4px}
+table{border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto}
+th,td{border:1px solid #d0d7de;padding:6px 12px;text-align:left;vertical-align:top;color:#1f2328} th{background:#f6f8fa} td{background:#fff}
+tr:nth-child(even) td{background:#fbfbfc}
+blockquote{margin:14px 0;padding:8px 16px;background:#fff8e6;border-left:4px solid #d4a72c;border-radius:4px}
+pre{background:#f6f8fa;padding:12px;border-radius:6px;overflow-x:auto;line-height:1.3}
+code{background:#eff1f3;padding:1px 5px;border-radius:4px;font-size:.92em} pre code{background:none;padding:0}
+hr{border:none;border-top:1px dashed #d0d7de;margin:2.2em 0}
+li{margin:4px 0} main a{color:#0969da}
+:target{scroll-margin-top:20px} h1,h2,h3,h4{scroll-margin-top:20px}
+#top-bar{position:fixed;right:18px;bottom:18px;display:flex;gap:8px;z-index:5}
+#top-bar a{background:#0969da;color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+@media (max-width:1000px){main{margin-left:auto} #nav{transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 8px rgba(0,0,0,.15)} body.navopen #nav{transform:none} #navbtn{display:block} main{padding-top:52px}}
+@media print{#top-bar,#nav,#navbtn{display:none} main{margin-left:auto} h4{break-after:avoid}}
+</style><style id="mobile-fix">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.6em 0; }
+.tw > table { margin: 0; }
+[class*=grid] > *, .cols > *, .two > *, .controls > * { min-width: 0; }
+pre { overflow-x: auto; max-width: 100%; }
+img, svg, canvas, video, iframe { max-width: 100%; height: auto; }
+a, code { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  [id] { scroll-margin-top: 56px; }
+  #top-bar { right: 8px !important; bottom: 10px !important; gap: 6px !important; }
+  #top-bar a { white-space: nowrap; padding: 6px 10px !important; font-size: 13px !important; }
+  main, article, .content, .wrap, .container { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 1.45rem !important; line-height: 1.25; }
+  h2 { font-size: 1.22rem !important; }
+  h3 { font-size: 1.08rem !important; }
+  table { font-size: 13.5px; }
+  th, td { padding: 5px 7px !important; }
+  td, th { min-width: 3.5em; }
+  blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; }
+  pre { font-size: 12.5px; }
+  details summary { padding: 6px 0; }
+  .grid, .cards { grid-template-columns: 1fr !important; }
+  .grid2, .grid3, .two, .cols { grid-template-columns: 1fr !important; }
+  .controls, .controls label, .controls > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .controls input, .controls select, .controls button, input[type=range], select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .card, .box, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+</style>
+</head><body><a id="page-top"></a>
+<button id="navbtn" aria-label="Show navigation">☰</button>
+<nav id="nav"><a class="ttl" href="#page-top">DNN Mid-Sem: Important Questions by Topic</a>
+<input id="navq" type="search" placeholder="Filter sections… (e.g. ROC, PY1-Q3)">
+<div class="grp solo"><a href="#if-you-only-have-2-hours" class="lv2">If you only have 2 hours</a></div><details class="grp"><summary><a href="#m1-introduction" class="lv2">M1 · Introduction</a></summary><ul><li><a href="#topic-11-what-deep-learning-is" class="lv3">Topic 1.1 · What deep learning is ★</a></li><li><a href="#topic-12-the-four-components" class="lv3">Topic 1.2 · The four components ★</a></li></ul></details><details class="grp"><summary><a href="#m2-neuron-and-perceptron" class="lv2">M2 · Neuron and perceptron</a></summary><ul><li><a href="#topic-21-biological-neuron" class="lv3">Topic 2.1 · Biological neuron ★</a></li><li><a href="#topic-22-the-artificial-neuron" class="lv3">Topic 2.2 · The artificial neuron ★★</a></li><li><a href="#topic-23-activation-functions-step-sigmoid-relu" class="lv3">Topic 2.3 · Activation functions: step, sigmoid, ReLU ★★</a></li><li><a href="#topic-24-the-perceptron-and-1-vs-01-labels" class="lv3">Topic 2.4 · The perceptron, and ±1 vs 0/1 labels ★★</a></li><li><a href="#topic-25-and-or-not-weights-from-inequalities" class="lv3">Topic 2.5 · AND, OR, NOT weights from inequalities ★★</a></li><li><a href="#topic-26-the-perceptron-learning-rule" class="lv3">Topic 2.6 · The perceptron learning rule ★★★</a></li><li><a href="#topic-27-xor-why-one-perceptron-cant-do-it" class="lv3">Topic 2.7 · XOR: why one perceptron can&#x27;t do it ★★★</a></li></ul></details><details class="grp"><summary><a href="#m3-linear-regression-and-gradient-descent" class="lv2">M3 · Linear regression and gradient descent</a></summary><ul><li><a href="#topic-31-regression-and-the-linear-model" class="lv3">Topic 3.1 · Regression and the linear model ★</a></li><li><a href="#topic-32-the-design-matrix-column-of-1s" class="lv3">Topic 3.2 · The design matrix (column of 1s) ★★</a></li><li><a href="#topic-33-the-loss-mean-squared-error-with-the-12" class="lv3">Topic 3.3 · The loss: mean squared error with the ½ ★★</a></li><li><a href="#topic-34-the-gradient-and-the-update-rule" class="lv3">Topic 3.4 · The gradient and the update rule ★★★</a></li><li><a href="#topic-35-learning-rate-and-when-to-stop" class="lv3">Topic 3.5 · Learning rate and when to stop ★</a></li><li><a href="#topic-36-full-worked-example-two-gradient-descent-steps" class="lv3">Topic 3.6 · Full worked example: two gradient descent steps ★★★</a></li><li><a href="#topic-37-closed-form-normal-equation" class="lv3">Topic 3.7 · Closed form (normal equation) ★</a></li><li><a href="#topic-38-evaluation-metrics-mse-rmse-mae-r2" class="lv3">Topic 3.8 · Evaluation metrics: MSE, RMSE, MAE, R² ★</a></li><li><a href="#topic-39-calculator-checks-fx-991es-plus" class="lv3">Topic 3.9 · Calculator checks (fx-991ES PLUS) ★</a></li></ul></details><details class="grp"><summary><a href="#m4-logistic-regression-loss-functions-and-metrics" class="lv2">M4 · Logistic regression, loss functions and metrics</a></summary><ul><li><a href="#topic-08-the-one-update-recipe" class="lv3">Topic 0.8 · The one update recipe ★★★</a></li><li><a href="#topic-41-classification-vs-regression-and-why-linear-regression-cant-classify" class="lv3">Topic 4.1 · Classification vs regression, and why linear regression can&#x27;t classify ★</a></li><li><a href="#topic-42-the-sigmoid-function" class="lv3">Topic 4.2 · The sigmoid function ★★</a></li><li><a href="#topic-43-logistic-regression-one-neuron-sigmoid-the-05-rule" class="lv3">Topic 4.3 · Logistic regression = one neuron + sigmoid + the 0.5 rule ★★</a></li><li><a href="#topic-44-binary-cross-entropy-bce-loss" class="lv3">Topic 4.4 · Binary cross-entropy (BCE) loss ★★★</a></li><li><a href="#topic-45-the-gradient-y-y-x" class="lv3">Topic 4.5 · The gradient: (ŷ − y) · x ★</a></li><li><a href="#topic-46-why-bce-and-not-mse-for-classification" class="lv3">Topic 4.6 · Why BCE and not MSE for classification ★</a></li><li><a href="#topic-47-batch-vs-sgd-vs-mini-batch-gradient-descent" class="lv3">Topic 4.7 · Batch vs SGD vs mini-batch gradient descent ★★★</a></li><li><a href="#topic-48-comparing-batch-sgd-and-mini-batch" class="lv3">Topic 4.8 · Comparing batch, SGD and mini-batch ★★</a></li><li><a href="#topic-49-confusion-matrix-and-type-i-type-ii-errors" class="lv3">Topic 4.9 · Confusion matrix and type I / type II errors ★★</a></li><li><a href="#topic-410-precision-recall-f1-and-the-accuracy-trap" class="lv3">Topic 4.10 · Precision, recall, F1, and the accuracy trap ★★</a></li><li><a href="#topic-411-one-hot-encoding" class="lv3">Topic 4.11 · One-hot encoding ★</a></li><li><a href="#topic-412-softmax-and-categorical-cross-entropy-cce" class="lv3">Topic 4.12 · Softmax and categorical cross-entropy (CCE) ★★</a></li><li><a href="#topic-412-worked-answer-d-one-mini-batch-step-for-softmax-in-matrix-form" class="lv3">Topic 4.12 · Worked answer D: one mini-batch step for softmax, in matrix form ★★★</a></li><li><a href="#topic-413-multi-class-metrics" class="lv3">Topic 4.13 · Multi-class metrics ★</a></li><li><a href="#topic-414-summary-which-output-activation-goes-with-which-loss" class="lv3">Topic 4.14 · Summary: which output activation goes with which loss ★</a></li></ul></details><details class="grp"><summary><a href="#m5-deep-feed-forward-networks-and-backpropagation" class="lv2">M5 · Deep feed-forward networks and backpropagation</a></summary><ul><li><a href="#topic-51-why-go-beyond-linear-models-and-why-non-linearity-is-essential" class="lv3">Topic 5.1 · Why go beyond linear models, and why non-linearity is essential ★</a></li><li><a href="#topic-52-activation-functions-sigmoid-tanh-relu-softmax" class="lv3">Topic 5.2 · Activation functions: sigmoid, tanh, ReLU, softmax ★★</a></li><li><a href="#topic-53-notation-for-layers-wl-bl-zl-al-and-their-shapes" class="lv3">Topic 5.3 · Notation for layers: W[l], b[l], z[l], a[l] and their shapes ★</a></li><li><a href="#topic-54-parameter-counting" class="lv3">Topic 5.4 · Parameter counting ★★★</a></li><li><a href="#topic-55-forward-pass-worked-example" class="lv3">Topic 5.5 · Forward pass, worked example ★★</a></li><li><a href="#topic-56-backpropagation-the-four-equations" class="lv3">Topic 5.6 · Backpropagation: the four equations ★★★</a></li><li><a href="#topic-57-weight-update-from-a-given-gradient" class="lv3">Topic 5.7 · Weight update from a given gradient ★★★</a></li><li><a href="#topic-58-vanishing-and-exploding-gradients" class="lv3">Topic 5.8 · Vanishing and exploding gradients ★★</a></li><li><a href="#topic-59-depth-vs-width" class="lv3">Topic 5.9 · Depth vs width ★</a></li><li><a href="#topic-510-parameters-vs-hyperparameters-taught-together-with-parameter-counting" class="lv3">Topic 5.10 · Parameters vs hyperparameters ★★★ (taught together with parameter counting)</a></li></ul></details><details class="grp"><summary><a href="#m6-convolutional-neural-networks" class="lv2">M6 · Convolutional neural networks</a></summary><ul><li><a href="#topic-61-image-as-a-matrix" class="lv3">Topic 6.1 · Image as a matrix ★</a></li><li><a href="#topic-62-why-a-cnn-instead-of-an-mlp" class="lv3">Topic 6.2 · Why a CNN instead of an MLP ★★★</a></li><li><a href="#topic-63-cnn-principles-local-connectivity-weight-sharing-hierarchy-translation-invariance" class="lv3">Topic 6.3 · CNN principles: local connectivity, weight sharing, hierarchy, translation invariance ★★</a></li><li><a href="#topic-64-convolution-by-hand" class="lv3">Topic 6.4 · Convolution by hand ★★★</a></li><li><a href="#topic-65-output-size" class="lv3">Topic 6.5 · Output size ★★★</a></li><li><a href="#topic-66-feature-maps-number-of-filters-bias" class="lv3">Topic 6.6 · Feature maps, number of filters, bias ★★</a></li><li><a href="#topic-67-conv-parameters" class="lv3">Topic 6.7 · Conv parameters ★★★</a></li><li><a href="#topic-68-multi-channel-convolution" class="lv3">Topic 6.8 · Multi-channel convolution ★★★</a></li><li><a href="#topic-69-pooling" class="lv3">Topic 6.9 · Pooling ★★★</a></li><li><a href="#topic-610-11-convolution-its-numericals-problems-1113-are" class="lv3">Topic 6.10 · 1×1 convolution ★ (its numericals, Problems 11–13, are ★★★)</a></li><li><a href="#topic-611-receptive-field" class="lv3">Topic 6.11 · Receptive field ★★</a></li><li><a href="#topic-612-dilated-convolution" class="lv3">Topic 6.12 · Dilated convolution ★★</a></li><li><a href="#topic-613-the-full-cnn-pipeline-tracking-shapes-and-parameters" class="lv3">Topic 6.13 · The full CNN pipeline: tracking shapes and parameters ★★★</a></li><li><a href="#topic-614-architectures-in-one-line-each-layer-counts" class="lv3">Topic 6.14 · Architectures in one line each ★ (layer counts ✗)</a></li></ul></details><div class="grp solo"><a href="#tick-list" class="lv2">Tick list</a></div></nav>
+<main>
+<h1 id="dnn-mid-sem-important-questions-by-topic">DNN Mid-Sem: Important Questions by Topic</h1>
+<p><strong>Exam:</strong> Sun 27 Dec 2026, 1–3 pm · closed book · <strong>5 questions × 6 marks = 30 marks</strong> · no choice, always a numerical. Calculator: Casio fx-991ES PLUS 2nd edition.</p>
+<p><strong>How to use this list:</strong></p>
+<ul>
+<li>Pick 1–3 questions per topic. Start with the ★★★ ones.</li>
+<li>Write the full answer on paper first, in exam style: Given → Formula → Substitute → Working → <strong>Final answer</strong> → Check. For gradient-descent questions, also write the loss after each iteration.</li>
+<li>Then open <strong>Answer</strong> to check the key numbers. The <strong>Full solution</strong> link opens the step-by-step answer in <a href="DNN_Exam_Ready_Guide.html">DNN_Exam_Ready_Guide.html</a>.</li>
+<li>One notation everywhere: z = wᵀx for one example, Z = XW for a batch, e = ŷ − y, w ← w − η·g (the <a href="DNN_Exam_Ready_Guide.html#08-the-one-update-recipe-every-model-in-this-course-">one update recipe</a>).</li>
+<li>If a value is missing (padding, stride, initial weight), write down your assumption and carry on. The professor allows this (S4, S5, S8).</li>
+</ul>
+<p><strong>Where the questions come from:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PY-Jun1, PY-Jun2</td>
+<td>EC-2 Regular, Set 1 and Set 2 (21 June 2026), files in <code>PastQuestionPapers(2025-2026 SEM 2) (1)/</code></td>
+</tr>
+<tr>
+<td>PY-Sep</td>
+<td>EC-2 Regular (19 Sept 2026), <code>previous year paper.pdf</code></td>
+</tr>
+<tr>
+<td>PY-Mk</td>
+<td>EC-2 Make-up (26 Sept 2026), <code>previous year ec2 paper.pdf</code></td>
+</tr>
+<tr>
+<td>Slide M<em>k</em> p<em>n</em></td>
+<td>A problem solved on the lecture slides (module <em>k</em>, page <em>n</em>)</td>
+</tr>
+<tr>
+<td>Class S<em>n</em></td>
+<td>A problem the professor worked or set as homework in session <em>n</em></td>
+</tr>
+<tr>
+<td>Guide</td>
+<td>A short variant with new numbers, for a topic with no real question (checked in Python)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Stars</strong> (the same as the guide): ★★★ = he said it will come, called it very important, or set homework on it · ★★ = taught with a worked example, likely part of a question · ★ = concept only, a short part at most.</p>
+<hr />
+<h2 id="if-you-only-have-2-hours">If you only have 2 hours</h2>
+<p>Do these seven. Together they cover every module and the question shapes that came up in the past papers.</p>
+<ol>
+<li><a href="#q2-8">Q2.8 PY-Mk Q2: perceptron rule with a sigmoid, then XOR</a> (M2)</li>
+<li><a href="#q4-11">Q4.11 One SGD epoch on the pass/fail data</a> (M4): he said a batch, SGD or mini-batch question comes "for sure" (S4)</li>
+<li><a href="#q4-21">Q4.21 PY-Sep Q4: softmax, CE loss and its gradient</a> (M4): softmax + cross-entropy was in all three regular papers</li>
+<li><a href="#q5-6">Q5.6 PY-Jun2 Q2: design a DFNN and count its parameters</a> (M5)</li>
+<li><a href="#q5-12">Q5.12 PY-Mk Q1: forward pass, δ(2) = ŷ − y, ∂L/∂W(2)</a> (M5)</li>
+<li><a href="#q6-24">Q6.24 PY-Sep Q3: CNN sizes, parameters and receptive field</a> (M6)</li>
+<li><a href="#q6-31">Q6.31 PY-Sep Q5: VGG-style shapes and parameters</a> (M6)</li>
+</ol>
+<p>If you still have time, add <a href="#q3-6">Q3.6 two batch GD iterations</a> (M3).</p>
+<hr />
+<a id="m1--introduction"></a><h2 id="m1-introduction">M1 · Introduction</h2>
+<p>The professor: "first session is totally going to be theoretical" (S1 1:03:10). No numericals here; answer with reasons.</p>
+<a id="topic-11--what-deep-learning-is-"></a><h3 id="topic-11-what-deep-learning-is">Topic 1.1 · What deep learning is ★</h3>
+<p><a id="q1-1"></a></p>
+<p><strong>Q1.1 · Why deep learning for OTT subscriber prediction</strong> (PY-Jun2, part of Q1; whole Q1 is 5 marks with no split printed, this part about 2)
+A media technology company is independently developing two AI-based predictive models to analyze and anticipate subscriber behaviour across OTT (Over-The-Top) streaming platforms:</p>
+<ul>
+<li>Model A — Churn Prediction Model: The first model is designed to predict whether an existing subscriber of SonyLive OTT is likely to deactivate(churn) their account or not.</li>
+<li>Model B — Platform Preference Prediction Model: The second model aims to predict which OTT platform a user is most likely to subscribe to, given a choice among three competing platforms — Oho, Sunny and Joeo. [5 Marks]</li>
+</ul>
+<p>a). Explain why Deep Learning would be preferred over traditional Machine Learning algorithms for predicting subscriber churn (Model A) and platform preference (Model B) when dealing with large-scale OTT subscriber datasets. What advantages does it offer?</p>
+<p><em>(the rest of this question is in Q4.6 (part b) and Q4.26 (part c))</em></p>
+<details><summary>Answer</summary>(1) <b>Automatic feature learning</b>: it learns features from raw data (watch history, clicks, payments), so nobody hand-crafts features. (2) <b>Keeps improving with more data</b>: traditional ML levels off, a deep network keeps getting better on millions of subscribers. (3) <b>Captures complex non-linear patterns</b> through stacked hidden layers with non-linear activations (e.g. price × watch time × device). (4) <b>Scales</b>: trains fast on GPUs, and one design serves both a yes/no output (A) and a 3-way choice (B).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q1-theory--topics-11-43-412--5-marks">Full solution</a></p>
+<p><a id="q1-2"></a></p>
+<p><strong>Q1.2 · Modest accuracy in a diagnostic system</strong> (PY-Jun1, part of Q1; 3 marks: (i) 1, (ii) 1, (iii) 1)
+A healthcare technology company is developing an AI-based diagnostic system to classify patient records as Disease: Positive or Disease: Negative, with the goal of achieving higher predictive accuracy. Three independent teams evaluated different machine learning approaches on the same dataset, yielding the following results:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Team</th>
+<th>ML Model proposed</th>
+<th>Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Naïve Bayes classifier</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Random Forest classifier</td>
+<td>62%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>SVM classifier</td>
+<td>58%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Based on the above scenario, answer the following:</p>
+<ul>
+<li>(i) Analyze and explain the potential factors contributing to the modest accuracy levels observed across all three models. Consider aspects such as data quality, class imbalance, feature engineering, and model limitations. [1 Mark]</li>
+<li>(ii) Critically evaluate whether it is feasible to develop a superior AI model that outperforms all three proposed solutions. Support your answer with appropriate justification. [1 Mark]</li>
+<li>(iii) If improvement is achievable, recommend a more effective AI model or architecture, explaining why it would likely yield better diagnostic performance in this medical classification context. [1 Marks]</li>
+</ul>
+<p><em>(the rest of this question is in Q5.4 (part b))</em></p>
+<details><summary>Answer</summary>(i) Noisy, missing or mislabelled records; <b>class imbalance</b> (accuracy misleads, recall and F1 matter more); weak hand-made features; shallow models that can't learn complex non-linear patterns. (ii) <b>Yes, usually</b>: all three score about the same (58–62%), which points to a shared limit (data and features), not one bad algorithm; with more, cleaner, balanced data and a model that learns its own features, a higher score is realistic. (iii) A <b>deep feed-forward network</b> with ReLU hidden layers and <b>1 sigmoid output neuron trained with BCE</b>; hidden layers learn non-linear feature combinations automatically and it improves as data grows; judge it by recall and F1, because missing a positive patient is costly.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q1-theory--topics-11-410-52-58--5-marks-ai-1-aii-1-aiii-1-b-2">Full solution</a></p>
+<a id="topic-12--the-four-components-"></a><h3 id="topic-12-the-four-components">Topic 1.2 · The four components ★</h3>
+<p><a id="q1-3"></a></p>
+<p><strong>Q1.3 · The four components of a DL problem</strong> (Class S3, 2 marks)
+(a) Name the four components that every deep learning problem has, with a one-line meaning of each. (b) Fill them in for his example (S3 1:20:28): a single neuron "predicting the salary of a particular person" from "number of years of experience".</p>
+<details><summary>Answer</summary>(a) <b>Data</b> (examples with inputs, and answers if supervised); <b>Model</b> (turns input into a prediction); <b>Objective</b> (loss/cost: one number for how wrong the predictions are, lower is better); <b>Algorithm</b> (the method that changes the weights to lower the loss). (b) Data = years of experience x and salaries y; Model = one neuron ŷ = w₀ + w₁x; Objective = MSE, J ("measure the prediction error"); Algorithm = gradient descent.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#12-the-four-components-">Full solution</a></p>
+<hr />
+<a id="m2--neuron-and-perceptron"></a><h2 id="m2-neuron-and-perceptron">M2 · Neuron and perceptron</h2>
+<p>The professor on the exam pattern: "we have very simple architecture where we have XOR or something like that" (S8 1:51:00).</p>
+<a id="topic-21--biological-neuron-"></a><h3 id="topic-21-biological-neuron">Topic 2.1 · Biological neuron ★</h3>
+<p><a id="q2-1"></a></p>
+<p><strong>Q2.1 · Biological vs artificial neuron</strong> (Class S2, 1 mark)
+Name the parts of a biological neuron that receive, process and send on a signal, and the part that connects one neuron to the next. Map each one to a part of an artificial neuron.</p>
+<details><summary>Answer</summary><b>Dendrites</b> receive signals → inputs x; <b>synapse</b> (connection strength) → weights w; <b>cell body (soma)</b> processes → sum + activation; <b>axon</b> sends the output on → output ŷ.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#21-biological-neuron-">Full solution</a></p>
+<a id="topic-22--the-artificial-neuron-"></a><h3 id="topic-22-the-artificial-neuron">Topic 2.2 · The artificial neuron ★★</h3>
+<p><a id="q2-2"></a></p>
+<p><strong>Q2.2 · Three sigmoid hidden neurons</strong> (PY-Jun2, part of Q6; whole Q6 is 5 marks with no split printed, this part about 2)
+Consider the following DFNN Architecture. [5 Marks]</p>
+<p><em>Figure (a picture inside the .doc file):</em> a 2–3–1 network. Inputs x1 and x2 on the left are each joined to all three hidden neurons h1, h2, h3 in the middle (6 lines); h1, h2 and h3 are each joined to the single output y on the right (3 lines). No numbers are written on the figure.</p>
+<ul>
+<li>Inputs: x₁ = 0.5, x₂ = 0.3 and output: y = 1</li>
+<li>Hidden layer weights: w₁₁ = 0.4, w₁₂ = 0.3, w₁₃ = 0.2, w₂₁ = 0.2, w₂₂ = 0.6, w₂₃ = 0.4</li>
+<li>biases: b₁ = 0.1, b₂ = 0.2, b₃ = 0.1</li>
+<li>Output layer weights: w₃₁ = 0.5, w₃₂ = 0.7, w₃₃ = 0.7 | bias: b₄ = 0.3</li>
+<li>Activation: Sigmoid at each neuron.</li>
+<li>Compute the predicted value (ŷ) of this architecture</li>
+<li>Calculate Loss by considering MSE as Loss Function</li>
+</ul>
+<p>This item is the first step of the first part: compute the net input zⱼ and output hⱼ of each of the three hidden neurons (read wᵢⱼ as from input i to hidden neuron j). <em>(the rest of this question is in Q5.11)</em></p>
+<p><strong>Step 0 · Which data to use:</strong> x₁, x₂, the six hidden weights and b₁–b₃. The output weights, b₄ and y are for the later steps (Q5.11).</p>
+<details><summary>Answer</summary>zⱼ = w₁ⱼx₁ + w₂ⱼx₂ + bⱼ, hⱼ = 1/(1 + e^(−zⱼ)). z₁ = 0.2 + 0.06 + 0.1 = <b>0.36</b> → h₁ = 1/1.6977 = <b>0.5890</b>; z₂ = 0.15 + 0.18 + 0.2 = <b>0.53</b> → h₂ = 1/1.5886 = <b>0.6295</b>; z₃ = 0.1 + 0.12 + 0.1 = <b>0.32</b> → h₃ = 1/1.7261 = <b>0.5793</b>. (The full question then feeds these to the output neuron: ŷ = 0.8086.)</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q6--forward-pass-and-mse-loss--topics-22-55--5-marks">Full solution</a></p>
+<a id="topic-23--activation-functions-step-sigmoid-relu-"></a><h3 id="topic-23-activation-functions-step-sigmoid-relu">Topic 2.3 · Activation functions: step, sigmoid, ReLU ★★</h3>
+<p><a id="q2-3"></a></p>
+<p><strong>Q2.3 · Step, sigmoid and ReLU</strong> (Class S2, 2 marks)
+A neuron's weighted sum is z = 2.1 ("Let's imagine the value is 2.1", S2 0:25:22). His four choices of function: F1: f(x) = x; F2: f(x) = x²; F3: f(x) = 1/(1 + e^(−x)); F4: f(x) = x for x ≥ 0 and 0 for x &lt; 0. Also use a step (z ≥ 0 → 1, else 0). (a) Give the output of each for z = 2.1. (b) Give F3, F4 and the step for z = −2.1. (c) Breast-cancer case: tumour size 2.1, and "any activation function output crossing 0.5 would result in cancer". Cancerous or not? (d) Give the two reasons he gave for using an activation function such as F3.</p>
+<details><summary>Answer</summary>(a) F1 <b>2.1</b>, F2 <b>4.41</b>; e^(−2.1) = 0.1225, F3 sigmoid 1/1.1225 = <b>0.8909</b>; F4 ReLU <b>2.1</b>; step <b>1</b>. (b) sigmoid = 1 − 0.8909 = <b>0.1091</b> (since σ(−z) = 1 − σ(z)), ReLU <b>0</b>, step <b>0</b>. (c) 0.89 &gt; 0.5 → <b>cancerous</b>. (d) It keeps large values in the range <b>0 to 1</b> (so big values don't dominate), and it adds <b>non-linearity</b>, which real problems need.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#82-step-sigmoid-and-relu-at-z--21-s2-class-example--topic-23">Full solution</a></p>
+<a id="topic-24--the-perceptron-and-1-vs-01-labels-"></a><h3 id="topic-24-the-perceptron-and-1-vs-01-labels">Topic 2.4 · The perceptron, and ±1 vs 0/1 labels ★★</h3>
+<p><a id="q2-4"></a></p>
+<p><strong>Q2.4 · Perceptron output in both label conventions</strong> (Class S2, 2 marks)
+A perceptron has inputs x = [1, −1, 0], weights w = [0, 1, 1] and bias 0 ("Assume bias is 0. Can you tell me the output?", S2 0:58:23). His rule: "If it is greater than zero, then output is going to be one. If less than zero, output is going to be minus one … Or … greater than 0, then output is 1, else output is 0." Find z, then the output (a) with ±1 labels and (b) with 0/1 labels.</p>
+<details><summary>Answer</summary>z = 0(1) + 1(−1) + 1(0) + 0 = <b>−1</b> &lt; 0. (a) <b>ŷ = −1</b>. (b) <b>ŷ = 0</b>. Both conventions are valid; the output is the label after the step, not z.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#81-perceptron-output-1-vs-01-s2-class-example--topic-24">Full solution</a></p>
+<a id="topic-25--and-or-not-weights-from-inequalities-"></a><h3 id="topic-25-and-or-not-weights-from-inequalities">Topic 2.5 · AND, OR, NOT weights from inequalities ★★</h3>
+<p><a id="q2-5"></a></p>
+<p><strong>Q2.5 · AND and OR perceptrons</strong> (Slide M2 p27–30, 4 marks)
+(a) AND Logic Gate (slide 26). Question: How to represent AND gate using a Perceptron? What are the parameters for the AND Perceptron? Data is given below.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>AB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>(b) OR Logic Gate (slide 29). Question: How to represent OR gate using a Perceptron? What are the parameters for the OR Perceptron? Data is given below.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>A+B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>For both (slides 27 and 30): Goal: Find parameters w₀, w₁, w₂. Perceptron equation is ŷ = w₀x₀ + w₁x₁ + w₂x₂ (x₀ = 1), with step: z ≥ 0 → 1, else 0. Write one inequality per row of each truth table, as the slides do, and check all four rows in each case.</p>
+<details><summary>Answer</summary>Rule: output 1 → z ≥ 0; output 0 → z &lt; 0 (strict). (a) AND: w₀ &lt; 0, w₀ + w₂ &lt; 0, w₀ + w₁ &lt; 0, w₀ + w₁ + w₂ ≥ 0. Slide answer <b>w₀ = −1, w₁ = w₂ = 0.75</b>: z = −1, −0.25, −0.25, 0.5 → 0, 0, 0, 1 ✓. (b) OR: w₀ &lt; 0, w₀ + w₂ ≥ 0, w₀ + w₁ ≥ 0, w₀ + w₁ + w₂ ≥ 0. Pick <b>w₀ = −1, w₁ = w₂ = 1</b>: z = −1, 0, 0, 1 → 0, 1, 1, 1 ✓ (slide picks w₁ = w₂ = 2: z = −1, 1, 1, 3, also correct). Any weights that satisfy every row earn the marks.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#25-and-or-not-weights-from-inequalities-">Full solution</a></p>
+<p><a id="q2-6"></a></p>
+<p><strong>Q2.6 · NOT gate weights</strong> (Class S2, 2 marks)
+A one-input perceptron computes z = w₀ + w₁x with step: z ≥ 0 → 1, else 0. Write the two inequalities for NOT (x = 0 → 1, x = 1 → 0) and find w₀ and w₁. Check both rows.</p>
+<details><summary>Answer</summary>x = 0 → 1: <b>w₀ ≥ 0</b>; x = 1 → 0: <b>w₀ + w₁ &lt; 0</b>. Pick <b>w₀ = 0, w₁ = −1</b>: z = 0 → 1, z = −1 → 0 ✓. The professor's own answer <b>w₀ = 0.5, w₁ = −0.6</b> (z = 0.5 → 1, z = −0.1 → 0) is also correct.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#25-and-or-not-weights-from-inequalities-">Full solution</a></p>
+<a id="topic-26--the-perceptron-learning-rule-"></a><h3 id="topic-26-the-perceptron-learning-rule">Topic 2.6 · The perceptron learning rule ★★★</h3>
+<p><a id="q2-7"></a></p>
+<p><strong>Q2.7 · Train a perceptron to compute NOT</strong> (Slide M2 p35–39, his Session 2 homework, 5 marks)
+Perceptron Learning for NOT gate (slide 34). Training examples, presented in this order:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>x₁</th>
+<th>t</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eg:1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Eg:2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Figure (slide 34): inputs 1 and x₁ with weights b and w₁ into neuron N → ŷ; beside it a plot of Output against x₁ with the point (0):1, the point (1):0 and a vertical "Threshold" line between them. Perceptron equation: h = w₀x₀ + w₁x₁ (x₀ = 1, so w₀ = b); ŷ = 1 if h ≥ 0, 0 if h &lt; 0. Initialization (slide 35): Assume w₀ = w₁ = 0. Let the learning rate η = 1. Use the perceptron learning rule (slide 33): if ŷ ≠ t, wᵢ(new) = wᵢ(old) + η(t − ŷ)xᵢ, b(new) = b(old) + η(t − ŷ). Show every example of every epoch until the algorithm converges, and give the final weights.</p>
+<details><summary>Answer</summary>Epoch 1: ex 1 h = 0 → ŷ = 1 = t, no change; ex 2 h = 0 → ŷ = 1 ≠ 0, w₁ = 0 + 1(−1)(1) = −1, w₀ = 0 + 1(−1) = −1 → <b>(w₁, w₀) = (−1, −1)</b>. Epoch 2: ex 1 h = −1 → ŷ = 0 ≠ 1, w₁ = −1 + 1(1)(0) = −1, w₀ = −1 + 1 = 0; ex 2 h = −1 → ŷ = 0 = t, no change → <b>(−1, 0)</b>. Epoch 3: ex 1 h = 0 → 1 ✓; ex 2 h = −1 → 0 ✓; no change, so it has converged. Final <b>w₁ = −1, w₀ = b = 0</b>. Stop only after a whole epoch with no change; a weight whose input is 0 never moves.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#26-the-perceptron-learning-rule-">Full solution</a></p>
+<p><a id="q2-8"></a></p>
+<p><strong>Q2.8 · Credit-risk perceptron with a sigmoid, then a new pattern</strong> (PY-Mk Q2, 6 marks: (a) 1, (b) 1, (c) 2, (d) 2)
+A financial institution initially deploys a single-layer perceptron for credit-risk screening.</p>
+<ul>
+<li>x = [1, 1]</li>
+<li>w = [0.8, −0.5]</li>
+<li>b = −0.2</li>
+</ul>
+<p>The activation function is f(z) = 1/(1 + e^(−z))</p>
+<p>The true output is y = 1</p>
+<p>Learning rate: η = 0.1</p>
+<p>Perceptron update rule:</p>
+<ul>
+<li>w_new = w_old + η(y − ŷ)x</li>
+<li>b_new = b_old + η(y − ŷ)</li>
+</ul>
+<p>The institution later discovers the following decision pattern:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>x₁</th>
+<th>x₂</th>
+<th>y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>[1+1+2+2=6 Marks]</p>
+<ul>
+<li>(a) Calculate the net input, predicted output and classification error.</li>
+<li>(b) Apply one iteration of the Perceptron Learning Rule and compute updated weights and bias.</li>
+<li>(c) Identify the logical function represented by the data and explain why a single-layer perceptron cannot learn it.</li>
+<li>(d) Propose a feedforward neural network architecture capable of solving this problem and explain the role of hidden neurons.</li>
+</ul>
+<details><summary>Answer</summary>(a) z = 0.8 − 0.5 − 0.2 = <b>0.1</b>; ŷ = 1/(1 + 0.9048) = <b>0.5250</b>; error y − ŷ = <b>0.4750</b>. (b) η(y − ŷ) = 0.0475; <b>w₁ = 0.8475, w₂ = −0.4525, b = −0.1525</b>. (c) <b>XOR</b>; a perceptron's boundary is one straight line, but the 1s (0,1), (1,0) and the 0s (0,0), (1,1) sit on opposite diagonals: adding the two middle-row inequalities gives 2b + w₁ + w₂ ≥ 0, adding the first and last gives 2b + w₁ + w₂ &lt; 0, a contradiction, so it is <b>not linearly separable</b>. (d) <b>2 → 2 → 1</b> network with a non-linear hidden activation: h₁ = OR (weights 1, 1, bias −0.5), h₂ = NAND (weights −1, −1, bias 1.5), output = AND(h₁, h₂) (weights 1, 1, bias −1.5); each hidden neuron draws one line and builds a new feature, and in (h₁, h₂) space the data is linearly separable.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q2--perceptron-rule-with-a-sigmoid-and-xor--topics-26-27-51--6-marks-a-1-b-1-c-2-d-2">Full solution</a></p>
+<a id="topic-27--xor-why-one-perceptron-cant-do-it-"></a><h3 id="topic-27-xor-why-one-perceptron-cant-do-it">Topic 2.7 · XOR: why one perceptron can't do it ★★★</h3>
+<p><a id="q2-9"></a></p>
+<p><strong>Q2.9 · Single-layer perceptron vs MLP on a 4-point dataset</strong> (PY-Jun1 Q2, 5 marks, no split printed)
+A binary classification dataset is presented below, where X1 and X2 are input features and Y is the target output label: [5 Marks]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>S. No</th>
+<th>X1</th>
+<th>X2</th>
+<th>Y(Target Variable)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>a). Propose a suitable Perceptron architecture to correctly classify this dataset.</li>
+<li>b). Justify why a Single Layer Perceptron (SLP) would or would not suffice.</li>
+<li>c). If an MLP is required, draw and describe the complete architecture with activation functions</li>
+<li>d). For your proposed architecture, calculate the total number of trainable parameters</li>
+</ul>
+<details><summary>Answer</summary>(a) Y = 1 exactly when one input is 1, so it is <b>XOR</b>; propose a <b>2–2–1 MLP</b>. (b) SLP boundary w₀ + w₁x₁ + w₂x₂ = 0 is one line; rows give w₀ &lt; 0, w₀ + w₂ ≥ 0, w₀ + w₁ ≥ 0, w₀ + w₁ + w₂ &lt; 0; middle rows add to 2w₀ + w₁ + w₂ ≥ 0, first and last add to 2w₀ + w₁ + w₂ &lt; 0, contradiction, so <b>not linearly separable, SLP does not suffice</b>. (c) Inputs x₁, x₂ → hidden h₁ = step(x₁ + x₂ − 0.5) (OR), h₂ = step(−x₁ − x₂ + 1.5) (NAND) → output step(h₁ + h₂ − 1.5) (AND); use sigmoid (and sigmoid/ReLU hidden) when trained, since step has no gradient; rows (1,0), (1,1), (0,1), (0,0) give 1, 0, 1, 0 ✓. (d) Hidden 2×2 + 2 = 6, output 2×1 + 1 = 3, total <b>9 trainable parameters</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q2--xor-single-layer-vs-mlp--topics-27-51-54--5-marks">Full solution</a></p>
+<p><a id="q2-10"></a></p>
+<p><strong>Q2.10 · Limits of the single-layer perceptron</strong> (PY-Sep, part of Q1: (a), 2 marks)
+The development of neural networks from the Perceptron to deep neural networks was driven by the need to overcome limitations in learning complex representations.</p>
+<p>(a) Explain the limitations of the single-layer Perceptron that motivated the development of neural networks with hidden layers. [2]</p>
+<p><em>(the rest of this question is in Q5.19 (b) and Q5.18 (c))</em></p>
+<details><summary>Answer</summary>(1) It computes ŷ = step(wᵀx + b), so its decision boundary is <b>one straight line</b> (a hyperplane). (2) So it only solves <b>linearly separable</b> problems; it fails on <b>XOR</b>, where no line separates (0,1), (1,0) from (0,0), (1,1). (3) With no hidden layer it can't combine simple features into new features; it only weights the raw inputs. (4) A <b>hidden layer with a non-linear activation</b> fixes this: e.g. XOR = AND(OR, NAND), so the output layer can draw a non-linear boundary.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q1-theory--perceptron--hidden-layers--deep-networks--topics-27-59-58--6-marks-a-2-b-2-c-2">Full solution</a></p>
+<p><a id="q2-11"></a></p>
+<p><strong>Q2.11 · Fraud data in concentric circles</strong> (PY-Jun2, part of Q4: (a); whole Q4 is 5 marks with no split printed, this part about 2)
+A data scientist is building a fraud detection system to classify financial transactions as either Fraudulent or Legitimate. When the transaction features are plotted in 2D space, it is observed that:</p>
+<ul>
+<li>The two classes form overlapping, concentric circular clusters</li>
+<li>No single linear boundary can separate them effectively</li>
+</ul>
+<p>Answer the following: [5 Marks]</p>
+<ul>
+<li>a) Why would a Single-Layer Perceptron completely fail in this fraud detection scenario? What is the mathematical reason behind this limitation?</li>
+</ul>
+<p><em>(parts b) and c) of this question are not in this list; they are solved in the guide, 7.2 Q4)</em></p>
+<details><summary>Answer</summary>A perceptron outputs step(w₁x₁ + w₂x₂ + b), so its boundary <b>w₁x₁ + w₂x₂ + b = 0 is one straight line</b>. Concentric circles need a <b>circular</b> boundary (like x₁² + x₂² = r²): the inner class is surrounded on all sides by the outer class. The data is <b>not linearly separable</b>, so no w and b can split it; training never converges and accuracy stays near chance. Fix: a hidden layer with a non-linear activation.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q4-theory--topics-27-51-412--5-marks">Full solution</a></p>
+<hr />
+<a id="m3--linear-regression-and-gradient-descent"></a><h2 id="m3-linear-regression-and-gradient-descent">M3 · Linear regression and gradient descent</h2>
+<p>The professor: "the overlapping thing [with ML] is only gradient descent" (S8 0:08:23).</p>
+<a id="topic-31--regression-and-the-linear-model-"></a><h3 id="topic-31-regression-and-the-linear-model">Topic 3.1 · Regression and the linear model ★</h3>
+<p><a id="q3-1"></a></p>
+<p><strong>Q3.1 · Linear regression as a neuron</strong> (Class S3, 2 marks)
+(a) Linear regression can be drawn as a single neuron. Which activation function does that neuron use, and why is it the right one for predicting a price? (b) He gave three ways to find the best-fit line. Name them and say which one he favours and why.</p>
+<details><summary>Answer</summary>(a) <b>Identity</b>, f(z) = z: a price can be any real number, and its derivative is 1, so gradients pass through unchanged; ŷ = w₀ + w₁x₁ + … + w_d x_d = wᵀx with x₀ = 1. (b) <b>Random guess, closed form (normal equation), gradient descent</b>; he favours <b>gradient descent</b> because it is the optimisation method used everywhere in the course (closed form fails when XᵀX has no inverse and is slow on big data).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#31-regression-and-the-linear-model-">Full solution</a></p>
+<a id="topic-32--the-design-matrix-column-of-1s-"></a><h3 id="topic-32-the-design-matrix-column-of-1s">Topic 3.2 · The design matrix (column of 1s) ★★</h3>
+<p><a id="q3-2"></a></p>
+<p><strong>Q3.2 · Build X and predict all at once</strong> (Guide, 3 marks)
+Four training examples have two features each: (x₁, x₂) = (2, 1), (1, 3), (0, 2), (3, 0). The model is ŷ = w₀ + w₁x₁ + w₂x₂ with w = [w₀, w₁, w₂] = [1, 0.5, −1]. (a) Write the design matrix X and give the shapes of X, w and ŷ. (b) Compute ŷ = Xw. (c) What goes wrong if the column of 1s is left out?</p>
+<details><summary>Answer</summary>(a) X rows = [1, x₁, x₂]: [1, 2, 1], [1, 1, 3], [1, 0, 2], [1, 3, 0]; X is <b>4 × 3</b> (N × (d + 1)), w is <b>3 × 1</b>, ŷ is <b>4 × 1</b>. (b) ŷ = [1 + 1 − 1, 1 + 0.5 − 3, 1 + 0 − 2, 1 + 1.5 − 0] = <b>[1, −1.5, −1, 2.5]</b>. (c) The 1s multiply w₀, so without them the <b>bias is never added or learned</b> (and X would be 4 × 2, not matching the 3 × 1 w).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#32-the-design-matrix-column-of-1s-">Full solution</a></p>
+<a id="topic-33--the-loss-mean-squared-error-with-the-½-"></a><h3 id="topic-33-the-loss-mean-squared-error-with-the-12">Topic 3.3 · The loss: mean squared error with the ½ ★★</h3>
+<p><a id="q3-3"></a></p>
+<p><strong>Q3.3 · MSE and MAE losses and their gradients</strong> (Slide M5 p64–69, 4 marks)
+For a single example, compute the MSE loss ℓ = ½(ŷ − y)², the MAE loss ℓ = |ŷ − y|, and the gradient ∂ℓ/∂ŷ of each, for (1) y = 3, ŷ = 5 and (2) y = 8, ŷ = 5. What does the sign of the gradient tell you?</p>
+<details><summary>Answer</summary>MSE: ∂ℓ/∂ŷ = ŷ − y. (1) ℓ = ½(2)² = <b>2</b>, gradient <b>2</b>; (2) ℓ = ½(−3)² = <b>4.5</b>, gradient <b>−3</b>. MAE: ∂ℓ/∂ŷ = sign(ŷ − y). (1) ℓ = <b>2</b>, gradient <b>+1</b>; (2) ℓ = <b>3</b>, gradient <b>−1</b>. A negative gradient means increase ŷ (in (2) ŷ = 5 is below y = 8). The MSE gradient grows with the error; the MAE gradient is always ±1.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#33-the-loss-mean-squared-error-with-the-½-">Full solution</a></p>
+<a id="topic-34--the-gradient-and-the-update-rule-"></a><h3 id="topic-34-the-gradient-and-the-update-rule">Topic 3.4 · The gradient and the update rule ★★★</h3>
+<p><a id="q3-4"></a></p>
+<p><strong>Q3.4 · House-price DNN: update with two learning rates</strong> (PY-Jun1 Q4, 5 marks, no split printed)
+A Deep Neural Network is being trained to predict house prices based on three features: [5 Marks]</p>
+<ul>
+<li>X1 — Area of the House (sq. ft.), X2 — Number of Bedrooms</li>
+<li>X3 — Distance from City Center (km)</li>
+</ul>
+<p>After one forward pass and backpropagation on a batch of training samples, the computed gradient is: ∇J = [10, 40, 8, 20],
+Input vector X(after normalisation) = [1, 0.6, 0.2, 0.3]
+The current weights (including bias w₀) are: W = [w₀, w₁, w₂, w₃] = [10, 5, 3, 7]</p>
+<ul>
+<li>i) Perform one gradient descent weight update using α = 0.001. Show the updated value of all four weights with complete calculations.</li>
+<li>ii) Repeat the weight update from the same initial weights using α = 0.9. Show all four updated weight values.</li>
+<li>iii). Which learning rate produces a larger weight update?</li>
+<li>iv). What potential problems arise when using a very large learning rate?</li>
+<li>v). Discuss all possible convergence criteria of Gradient descent computations</li>
+</ul>
+<p><strong>Step 0 · Which data to use:</strong> only W, ∇J and the two values of α. The gradient is already computed, so the input vector X and the feature descriptions X1–X3 are not needed.</p>
+<details><summary>Answer</summary>wᵢ ← wᵢ − α·∂J/∂wᵢ (X is not needed; the gradient is given). (i) steps 0.01, 0.04, 0.008, 0.02 → <b>W = [9.99, 4.96, 2.992, 6.98]</b>. (ii) steps 9, 36, 7.2, 18 → <b>W = [1, −31, −4.2, −11]</b>. (iii) <b>α = 0.9</b>: every step is 0.9/0.001 = <b>900 times</b> larger. (iv) <b>Overshooting</b> the minimum (three weights flip sign here), <b>oscillation</b> around it, <b>divergence</b> (loss grows or becomes NaN). (v) ‖∇J‖ &lt; ε; |J(t) − J(t−1)| &lt; ε; ‖W(t) − W(t−1)‖ &lt; ε; maximum iterations/epochs; early stopping on validation loss.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q4--gradient-descent-weight-update--topic-34-part-v-topic-35--5-marks">Full solution</a></p>
+<a id="topic-35--learning-rate-and-when-to-stop-"></a><h3 id="topic-35-learning-rate-and-when-to-stop">Topic 3.5 · Learning rate and when to stop ★</h3>
+<p><a id="q3-5"></a></p>
+<p><strong>Q3.5 · Too large a learning rate</strong> (Class S3, 3 marks)
+Data x = 1, 2, 3, 4 and y = 3, 5, 7, 9. Model ŷ = w₀ + w₁x, loss J = (1/2N) Σ (ŷ − y)², start at w = [0, 0]. (a) Do one batch gradient descent step with η = 0.5 and give the loss before and after. (b) What does the result show about the learning rate? (c) Give two stopping rules for gradient descent.</p>
+<details><summary>Answer</summary>(a) e = [−3, −5, −7, −9], J = 164/8 = <b>20.5</b>; ∇J = (1/4)[−24, −70] = [−6, −17.5]; w = [0 + 0.5(6), 0 + 0.5(17.5)] = <b>[3, 8.75]</b>; new ŷ = [11.75, 20.5, 29.25, 38], e = [8.75, 15.5, 22.25, 29], J = 1652.875/8 = <b>206.6094</b>. (b) The loss went <b>up</b> about tenfold: η is too large, the step overshoots the minimum and diverges (with η = 0.05 the loss falls to 6.9598). (c) Any two: ‖∇J‖ &lt; ε; |J(t) − J(t−1)| &lt; ε; weights barely change; maximum iterations; early stopping.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#83-one-gradient-descent-step-x--14-s3-class-example--topic-36">Full solution</a></p>
+<a id="topic-36--full-worked-example-two-gradient-descent-steps-"></a><h3 id="topic-36-full-worked-example-two-gradient-descent-steps">Topic 3.6 · Full worked example: two gradient descent steps ★★★</h3>
+<p><a id="q3-6"></a></p>
+<p><strong>Q3.6 · House price: two batch GD iterations</strong> (Slide M3 p26–30, 6 marks)
+Numerical Example (slides 26–27). Tiny Dataset: Predict house price from size.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Size (x₁)</th>
+<th>Price (y)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Figure (slide 26): one neuron; inputs 1 and x₁ with weights w₀ and w₁ into Σ, then activation f (identity) → ŷ.</li>
+<li>Matrix Formulation (slide 26): X = [[1, 1], [1, 2], [1, 3]] ∈ ℝ^(3×2), y = [2, 4, 5]ᵀ ∈ ℝ³, w = [w₀, w₁]ᵀ ∈ ℝ².</li>
+<li>Hyperparameters (slide 27): η = 0.1, N = 3. Initialize weights: w⁽⁰⁾ = [0, 0]ᵀ.</li>
+<li>Vectorized Prediction: ŷ = Xw. Loss Function: J(w) = (1/2N)‖Xw − y‖².</li>
+</ul>
+<p>Do two iterations of batch gradient descent, w⁽ᵗ⁺¹⁾ = w⁽ᵗ⁾ − η∇J(w⁽ᵗ⁾) with ∇J(w) = (1/N)Xᵀ(Xw − y). Give the gradient, the new weights and the loss before and after each iteration. (The slides work iteration 1 and end with "Continue until ‖∇J(w)‖ &lt; ϵ or max iterations reached".)</p>
+<details><summary>Answer</summary>Iter 1: ŷ = [0, 0, 0], e = [−2, −4, −5], J = 45/6 = <b>7.5</b>; ∂J/∂w₀ = −11/3 = <b>−3.6667</b>, ∂J/∂w₁ = −25/3 = <b>−8.3333</b>; <b>w = [0.3667, 0.8333]</b>; ŷ = [1.2000, 2.0333, 2.8667], e = [−0.8000, −1.9667, −2.1333], squares sum 9.0589, <b>J = 1.5098</b>. Iter 2: ∂J/∂w₀ = −4.9000/3 = <b>−1.6333</b>, ∂J/∂w₁ = −11.1333/3 = <b>−3.7111</b>; <b>w = [0.5300, 1.2044]</b>; ŷ = [1.7344, 2.9389, 4.1433], e = [−0.2656, −1.0611, −0.8567], squares sum 1.9304, <b>J = 0.3217</b>. Loss falls 7.5 → 1.5098 → 0.3217, heading to the best line w = [0.6667, 1.5].</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#36-full-worked-example-two-gradient-descent-steps-">Full solution</a></p>
+<p><a id="q3-7"></a></p>
+<p><strong>Q3.7 · One GD step on four points</strong> (Class S3, 4 marks)
+Data x = 1, 2, 3, 4 and y = 3, 5, 7, 9 (no scenario given in class, S3 0:50:59). Model ŷ = w₀ + w₁x, loss J = (1/2N) Σ (ŷ − y)². Start at w = [0, 0] with η = 0.05 ("alpha is already defined 0.05"). Do one iteration of batch gradient descent in matrix form (write X, e, ∇J = (1/N)Xᵀe) and give the loss before and after.</p>
+<details><summary>Answer</summary>X = [[1, 1], [1, 2], [1, 3], [1, 4]]; ŷ = [0, 0, 0, 0]; e = [−3, −5, −7, −9]; J = 164/8 = <b>20.5</b>; Xᵀe = [−24, −70], ∇J = <b>[−6, −17.5]</b>; w = [0 + 0.05(6), 0 + 0.05(17.5)] = <b>[0.3, 0.875]</b>; ŷ = [1.175, 2.05, 2.925, 3.8], e = [−1.825, −2.95, −4.075, −5.2], squares 3.3306 + 8.7025 + 16.6056 + 27.04 = 55.6787, <b>J = 6.9598</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#83-one-gradient-descent-step-x--14-s3-class-example--topic-36">Full solution</a></p>
+<a id="topic-37--closed-form-normal-equation-"></a><h3 id="topic-37-closed-form-normal-equation">Topic 3.7 · Closed form (normal equation) ★</h3>
+<p><a id="q3-8"></a></p>
+<p><strong>Q3.8 · Normal equation by hand</strong> (Class S3, 3 marks)
+Data x = 1, 2, 3, 4, 5 and y = 3, 4, 5, 6, 7. Model ŷ = w₀ + w₁x. (a) Compute XᵀX and Xᵀy. (b) Find w = (XᵀX)⁻¹Xᵀy. (c) Give two reasons the professor doesn't recommend this method.</p>
+<details><summary>Answer</summary>(a) XᵀX = [[5, 15], [15, 55]] (N, Σx; Σx, Σx²); Xᵀy = <b>[25, 85]</b> (Σy, Σxy). (b) det = 5·55 − 15·15 = 50; w₀ = (55·25 − 15·85)/50 = <b>2</b>, w₁ = (5·85 − 15·25)/50 = <b>1</b>, so <b>ŷ = 2 + x</b>. (c) It fails if XᵀX has determinant 0 (no inverse), and inverting is slow on big data; gradient descent is used instead.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#37-closed-form-normal-equation-">Full solution</a></p>
+<a id="topic-38--evaluation-metrics-mse-rmse-mae-r²-"></a><h3 id="topic-38-evaluation-metrics-mse-rmse-mae-r2">Topic 3.8 · Evaluation metrics: MSE, RMSE, MAE, R² ★</h3>
+<p><a id="q3-9"></a></p>
+<p><strong>Q3.9 · Scoring the best-fit line</strong> (Guide, 3 marks)
+Data x = 1, 2, 3 and y = 2, 4, 5. The best-fit line is ŷ = 0.6667 + 1.5x. Compute MSE (no ½), RMSE, MAE and R² = 1 − SS_res/SS_tot.</p>
+<details><summary>Answer</summary>ŷ = [2.1667, 3.6667, 5.1667]; residuals y − ŷ = [−0.1667, 0.3333, −0.1667]; SS_res = 0.0278 + 0.1111 + 0.0278 = 0.1667. <b>MSE = 0.1667/3 = 0.0556</b>; <b>RMSE = 0.2357</b>; <b>MAE = (0.1667 + 0.3333 + 0.1667)/3 = 0.2222</b>. ȳ = 3.6667, SS_tot = 2.7778 + 0.1111 + 1.7778 = 4.6667; <b>R² = 1 − 0.1667/4.6667 = 0.9643</b>. Don't divide SS_res by N inside R².</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#38-evaluation-metrics-mse-rmse-mae-r²-">Full solution</a></p>
+<a id="topic-39--calculator-checks-fx-991es-plus-"></a><h3 id="topic-39-calculator-checks-fx-991es-plus">Topic 3.9 · Calculator checks (fx-991ES PLUS) ★</h3>
+<p><a id="q3-10"></a></p>
+<p><strong>Q3.10 · Check gradient descent on the calculator</strong> (Guide, 2 marks)
+Data x = 1, 2, 3 and y = 2, 4, 5. On the fx-991ES PLUS: (a) use STAT mode to find the best-fit line A + Bx and the correlation r; (b) after one GD step the weights are w₀ = 11/30, w₁ = 5/6. Store them in A and B and use CALC on (A + BX − Y)² to get the three squared errors and J = Σ/6.</p>
+<details><summary>Answer</summary>(a) MODE 3 2 (A+BX), enter X and Y columns, SHIFT 1 → Reg: <b>A = 0.6667, B = 1.5, r = 0.9820</b> (r² = 0.9643); this is where GD is heading. (b) CALC with X, Y = (1, 2), (2, 4), (3, 5): 0.6400, 3.8678, 4.5511; sum 9.0589; <b>J = 1.5098</b>. (If you store the rounded 0.3667 and 0.8333 instead, you get 3.8679 and 4.5514 and J ≈ 1.5099.)</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#39-calculator-checks-fx-991es-plus-">Full solution</a></p>
+<hr />
+<a id="m4--logistic-regression-loss-functions-and-metrics"></a><h2 id="m4-logistic-regression-loss-functions-and-metrics">M4 · Logistic regression, loss functions and metrics</h2>
+<p>The professor: "in exam I used to give one question for sure, either on mini batch or stochastic or batch gradient" (S4 2:05:07). Use <strong>ln</strong> for every BCE and CCE in this module.</p>
+<a id="topic-08--the-one-update-recipe-"></a><h3 id="topic-08-the-one-update-recipe">Topic 0.8 · The one update recipe ★★★</h3>
+<p><a id="q4-1"></a></p>
+<p><strong>Q4.1 · One SGD step with 3 weights</strong> (Class S4, 4 marks)
+A single logistic neuron (sigmoid output, BCE loss) gets the input x = [1, 2, −1] (the first entry is the bias input) with weights w = [0.5, −0.3, 0.8]. The true label is y = 1 and η = 0.1. Use the four steps (forward, error, gradient, update). (a) Find z and ŷ. (b) Find the loss. (c) Find the error and the gradient. (d) Find the new weights, then the new ŷ. Did the prediction move toward y?</p>
+<details><summary>Answer</summary>(a) z = 0.5(1) − 0.3(2) + 0.8(−1) = <b>−0.9</b>; ŷ = 1/(1 + e^0.9) = <b>0.2891</b>. (b) ℓ = −ln 0.2891 = <b>1.2412</b>. (c) e = ŷ − y = −0.7109; g = e·x = <b>[−0.7109, −1.4219, 0.7109]</b>. (d) w_new = w − 0.1g = <b>[0.5711, −0.1578, 0.7289]</b>; new z = −0.4734, new ŷ = <b>0.3838</b>, new loss 0.9576. Yes, ŷ rose toward 1 and the loss fell.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#84-one-sgd-step-with-3-weights-s4-class-example--topic-47">Full solution</a></p>
+<a id="topic-41--classification-vs-regression-and-why-linear-regression-cant-classify-"></a><h3 id="topic-41-classification-vs-regression-and-why-linear-regression-cant-classify">Topic 4.1 · Classification vs regression, and why linear regression can't classify ★</h3>
+<p><a id="q4-2"></a></p>
+<p><strong>Q4.2 · A straight line for pass/fail</strong> (Slide M4 p12, 2 marks)
+Hours studied x = 1, 2, 3, 4 with pass labels y = 0, 0, 1, 1. The least-squares line is ŷ = −0.5 + 0.4x. (a) Compute ŷ for each x. Why can't these be read as probabilities? (b) At what x does the line cross 0.5? (c) Add a student who studied 10 h and passed. The new line is ŷ = 0.2 + 0.1x. Where is the 0.5 boundary now, and what does this show?</p>
+<details><summary>Answer</summary>(a) ŷ = <b>−0.1, 0.3, 0.7, 1.1</b>. −0.1 and 1.1 are outside [0, 1]: a line outputs any value from −∞ to +∞. (b) −0.5 + 0.4x = 0.5 → <b>x = 2.5 h</b>. (c) 0.2 + 0.1x = 0.5 → <b>x = 3 h</b>. One far-away point drags the boundary. The fix is to squash the output with the sigmoid.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#41-classification-vs-regression-and-why-linear-regression-cant-classify-">Full solution</a></p>
+<a id="topic-42--the-sigmoid-function-"></a><h3 id="topic-42-the-sigmoid-function">Topic 4.2 · The sigmoid function ★★</h3>
+<p><a id="q4-3"></a></p>
+<p><strong>Q4.3 · σ(2), σ′(2) and the maximum sigmoid gradient</strong> (part of PY-Mk Q3, 4 marks: (c) 2, (d) 2)
+A research team is training a deep neural network for industrial anomaly detection. During experimentation, they evaluate different optimization strategies and activation functions. Consider a network parameter w = 1.20 with learning rate η = 0.05. The gradients computed from four training samples are:</p>
+<p>g₁ = 0.30, g₂ = 0.50, g₃ = 0.40, g₄ = 0.60</p>
+<p>The parameter update rule is w_new = w − ηg. The Sigmoid activation function is defined as σ(z) = 1/(1 + e^(−z)) and the ReLU activation function is defined as f(z) = max(0, z). [1+1+2+2=6 Marks]</p>
+<p>(c) For a neuron with pre-activation value z = 2, calculate: σ(2) and σ′(2). Round the answer to four decimal places.</p>
+<p>(d) Determine the maximum possible gradient value of the Sigmoid activation function. At what activation value does this occur? Compare this with the gradient of ReLU for positive inputs and explain which activation is more prone to vanishing-gradient problems in deep networks.</p>
+<p><em>(the rest of this question is in Q4.15 (parts a, b); parts c, d are also Q5.3)</em></p>
+<details><summary>Answer</summary>(c) e^(−2) = 0.1353; σ(2) = 1/1.1353 = <b>0.8808</b>; σ′(2) = σ(1 − σ) = 0.8808 × 0.1192 = <b>0.1050</b>. (d) σ′ = σ(1 − σ) is largest at σ = 0.5 (z = 0): <b>max σ′ = 0.25</b>. ReLU′ = <b>1</b> for z &gt; 0. Backprop multiplies one such factor per layer: over 10 layers 0.25^10 ≈ 9.5 × 10⁻⁷ for sigmoid vs 1 for ReLU, so <b>sigmoid</b> is far more prone to vanishing gradients.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q3--sgd-mini-batch-and-the-sigmoid-gradient--topics-48-42-52--6-marks-a-1-b-1-c-2-d-2">Full solution</a></p>
+<p><a id="q4-4"></a></p>
+<p><strong>Q4.4 · Show the sigmoid derivative and its maximum</strong> (Class S4, 3 marks)
+σ(z) = 1/(1 + e^(−z)). (a) Show by differentiation that σ′(z) = σ(z)(1 − σ(z)). (b) Show, using the second derivative, that σ′ has its maximum at z = 0 and find the maximum value. (c) Given σ(2) = 0.8808, write σ(−2) without using e.</p>
+<details><summary>Answer</summary>(a) σ = (1 + e^(−z))^(−1), so σ′ = e^(−z)/(1 + e^(−z))² = [1/(1 + e^(−z))]·[e^(−z)/(1 + e^(−z))] = σ·(1 − σ), because e^(−z)/(1 + e^(−z)) = 1 − σ. (b) σ″ = σ′(1 − 2σ) = 0; σ′ is never 0, so σ = 0.5, i.e. <b>z = 0</b>. σ‴(0) = σ″(1 − 2σ) − 2(σ′)² = 0 − 2(0.25)² = −0.125 &lt; 0, so a maximum: <b>σ′(0) = 0.25</b>. (c) σ(−z) = 1 − σ(z), so σ(−2) = 1 − 0.8808 = <b>0.1192</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#42-the-sigmoid-function-">Full solution</a></p>
+<a id="topic-43--logistic-regression--one-neuron--sigmoid--the-05-rule-"></a><h3 id="topic-43-logistic-regression-one-neuron-sigmoid-the-05-rule">Topic 4.3 · Logistic regression = one neuron + sigmoid + the 0.5 rule ★★</h3>
+<p><a id="q4-5"></a></p>
+<p><strong>Q4.5 · Pass/fail model z = −3 + 1.2x</strong> (Slide M4 p23, 4 marks)
+A trained pass/fail model: z = w₀ + w₁x = −3 + 1.2x, ŷ = σ(z) (x = hours studied; class 1 if ŷ ≥ 0.5). Class Exercise (5 min): (a) Predict ŷ and the class for students who studied 1.5, 2.5 and 4 hours. (b) Where is the decision boundary? (c) How many hours give 90% confidence of passing?</p>
+<details><summary>Answer</summary>(a) z = −1.2, 0, 1.8 → ŷ = <b>0.2315 (fail)</b>, <b>0.5000 (on the boundary, class 1 by ŷ ≥ 0.5)</b>, <b>0.8581 (pass)</b>. (b) z = 0 → x = 3/1.2 = <b>2.5 h</b>. (c) σ(z) = 0.9 → z = ln(0.9/0.1) = ln 9 = 2.1972 → x = (2.1972 + 3)/1.2 = <b>4.33 h</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#43-logistic-regression--one-neuron--sigmoid--the-05-rule-">Full solution</a></p>
+<p><a id="q4-6"></a></p>
+<p><strong>Q4.6 · Design a churn-prediction ANN</strong> (part of PY-Jun2 Q1, 5 marks for the whole question, no split printed; this part about 2)
+A media technology company is independently developing two AI-based predictive models to analyze and anticipate subscriber behaviour across OTT (Over-The-Top) streaming platforms:</p>
+<ul>
+<li>Model A — Churn Prediction Model: The first model is designed to predict whether an existing subscriber of SonyLive OTT is likely to deactivate(churn) their account or not.</li>
+<li>Model B — Platform Preference Prediction Model: The second model aims to predict which OTT platform a user is most likely to subscribe to, given a choice among three competing platforms — Oho, Sunny and Joeo. [5 Marks]</li>
+</ul>
+<p>b). For Model A (Churn Prediction), design a basic Artificial Neural Network (ANN) architecture by specifying: Number of inputs, hidden, and output layers, recommended activation functions for each layer. Justify your design choices.</p>
+<p><em>(the rest of this question is in Q1.1 (part a) and Q4.26 (part c))</em></p>
+<details><summary>Answer</summary>State the assumption: say 10 subscriber features (tenure, fee, hours watched, logins, …). <b>Input:</b> 10 inputs, no activation. <b>Hidden:</b> 1–2 layers (e.g. 16 then 8 neurons) with <b>ReLU</b>: fast, and avoids sigmoid's vanishing gradient. <b>Output:</b> <b>1 neuron with sigmoid</b>, read as P(churn); predict churn if ŷ ≥ 0.5. <b>Loss:</b> binary cross-entropy (BCE), the loss that goes with a sigmoid output.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q1-theory--topics-11-43-412--5-marks">Full solution</a></p>
+<a id="topic-44--binary-cross-entropy-bce-loss-"></a><h3 id="topic-44-binary-cross-entropy-bce-loss">Topic 4.4 · Binary cross-entropy (BCE) loss ★★★</h3>
+<p><a id="q4-7"></a></p>
+<p><strong>Q4.7 · Spam neuron: z, ŷ, BCE and J for three emails</strong> (Slide M4 p44, 5 marks)
+A single neuron classifies emails as spam (y = 1) or ham, i.e. not spam (y = 0). Features: x₁ = number of links, x₂ = count of the word "free". Weights: w = [w₀, w₁, w₂]ᵀ = [−2, 0.8, 1.5]ᵀ (figure: inputs 1, x₁, x₂ with weights −2, 0.8, 1.5 → Σ → z → σ → ŷ); threshold 0.5.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Email</th>
+<th>links x₁</th>
+<th>"free" x₂</th>
+<th>True y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>3</td>
+<td>1</td>
+<td>1 (spam)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1</td>
+<td>0</td>
+<td>0 (ham)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0</td>
+<td>2</td>
+<td>1 (spam)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For each email find z, ŷ, the predicted class and the BCE loss ℓ. Then find the average loss J.</p>
+<details><summary>Answer</summary>A: z = −2 + 2.4 + 1.5 = 1.9, ŷ = 0.8699, spam, ℓ = −ln 0.8699 = <b>0.1394</b>. B: z = −2 + 0.8 = −1.2, ŷ = 0.2315, not spam, ℓ = −ln(1 − 0.2315) = <b>0.2633</b>. C: z = −2 + 3.0 = 1.0, ŷ = 0.7311, spam, ℓ = −ln 0.7311 = <b>0.3133</b>. J = 0.7160/3 = <b>0.2387</b> (0.2386 with unrounded values). All three correct, so every loss is below ln 2 = 0.6931.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#44-binary-cross-entropy-bce-loss-">Full solution</a></p>
+<p><a id="q4-8"></a></p>
+<p><strong>Q4.8 · BCE and its gradient wrt ŷ</strong> (Slide M5 p72, 3 marks)
+For a single example, compute (a) the BCE loss ℓ and (b) its gradient with respect to the prediction, ∂ℓ/∂ŷ, for: (1) y = 1, ŷ = 0.9; (2) y = 1, ŷ = 0.1; (3) y = 0, ŷ = 0.9. (c) If ŷ is a sigmoid output, find ∂ℓ/∂z for each case.</p>
+<details><summary>Answer</summary>(a) ℓ = −ln 0.9 = <b>0.1054</b>; −ln 0.1 = <b>2.3026</b>; −ln(1 − 0.9) = <b>2.3026</b>. (b) ∂ℓ/∂ŷ = −y/ŷ + (1 − y)/(1 − ŷ) = (ŷ − y)/(ŷ(1 − ŷ)): −0.1/0.09 = <b>−1.1111</b>; −0.9/0.09 = <b>−10</b>; 0.9/0.09 = <b>10</b>. (c) Multiply by σ′ = ŷ(1 − ŷ) = 0.09: ∂ℓ/∂z = ŷ − y = <b>−0.1, −0.9, 0.9</b>. A confident wrong answer gets a gradient 9× bigger.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#44-binary-cross-entropy-bce-loss-">Full solution</a></p>
+<a id="topic-45--the-gradient-ŷ--y--x-"></a><h3 id="topic-45-the-gradient-y-y-x">Topic 4.5 · The gradient: (ŷ − y) · x ★</h3>
+<p><a id="q4-9"></a></p>
+<p><strong>Q4.9 · Show that the gradient is error × input</strong> (Class S4, 2 marks)
+For one example with z = wᵀx, ŷ = σ(z) and ℓ = −[y ln ŷ + (1 − y) ln(1 − ŷ)], show that ∂ℓ/∂wⱼ = (ŷ − y)·xⱼ. Then say which way the weights move when ŷ is too big.</p>
+<details><summary>Answer</summary>1) ∂ℓ/∂ŷ = −y/ŷ + (1 − y)/(1 − ŷ) = (ŷ − y)/(ŷ(1 − ŷ)). 2) ∂ŷ/∂z = ŷ(1 − ŷ) and ∂z/∂wⱼ = xⱼ. 3) Chain rule: ∂ℓ/∂wⱼ = [(ŷ − y)/(ŷ(1 − ŷ))]·ŷ(1 − ŷ)·xⱼ = <b>(ŷ − y)·xⱼ</b> (bias: xⱼ = 1). If ŷ &gt; y the error is positive, so w − η(ŷ − y)x pushes the weights <b>down</b> (for positive xⱼ). Always predicted minus actual.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#45-the-gradient-ŷ--y--x-">Full solution</a></p>
+<a id="topic-46--why-bce-and-not-mse-for-classification-"></a><h3 id="topic-46-why-bce-and-not-mse-for-classification">Topic 4.6 · Why BCE and not MSE for classification ★</h3>
+<p><a id="q4-10"></a></p>
+<p><strong>Q4.10 · MSE vs BCE gradient with a sigmoid</strong> (Slide M4 p27, 2 marks)
+True label y = 1. How hard does each loss punish, and how hard does it push z (gradient)? For the predictions ŷ = 0.90 (right, confident), 0.60 (right, unsure), 0.10 (wrong) and 0.01 (wrong, confident), compute the loss values MSE (ŷ − y)² and BCE −log ŷ, and the gradient wrt z for MSE + sigmoid, 2(ŷ − y)ŷ(1 − ŷ), and for BCE + sigmoid, ŷ − y. Which loss learns faster when the model is confidently wrong? Give the reasons BCE is preferred.</p>
+<details><summary>Answer</summary>Losses (ŷ = 0.90, 0.60, 0.10, 0.01): MSE <b>0.010, 0.160, 0.810, 0.980</b>; BCE <b>0.105, 0.511, 2.303, 4.605</b>. Gradients: MSE: <b>−0.018, −0.192, −0.162, −0.0196</b>. BCE: <b>−0.10, −0.40, −0.90, −0.99</b>. At ŷ = 0.01 (very wrong) the MSE gradient almost vanishes, while BCE's is largest, so <b>BCE</b> learns faster. Reasons: BCE comes from maximum likelihood, is convex for logistic regression (one global minimum), and with a sigmoid its gradient is simply ŷ − y; MSE has an extra ŷ(1 − ŷ) factor that kills the gradient.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#46-why-bce-and-not-mse-for-classification-">Full solution</a></p>
+<a id="topic-47--batch-vs-sgd-vs-mini-batch-gradient-descent-"></a><h3 id="topic-47-batch-vs-sgd-vs-mini-batch-gradient-descent">Topic 4.7 · Batch vs SGD vs mini-batch gradient descent ★★★</h3>
+<p>All three questions use this data (sigmoid output, BCE loss):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sample i</th>
+<th>Bias input</th>
+<th>Hours x</th>
+<th>Pass y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>4</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start: w = [w₀, w₁] = [0, 0], η = 0.5.</p>
+<p><a id="q4-11"></a></p>
+<p><strong>Q4.11 · One SGD epoch, samples 1, 3, 2, 4</strong> (Slide M4 p37–42, 6 marks)
+Tiny Dataset: Classify whether a student passes based on study hours (data above). Hyperparameters: η = 0.5, N = 4; initialize w⁽⁰⁾ = [0, 0]ᵀ; σ(z) = 1/(1 + e^(−z)); ℓ(w; x, y) = −[y log(ŷ) + (1 − y) log(1 − ŷ)]. Using the data above, do SGD (B = 1) in the order samples 1, 3, 2, 4. (a) Iteration 1 (sample 1): give z, ŷ, the loss, the error, the gradient and the new w. (b) Iteration 2 (sample 3): the same. (c) Iterations 3 (sample 2) and 4 (sample 4): give ŷ, the error and the new w. (d) Give the average BCE over all 4 samples, J(w), at the start and after each update. What does the pattern show? (e) Predict before you compute (slide p40): Example 2 is a fail but the model says pass. Will w₁ go up or down? After iteration 4, is the model better or worse on all 4 students?</p>
+<details><summary>Answer</summary>(a) z = 0, ŷ = 0.5, ℓ = −ln 0.5 = 0.6931, e = 0.5, g = [0.5, 0.5], w = <b>[−0.25, −0.25]</b>. (b) z = −0.25 − 0.75 = −1.0, ŷ = 0.2689, ℓ = 1.3133, e = −0.7311, g = [−0.7311, −2.1932], w = <b>[0.1155, 0.8466]</b>. (c) Sample 2: z = 1.8087, ŷ = 0.8592, ℓ = 1.9605, e = 0.8592, w = <b>[−0.3141, −0.0126]</b>. Sample 4: z = −0.3645, ŷ = 0.4099, ℓ = 0.8919, e = −0.5901, w = <b>[−0.0190, 1.1677]</b>. (d) J = <b>0.6931 → 0.9190 → 0.8359 → 0.7143 → 0.9685</b>: the loss jumps up and down because each step fixes one sample only (noisy SGD). (e) w₁ goes <b>down</b> (0.8466 → −0.0126, because the error +0.8592 times x = 2 is subtracted). After iteration 4 the model is <b>worse</b> on all 4 students: J rises 0.7143 → 0.9685.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#worked-answer-b3--one-sgd-pass-one-epoch-4-updates-slides-p3742-numericals-45">Full solution</a></p>
+<p><a id="q4-12"></a></p>
+<p><strong>Q4.12 · Batch GD, two iterations</strong> (Class S4, 5 marks)
+His homework (S4 2:01:55): "same example … is batch gradient descent. You have to apply. In batch gradient descent, we have to pick all four samples." Using the data above, do batch gradient descent (all 4 samples per update, B = N = 4) for two iterations (the count is the guide's choice). Write it in matrix form: z = Xw, e = ŷ − y, g = (1/N)Xᵀe, w ← w − ηg. Give the loss J at each iteration and after the second update.</p>
+<details><summary>Answer</summary>Iteration 1: z = [0, 0, 0, 0], ŷ = 0.5 each, J = <b>0.6931</b>, e = [0.5, 0.5, −0.5, −0.5], g = (1/4)[0, −2.0] = [0, −0.5], w = <b>[0, 0.25]</b>. Iteration 2: z = [0.25, 0.50, 0.75, 1.00], ŷ = [0.5622, 0.6225, 0.6792, 0.7311], J = <b>0.6250</b>, e = [0.5622, 0.6225, −0.3208, −0.2689], g = [0.1487, −0.0578], w = <b>[−0.0744, 0.2789]</b>; J after = <b>0.6124</b>. The loss falls smoothly (smooth but slow).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#85-batch-gd-on-the-passfail-data-s4-homework--topic-47">Full solution</a></p>
+<p><a id="q4-13"></a></p>
+<p><strong>Q4.13 · Mini-batch GD, B = 2</strong> (Class S4, 5 marks)
+His homework (S4 2:01:55): "Mini-batch gradient descent, where you have to keep the batch size as two." Using the data above, do mini-batch gradient descent with batch size 2: first samples {1, 2}, then samples {3, 4} (the split is the guide's choice). For each update give ŷ, the batch loss, the gradient g = (1/B)X_Bᵀe, the new w, and the loss J on all 4 samples after the update.</p>
+<details><summary>Answer</summary>Batch {1, 2}: z = [0, 0], ŷ = [0.5, 0.5], batch loss 0.6931, e = [0.5, 0.5], g = (1/2)[1.0, 1.5] = [0.5, 0.75], w = <b>[−0.25, −0.375]</b>, J(all 4) = <b>1.0631</b>. Batch {3, 4}: z = [−1.375, −1.750], ŷ = [0.2018, 0.1480], batch loss (1.6004 + 1.9102)/2 = 1.7553, e = [−0.7982, −0.8520], g = (1/2)[−1.6502, −5.8024] = [−0.8251, −2.9012], w = <b>[0.1625, 1.0756]</b>, J(all 4) = <b>0.9863</b>. The full loss first rose because batch 1 held only fails (mini-batch noise).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#86-mini-batch-gd-b--2-on-the-passfail-data-s4-homework--topic-47">Full solution</a></p>
+<a id="topic-48--comparing-batch-sgd-and-mini-batch-"></a><h3 id="topic-48-comparing-batch-sgd-and-mini-batch">Topic 4.8 · Comparing batch, SGD and mini-batch ★★</h3>
+<p><a id="q4-14"></a></p>
+<p><strong>Q4.14 · Batch, SGD and mini-batch with given gradients</strong> (PY-Sep Q2, 6 marks: (a) 2, (b) 1, (c) 2, (d) 1)
+A CNN is trained using the weight update rule w_new = w − ηg. [6 Marks]</p>
+<p>Given w = 0.80, η = 0.10 and g₁ = 0.40, g₂ = 0.60, g₃ = 0.20, g₄ = 0.80,</p>
+<ul>
+<li>(a) Calculate the batch gradient descent and updated weight using all four samples. [2]</li>
+<li>(b) Calculate the updated weight using SGD with g₁. [1]</li>
+<li>(c) For a mini-batch containing Samples 1 and 2, calculate the average gradient and updated weight. [2]</li>
+<li>(d) State one advantage of Mini-Batch GD over SGD for CNN training. [1]</li>
+</ul>
+<details><summary>Answer</summary>(a) ḡ = 2.00/4 = <b>0.50</b>; w = 0.80 − 0.10 × 0.50 = <b>0.75</b>. (b) w = 0.80 − 0.10 × 0.40 = <b>0.76</b>. (c) ḡ = (0.40 + 0.60)/2 = <b>0.50</b>; w = 0.80 − 0.05 = <b>0.75</b>. (d) Averaging over B samples gives smoother, less noisy updates than SGD, and the B samples run in parallel on a GPU.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q2--batch-sgd-and-mini-batch-update--topic-48--6-marks-a-2-b-1-c-2-d-1">Full solution</a></p>
+<p><a id="q4-15"></a></p>
+<p><strong>Q4.15 · SGD and mini-batch on one parameter</strong> (part of PY-Mk Q3, 2 marks: (a) 1, (b) 1)
+A research team is training a deep neural network for industrial anomaly detection. During experimentation, they evaluate different optimization strategies and activation functions. Consider a network parameter w = 1.20 with learning rate η = 0.05. The gradients computed from four training samples are:</p>
+<p>g₁ = 0.30, g₂ = 0.50, g₃ = 0.40, g₄ = 0.60</p>
+<p>The parameter update rule is w_new = w − ηg. The Sigmoid activation function is defined as σ(z) = 1/(1 + e^(−z)) and the ReLU activation function is defined as f(z) = max(0, z). [1+1+2+2=6 Marks]</p>
+<p>(a) Using only the first sample gradient g₁, calculate the updated weight using Stochastic Gradient Descent (SGD).</p>
+<p>(b) Using a Mini-Batch consisting of Samples 1 and 2, calculate the mini-batch gradient and updated weight. Briefly comment on why Mini-Batch GD is preferred in modern DNN training.</p>
+<p><em>(the rest of this question is in Q4.3 / Q5.3 (parts c, d))</em></p>
+<p><strong>Step 0 · Which data to use:</strong> w, η, g₁ and g₂. g₃, g₄ and the sigmoid/ReLU definitions belong to the other parts.</p>
+<details><summary>Answer</summary>(a) w = 1.20 − 0.05 × 0.30 = 1.20 − 0.015 = <b>1.185</b>. (b) ḡ = (0.30 + 0.50)/2 = <b>0.40</b>; w = 1.20 − 0.02 = <b>1.18</b>. Mini-batch is smoother than SGD, makes many more updates per epoch than full batch, and uses GPU parallelism.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q3--sgd-mini-batch-and-the-sigmoid-gradient--topics-48-42-52--6-marks-a-1-b-1-c-2-d-2">Full solution</a></p>
+<p><a id="q4-16"></a></p>
+<p><strong>Q4.16 · Updates per epoch</strong> (Slide M4 p86, 3 marks)
+Dataset: N = 50,000 examples, trained for 10 epochs. Updates per epoch = ⌈N/B⌉. (a) Fill in the table:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Batch size B</th>
+<th>Updates per epoch</th>
+<th>Updates in 10 epochs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stochastic GD</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mini-batch SGD</td>
+<td>64</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mini-batch SGD</td>
+<td>256</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Batch GD</td>
+<td>50,000</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>(b) Class Exercise: On a GPU one update takes 1 ms with B = 1 and 4 ms with B = 256 (vectorized). Which finishes an epoch first? (Find the time per epoch for each.)</p>
+<details><summary>Answer</summary>(a) Updates per epoch = ⌈N/B⌉ (round up): B = 1: <b>50,000</b> (500,000 in 10 epochs); B = 64: ⌈781.25⌉ = <b>782</b> (7,820); B = 256: ⌈195.31⌉ = <b>196</b> (1,960); B = 50,000: <b>1</b> (10). (b) B = 1: 50,000 × 1 ms = <b>50 s</b>; B = 256: 196 × 4 ms = <b>0.78 s</b>. Mini-batch is much faster and still updates often.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#48-comparing-batch-sgd-and-mini-batch-">Full solution</a></p>
+<a id="topic-49--confusion-matrix-and-type-i--type-ii-errors-"></a><h3 id="topic-49-confusion-matrix-and-type-i-type-ii-errors">Topic 4.9 · Confusion matrix and type I / type II errors ★★</h3>
+<p><a id="q4-17"></a></p>
+<p><strong>Q4.17 · Build a confusion matrix from 8 predictions</strong> (Slide M4 p52, 3 marks)
+True labels and predictions for 8 samples:
+True: 1, 1, 1, 1, 0, 0, 0, 0
+Pred: 1, 1, 0, 1, 0, 0, 1, 0
+(a) Build the confusion matrix (actual in rows, predicted in columns, positive first). (b) Find the accuracy. (c) How many type I and type II errors are there? In a disease test, which type is the dangerous one?</p>
+<details><summary>Answer</summary>(a) Row "actual 1": <b>TP = 3, FN = 1</b>; row "actual 0": <b>FP = 1, TN = 3</b> (cells add to 8). (b) Accuracy = (3 + 3)/8 = <b>0.75</b>. (c) Type I = FP = <b>1</b> (false alarm); type II = FN = <b>1</b> (missed it). In a disease test the dangerous one is <b>type II</b>: a sick patient told they are healthy. (In spam filtering the costly one is type I.)</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#49-confusion-matrix-and-type-i--type-ii-errors-">Full solution</a></p>
+<a id="topic-410--precision-recall-f1-and-the-accuracy-trap-"></a><h3 id="topic-410-precision-recall-f1-and-the-accuracy-trap">Topic 4.10 · Precision, recall, F1, and the accuracy trap ★★</h3>
+<p><a id="q4-18"></a></p>
+<p><strong>Q4.18 · The accuracy trap: rare-disease screening</strong> (Slide M4 p54, 5 marks)
+1,000 patients are screened; only 10 have the disease. Class Exercise (5 min): Model A always predicts "healthy". Model B: TP = 8, FN = 2, FP = 40, TN = 950. (a) Draw both confusion matrices. (b) Compute accuracy, precision, recall and F1 for both. (c) Which one would a doctor use, and why?</p>
+<details><summary>Answer</summary>(a) A: TP = 0, FN = 10, FP = 0, TN = 990. B: TP = 8, FN = 2, FP = 40, TN = 950. (b) A: accuracy 990/1000 = <b>0.990</b>, precision 0 (no positives predicted), recall 0/10 = <b>0</b>, F1 = <b>0</b>. B: accuracy 958/1000 = <b>0.958</b>, precision 8/48 = <b>0.1667</b>, recall 8/10 = <b>0.800</b>, F1 = 2(0.1667)(0.8)/(0.9667) = <b>0.2759</b>. (c) <b>Model B</b>: it catches 8 of 10 sick patients; A catches none. Accuracy ranks the useless model higher (the accuracy trap), so use recall and F1 on imbalanced data.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#410-precision-recall-f1-and-the-accuracy-trap-">Full solution</a></p>
+<p><a id="q4-19"></a></p>
+<p><strong>Q4.19 · Changing the threshold</strong> (Slide M4 p53, 4 marks)
+Use the predictions after 2 SGD steps (slide "Checking Progress": the pass/fail data of Q4.11, w⁽²⁾ = [0.116, 0.847]ᵀ): ŷ = 0.724, 0.859, 0.934, 0.971 for true y = 0, 0, 1, 1. Predict class 1 when ŷ ≥ t. For t = 0.50, 0.80, 0.90 and 0.95 give the predictions, TP, FP, FN, TN, accuracy, precision and recall. What happens as t rises?</p>
+<details><summary>Answer</summary>t = 0.50: preds 1, 1, 1, 1; TP 2, FP 2, FN 0, TN 0; acc <b>0.50</b>, P <b>0.50</b>, R <b>1.00</b>. t = 0.80: 0, 1, 1, 1; TP 2, FP 1, FN 0, TN 1; acc <b>0.75</b>, P <b>0.6667</b>, R <b>1.00</b>. t = 0.90: 0, 0, 1, 1; TP 2, FP 0, FN 0, TN 2; acc <b>1.00</b>, P <b>1.00</b>, R <b>1.00</b>. t = 0.95: 0, 0, 0, 1; TP 1, FP 0, FN 1, TN 2; acc <b>0.75</b>, P <b>1.00</b>, R <b>0.50</b>. Raising t trades recall for precision; the model's ranking (every pass above every fail) does not change, only the cut-off does.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#410-precision-recall-f1-and-the-accuracy-trap-">Full solution</a></p>
+<a id="topic-411--one-hot-encoding-"></a><h3 id="topic-411-one-hot-encoding">Topic 4.11 · One-hot encoding ★</h3>
+<p><a id="q4-20"></a></p>
+<p><strong>Q4.20 · One-hot labels</strong> (Class S5, 1 mark)
+A problem has K = 4 classes. Write the one-hot vector for class 3, and give two reasons to use one-hot labels instead of the integers 1–4.</p>
+<details><summary>Answer</summary>Class 3 → <b>[0, 0, 1, 0]</b>. Reasons: it treats all classes equally (no fake order such as "class 3 &gt; class 1"), and it has the same shape as the softmax output, so CCE and E = Ŷ − Y work directly.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#411-one-hot-encoding-">Full solution</a></p>
+<a id="topic-412--softmax-and-categorical-cross-entropy-cce-"></a><h3 id="topic-412-softmax-and-categorical-cross-entropy-cce">Topic 4.12 · Softmax and categorical cross-entropy (CCE) ★★</h3>
+<p><a id="q4-21"></a></p>
+<p><strong>Q4.21 · Softmax, CE loss and its gradient for 3 classes</strong> (PY-Sep Q4, 6 marks: (a) 2, (b) 1, (c) 2, (d) 1)
+A three-class neural network produces the following logits for one training example: [6 Marks]</p>
+<p>z = [2.0, 1.0, 0.0].</p>
+<p>The Softmax function is defined as Pᵢ = e^(zᵢ) / Σⱼ₌₁³ e^(zⱼ).</p>
+<p>The true class is class 1 and the cross-entropy loss is L = −log P₁.</p>
+<ul>
+<li>(a) Calculate the Softmax probabilities P₁, P₂, P₃, rounded to three decimal places. [2]</li>
+<li>(b) Calculate the cross-entropy loss for this example. [1]</li>
+<li>(c) Using the result ∂L/∂zᵢ = Pᵢ − yᵢ, where yᵢ is the one-hot encoded target, calculate the gradient of the loss with respect to all three logits. [2]</li>
+<li>(d) If the learning rate is η = 0.1, state whether z₁ will increase or decrease after one gradient-descent update and justify your answer. [1]</li>
+</ul>
+<details><summary>Answer</summary>(a) e^z = 7.3891, 2.7183, 1.0000; sum 11.1073; P = <b>[0.665, 0.245, 0.090]</b>. (b) L = −ln 0.6652 = <b>0.4076 ≈ 0.408</b> (log = ln in DNN). (c) ∂L/∂z = <b>[−0.335, 0.245, 0.090]</b> (adds to 0). (d) z₁ ← 2.0 − 0.1(−0.335) = 2.0335: <b>z₁ increases</b>, because the true class's gradient is negative and we step against the gradient.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q4--softmax-cross-entropy-and-its-gradient--topic-412--6-marks-a-2-b-1-c-2-d-1">Full solution</a></p>
+<p><a id="q4-22"></a></p>
+<p><strong>Q4.22 · Medical diagnosis, 4 classes</strong> (part of PY-Jun1 Q6, 5 marks for the whole question, no split printed; part (c), the weight count, is topic 5.4)
+A Medical Diagnostic System classifies patient reports into 4 disease categories: Diabetes, Hypertension, Asthma, and Healthy. For a given patient's test report, the network produces the following logit scores: Z = [1.6, 3.0, −0.5, −0.9] [5 Marks]</p>
+<p>Class Order: [Diabetes, Hypertension, Asthma, Healthy]</p>
+<ul>
+<li>Compute the Softmax probability ŷ for each disease category.</li>
+<li>The true diagnosis for this patient is "Hypertension" (2nd class). Compute the Cross-Entropy Loss</li>
+</ul>
+<p><em>(the rest of this question is in Q5.8 (a), the weight count)</em></p>
+<details><summary>Answer</summary>(a) e^z = 4.9530, 20.0855, 0.6065, 0.4066; sum = 26.0517; ŷ = <b>[0.1901, 0.7710, 0.0233, 0.0156]</b> (adds to 1). (b) L = −ln(0.7710) = <b>0.2601</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q6--softmax-cross-entropy-weight-count--topics-412-54--5-marks">Full solution</a></p>
+<p><a id="q4-23"></a></p>
+<p><strong>Q4.23 · Image classifier, 5 classes</strong> (part of PY-Jun2 Q5, 5 marks for the whole question, no split printed; part (c), the FCNN weight count, is topic 5.4)
+You are developing an Image Recognition Classifier capable of identifying 5 object categories: Cat, Dog, Car, Bird, and Horse. For a given input image, your neural network produces the following raw logit scores at the output layer: [5 Marks]</p>
+<p>Z = [2.5, 0.3, −1.2, 3.1, 0.7]</p>
+<p>Class Order: [Cat, Dog, Car, Bird, Horse]</p>
+<ul>
+<li>a). Using the Softmax activation function, compute the predicted probability distribution ŷ for each class. Round your answers to two decimal places.</li>
+<li>b). The true class label for this image is "Bird" (4th class). Compute the Cross-Entropy Loss.</li>
+</ul>
+<p><em>(the rest of this question is in Q5.8 (b), the FCNN part)</em></p>
+<details><summary>Answer</summary>(a) e^z = 12.1825, 1.3499, 0.3012, 22.1980, 2.0138; sum = 38.0453; ŷ = 0.3202, 0.0355, 0.0079, 0.5835, 0.0529 → <b>[0.32, 0.04, 0.01, 0.58, 0.05]</b>. (b) L = −ln 0.5835 = <b>0.5387 ≈ 0.539</b> (shortcut: ln 38.0453 − 3.1 = 0.5388). Using the 2-d.p. value 0.58 gives 0.5447; say which you used.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q5--softmax-cross-entropy-weight-count--topics-412-54--5-marks">Full solution</a></p>
+<a id="topic-412--worked-answer-d-one-mini-batch-step-for-softmax-in-matrix-form-"></a><h3 id="topic-412-worked-answer-d-one-mini-batch-step-for-softmax-in-matrix-form">Topic 4.12 · Worked answer D: one mini-batch step for softmax, in matrix form ★★★</h3>
+<p><a id="q4-24"></a></p>
+<p><strong>Q4.24 · One softmax mini-batch update, B = 2, K = 3</strong> (Slide M4 p88–93, 6 marks)
+Tiny Dataset: Classify 4 data points into 3 classes.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>x₁</th>
+<th>x₂</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Parameters: K = 3 classes, d = 2 features, N = 4 examples; batch size B = 2 (mini-batch); learning rate η = 0.1. Design matrix (with bias column) X = [[1, 1, 2], [1, 2, 1], [1, 2, 3], [1, 3, 2]]; one-hot labels Y = [[1, 0, 0], [0, 1, 0], [1, 0, 0], [0, 0, 1]]. Mini-batch: first 2 examples (1–2) after shuffling. Do the update for this first mini-batch. Rows of X_B are [bias, x₁, x₂]; W has rows bias, x₁, x₂ and columns class 1, 2, 3.</p>
+<p>X_B = [[1, 1, 2], [1, 2, 1]] (example 1 is class 1, example 2 is class 2), Y_B = [[1, 0, 0], [0, 1, 0]]</p>
+<p>W⁽⁰⁾ = [[0.1, −0.1, 0.2], [0.2, 0.1, −0.1], [−0.1, 0.2, 0.1]]</p>
+<p>(a) Find Z = X_B W⁽⁰⁾. (b) Apply softmax to each row to get Ŷ. (c) Find the batch loss J = (1/B)Σ −ln(ŷ_true) and the predicted class of each example. (d) Find E = Ŷ − Y and ∇J = (1/B)X_Bᵀ E. (e) Find W⁽¹⁾ = W⁽⁰⁾ − η∇J.</p>
+<details><summary>Answer</summary>(a) Z = <b>[[0.1, 0.4, 0.3], [0.4, 0.3, 0.1]]</b>. (b) Row 1: e^z = [1.1052, 1.4918, 1.3499], sum 3.9469 → ŷ = <b>[0.2800, 0.3780, 0.3420]</b>; row 2: ŷ = <b>[0.3780, 0.3420, 0.2800]</b>. (c) ℓ₁ = −ln 0.2800 = 1.2730, ℓ₂ = −ln 0.3420 = 1.0729, J = <b>1.1729</b>; predictions class 2 and class 1, both wrong. (d) E = [[−0.7200, 0.3780, 0.3420], [0.3780, −0.6580, 0.2800]]; ∇J = <b>[[−0.171, −0.140, 0.311], [0.018, −0.469, 0.451], [−0.531, 0.049, 0.482]]</b> (3 × 3, same shape as W). (e) W⁽¹⁾ = <b>[[0.1171, −0.0860, 0.1689], [0.1982, 0.1469, −0.1451], [−0.0469, 0.1951, 0.0518]]</b>; the batch loss falls to 1.0712.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#worked-answer-d-one-mini-batch-step-for-softmax-in-matrix-form-slides-8896-">Full solution</a></p>
+<a id="topic-413--multi-class-metrics-"></a><h3 id="topic-413-multi-class-metrics">Topic 4.13 · Multi-class metrics ★</h3>
+<p><a id="q4-25"></a></p>
+<p><strong>Q4.25 · 3-class confusion matrix</strong> (Slide M4 p109, 3 marks)
+Rows = actual, columns = predicted:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pred C1</th>
+<th>Pred C2</th>
+<th>Pred C3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actual C1</td>
+<td>45</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Actual C2</td>
+<td>5</td>
+<td>38</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Actual C3</td>
+<td>2</td>
+<td>4</td>
+<td>44</td>
+</tr>
+</tbody>
+</table></div>
+<p>(a) Find the accuracy. (b) Find precision, recall and F1 for each class, and the macro averages. (c) Which class is weakest, and why?</p>
+<details><summary>Answer</summary>(a) (45 + 38 + 44)/150 = 127/150 = <b>0.847</b>. (b) Column sums 52, 45, 53; row sums 50 each. Precision = 45/52 = <b>0.865</b>, 38/45 = <b>0.844</b>, 44/53 = <b>0.830</b>; recall = 45/50 = <b>0.900</b>, 38/50 = <b>0.760</b>, 44/50 = <b>0.880</b>; F1 = <b>0.882, 0.800, 0.854</b>; macro P 0.847, macro R 0.847, macro F1 0.846. (c) <b>Class 2</b>: lowest recall (0.760), because 7 of its examples are predicted as class 3.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#413-multi-class-metrics-">Full solution</a></p>
+<a id="topic-414--summary-which-output-activation-goes-with-which-loss-"></a><h3 id="topic-414-summary-which-output-activation-goes-with-which-loss">Topic 4.14 · Summary: which output activation goes with which loss ★</h3>
+<p><a id="q4-26"></a></p>
+<p><strong>Q4.26 · Output layer for a 3-way choice</strong> (part of PY-Jun2 Q1 (c), plus the last part of PY-Jun2 Q2; 5 marks each for the whole question, no split printed)
+A media technology company is independently developing two AI-based predictive models to analyze and anticipate subscriber behaviour across OTT (Over-The-Top) streaming platforms:</p>
+<ul>
+<li>Model A — Churn Prediction Model: The first model is designed to predict whether an existing subscriber of SonyLive OTT is likely to deactivate(churn) their account or not.</li>
+<li>Model B — Platform Preference Prediction Model: The second model aims to predict which OTT platform a user is most likely to subscribe to, given a choice among three competing platforms — Oho, Sunny and Joeo. [5 Marks]</li>
+</ul>
+<p>c). For Model B (Platform Preference — Oho, Sunny, Joeo), which output layer configuration would you choose and why?
+  - i) How many neurons should the output layer contain?
+  - ii) Which activation function is most appropriate — Sigmoid, Softmax, or ReLU? Justify.</p>
+<p><em>(the rest of this question is in Q1.1 (a) and Q4.6 (b))</em></p>
+<p>(iii) (PY-Jun2 Q2, last part) Design and visualize a Deep Feedforward Neural Network (DFNN) based on the architectural specifications provided below. For each layer in the network, clearly illustrate the connections and compute the total number of trainable parameters. [5 Marks]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Nodes / Neurons</th>
+<th>Activation Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input Layer</td>
+<td>4</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Hidden Layer 1</td>
+<td>6</td>
+<td>ReLU</td>
+</tr>
+<tr>
+<td>Hidden Layer 2</td>
+<td>5</td>
+<td>ReLU</td>
+</tr>
+<tr>
+<td>Hidden Layer 3</td>
+<td>4</td>
+<td>ReLU</td>
+</tr>
+<tr>
+<td>Output Layer</td>
+<td>3</td>
+<td>Softmax</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why is Softmax used at the output layer instead of Sigmoid? Under what condition would Sigmoid be more appropriate at the output layer?</p>
+<p><em>(the whole of PY-Jun2 Q2 is Q5.6)</em></p>
+<details><summary>Answer</summary>(i) <b>3 neurons</b>, one per platform. (ii) <b>Softmax</b>: exactly one platform is chosen (mutually exclusive), and softmax gives 3 probabilities that add to 1; train with categorical cross-entropy. Sigmoid outputs need not add to 1; ReLU outputs are unbounded, not probabilities. (iii) Sigmoid for a <b>binary</b> output (1 neuron, yes/no, with BCE) or a <b>multi-label</b> problem where several classes can be true at once (one sigmoid per class).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q1-theory--topics-11-43-412--5-marks">Full solution</a> · <a href="DNN_Exam_Ready_Guide.html#q2--parameter-counting--topic-54-softmax-vs-sigmoid-topic-414--5-marks">Full solution, PY-Jun2 Q2</a></p>
+<hr />
+<a id="m5--deep-feed-forward-networks-and-backpropagation"></a><h2 id="m5-deep-feed-forward-networks-and-backpropagation">M5 · Deep feed-forward networks and backpropagation</h2>
+<p>The professor, right after ∂L/∂b[2] = δ[2]: "You'll get one question for sure in this exam" (S6 1:38:48).</p>
+<a id="topic-51--why-go-beyond-linear-models-and-why-non-linearity-is-essential-"></a><h3 id="topic-51-why-go-beyond-linear-models-and-why-non-linearity-is-essential">Topic 5.1 · Why go beyond linear models, and why non-linearity is essential ★</h3>
+<p><a id="q5-1"></a></p>
+<p><strong>Q5.1 · Why the hidden layer needs a non-linear activation</strong> (Class S5, 2 marks)
+(a) A network has three layers and no activation functions, so its output is W₃(W₂(W₁x)). Show that it can do no more than a single layer. (b) A single neuron cannot solve XOR. In two lines, explain what a hidden layer of 2 neurons does that fixes this, and name the architecture.</p>
+<details><summary>Answer</summary>(a) W₃(W₂(W₁x)) = (W₃W₂W₁)x = (one matrix) × x, so the stack is <b>one linear layer</b>. Depth buys nothing without a non-linear activation between the layers. (b) Each hidden neuron draws one line (e.g. h₁ = OR, h₂ = NAND). In the new (h₁, h₂) space the four points <b>become linearly separable</b>, so the output neuron (AND) can split them: a <b>2 → 2 → 1</b> MLP.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#51-why-go-beyond-linear-models-and-why-non-linearity-is-essential-">Full solution</a></p>
+<a id="topic-52--activation-functions-sigmoid-tanh-relu-softmax-"></a><h3 id="topic-52-activation-functions-sigmoid-tanh-relu-softmax">Topic 5.2 · Activation functions: sigmoid, tanh, ReLU, softmax ★★</h3>
+<p><a id="q5-2"></a></p>
+<p><strong>Q5.2 · Sigmoid, tanh and ReLU on one vector</strong> (Slide M5 p53, 4 marks)
+Problem: Given the input vector z = [2.0, −1.5, 0.8, −0.3]ᵀ, calculate the output for each activation function. Also compute the derivatives for each function at the given input.
+(a) Sigmoid: σ(z)  (b) Tanh: tanh(z)  (c) ReLU: ReLU(z)
+(Practice note: give 4 decimal places; the deck rounds to 3.)</p>
+<details><summary>Answer</summary>(a) σ = 1/(1 + e^(−z)): e^(−z) = [0.1353, 4.4817, 0.4493, 1.3499] → <b>σ = [0.8808, 0.1824, 0.6900, 0.4256]</b>; σ′ = σ(1 − σ) = <b>[0.1050, 0.1491, 0.2139, 0.2445]</b>. (b) <b>tanh = [0.9640, −0.9051, 0.6640, −0.2913]</b>; tanh′ = 1 − tanh² = 1 − [0.9293, 0.8193, 0.4409, 0.0849] = <b>[0.0707, 0.1807, 0.5591, 0.9151]</b>. (c) <b>ReLU = [2.0, 0, 0.8, 0]</b>, <b>ReLU′ = [1, 0, 1, 0]</b>. Check: every σ′ ≤ 0.25, every tanh′ ≤ 1. (The slide's 0.245 and 0.070 come from rounded values; correct are 0.2445 and 0.0707.)</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#52-activation-functions-sigmoid-tanh-relu-softmax-">Full solution</a></p>
+<p><a id="q5-3"></a></p>
+<p><strong>Q5.3 · The sigmoid gradient and ReLU</strong> (PY-Mk Q3(c)(d), part of PY-Mk Q3, 4 marks: (c) 2, (d) 2)
+A research team is training a deep neural network for industrial anomaly detection. During experimentation, they evaluate different optimization strategies and activation functions. Consider a network parameter w = 1.20 with learning rate η = 0.05. The gradients computed from four training samples are:</p>
+<p>g₁ = 0.30, g₂ = 0.50, g₃ = 0.40, g₄ = 0.60</p>
+<p>The parameter update rule is w_new = w − ηg. The Sigmoid activation function is defined as σ(z) = 1/(1 + e^(−z)) and the ReLU activation function is defined as f(z) = max(0, z). [1+1+2+2=6 Marks]</p>
+<p>(c) For a neuron with pre-activation value z = 2, calculate: σ(2) and σ′(2). Round the answer to four decimal places.</p>
+<p>(d) Determine the maximum possible gradient value of the Sigmoid activation function. At what activation value does this occur? Compare this with the gradient of ReLU for positive inputs and explain which activation is more prone to vanishing-gradient problems in deep networks.</p>
+<p><em>(the rest of this question is in Q4.15 (parts a, b); the same parts c, d are also Q4.3)</em></p>
+<details><summary>Answer</summary>(c) e^(−2) = 0.1353, σ(2) = 1/1.1353 = <b>0.8808</b>; σ′(2) = 0.8808 × 0.1192 = <b>0.1050</b>. (d) σ′ = σ(1 − σ) is largest at <b>σ = 0.5 (z = 0)</b>: 0.5 × 0.5 = <b>0.25</b>. ReLU′ = <b>1</b> for z &gt; 0, four times more. Backprop multiplies one factor per layer: over 10 sigmoid layers at most 0.25¹⁰ ≈ 9.5 × 10⁻⁷ survives, with ReLU 1¹⁰ = 1, so <b>sigmoid is far more prone to vanishing gradients</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q3--sgd-mini-batch-and-the-sigmoid-gradient--topics-48-42-52--6-marks-a-1-b-1-c-2-d-2">Full solution</a></p>
+<p><a id="q5-4"></a></p>
+<p><strong>Q5.4 · Validate a multi-class architecture</strong> (PY-Jun1 Q1(b), part of PY-Jun1 Q1, 2 marks)
+A deep learning engineer has proposed the following Architecture for a multi class classification task. Carefully examine the architecture specification given below and validate its design choices, identifying any flaws, inconsistencies, or improvements needed. [2 Marks]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Nodes</th>
+<th>Activation function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input Layer</td>
+<td>8</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Hidden Layer 1</td>
+<td>5</td>
+<td>Tanh</td>
+</tr>
+<tr>
+<td>Hidden Layer 2</td>
+<td>10</td>
+<td>Sigmoid</td>
+</tr>
+<tr>
+<td>Hidden Layer 3</td>
+<td>3</td>
+<td>Tanh</td>
+</tr>
+<tr>
+<td>Output Layer</td>
+<td>4</td>
+<td>Softmax</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(the rest of this question is in Q1.2 (part a))</em></p>
+<details><summary>Answer</summary><b>Correct:</b> a 4-neuron softmax output for 4 mutually exclusive classes (train with categorical cross-entropy); 8 inputs = 8 features. <b>Flaw 1:</b> sigmoid and tanh in hidden layers saturate and cause <b>vanishing gradients</b>, and mixing them is inconsistent: use <b>ReLU</b> in all hidden layers. <b>Flaw 2:</b> widths jump 5 → 10 → 3, and the 3-neuron layer is a <b>bottleneck</b> just before 4 outputs. <b>Improved:</b> 8 → 16 (ReLU) → 8 (ReLU) → 4 (softmax).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q1-theory--topics-11-410-52-58--5-marks-ai-1-aii-1-aiii-1-b-2">Full solution</a></p>
+<a id="topic-53--notation-for-layers-wl-bl-zl-al-and-their-shapes-"></a><h3 id="topic-53-notation-for-layers-wl-bl-zl-al-and-their-shapes">Topic 5.3 · Notation for layers: W[l], b[l], z[l], a[l] and their shapes ★</h3>
+<p><a id="q5-5"></a></p>
+<p><strong>Q5.5 · Shapes in a 2 → 3 → 2 network</strong> (Class S6, 2 marks)
+A network has 2 inputs, 3 hidden neurons and 2 outputs, with z[l] = W[l]·a[l−1] + b[l]. Give the shapes of W[1], b[1], a[1], W[2], b[2] and ∂L/∂W[2] = δ[2]·a[1]ᵀ. How many layers L does this network have?</p>
+<details><summary>Answer</summary>Rule: W[l] is (neurons in this layer) × (neurons in the previous layer). <b>W[1]: 3 × 2</b>, <b>b[1]: 3 × 1</b>, <b>a[1]: 3 × 1</b>, <b>W[2]: 2 × 3</b>, <b>b[2]: 2 × 1</b>, <b>∂L/∂W[2]</b>: (2 × 1)·(1 × 3) = <b>2 × 3</b>, the same shape as W[2]. <b>L = 2</b> (count the output layer, not the input).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#53-notation-for-layers-wl-bl-zl-al-and-their-shapes-">Full solution</a></p>
+<a id="topic-54--parameter-counting-"></a><h3 id="topic-54-parameter-counting">Topic 5.4 · Parameter counting ★★★</h3>
+<p><a id="q5-6"></a></p>
+<p><strong>Q5.6 · Design a DFNN and count its parameters</strong> (PY-Jun2 Q2, 5 marks, no split printed)
+Design and visualize a Deep Feedforward Neural Network (DFNN) based on the architectural specifications provided below. For each layer in the network, clearly illustrate the connections and compute the total number of trainable parameters. [5 Marks]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Nodes / Neurons</th>
+<th>Activation Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input Layer</td>
+<td>4</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Hidden Layer 1</td>
+<td>6</td>
+<td>ReLU</td>
+</tr>
+<tr>
+<td>Hidden Layer 2</td>
+<td>5</td>
+<td>ReLU</td>
+</tr>
+<tr>
+<td>Hidden Layer 3</td>
+<td>4</td>
+<td>ReLU</td>
+</tr>
+<tr>
+<td>Output Layer</td>
+<td>3</td>
+<td>Softmax</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why is Softmax used at the output layer instead of Sigmoid? Under what condition would Sigmoid be more appropriate at the output layer?</p>
+<details><summary>Answer</summary>Diagram: 5 columns of circles, every neuron joined to every neuron in the next column (24, 30, 20, 12 lines). Parameters = n_{l−1} × n_l + n_l: 4 × 6 + 6 = <b>30</b>; 6 × 5 + 5 = <b>35</b>; 5 × 4 + 4 = <b>24</b>; 4 × 3 + 3 = <b>15</b>; total = <b>104</b> (check: 86 weights + 18 biases). Softmax: the 3 classes are mutually exclusive, so we want 3 probabilities that add to 1. Sigmoid is better for a <b>binary</b> output (1 neuron) or <b>multi-label</b> outputs (several classes true at once).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q2--parameter-counting--topic-54-softmax-vs-sigmoid-topic-414--5-marks">Full solution</a></p>
+<p><a id="q5-7"></a></p>
+<p><strong>Q5.7 · Sentiment network: weights, width and depth</strong> (PY-Jun1 Q5, 5 marks, no split printed)
+A Sentiment Classification System is being developed to categorize text inputs into 5 sentiment categories (e.g., Very Positive, Positive, Neutral, Negative, Very Negative). The network is designed with the following specifications: [5 Marks]</p>
+<ul>
+<li>Input Features: 1,000</li>
+<li>Hidden Layer: Single hidden layer with only 8 neurons</li>
+<li>Output Categories: 5</li>
+</ul>
+<p>Answer the following:</p>
+<ul>
+<li>a). Calculate the total number of trainable parameters in this network, excluding biases. Show your working clearly for each layer transition.</li>
+<li>b). After training, the model shows signs of overfitting — performing well on training data but poorly on unseen data. Critically analyze how the following architectural choices are contributing to this problem:</li>
+<li>The narrow width of the hidden layer (only 8 neurons)</li>
+<li>The use of only a single hidden layer (shallow depth)</li>
+<li>c). Recommend the most suitable activation function for the hidden layer and the output layer of this architecture. Justify your choice for each, considering the nature of the task (multi-class sentiment classification).</li>
+</ul>
+<details><summary>Answer</summary>(a) 1000 × 8 = <b>8,000</b>; 8 × 5 = <b>40</b>; total = <b>8,040 weights</b> (8,053 if the 8 + 5 biases were counted). (b) Width: 8,000 of the 8,040 weights sit in the 1000 → 8 layer and can lock onto particular training words; squeezing 1,000 features into 8 numbers leaves no room for many general patterns, so it memorises. Depth: one layer can't build hierarchical features (words → phrases → sentiment), so it relies on surface word combinations that don't carry over. Fix: more depth with moderate width, plus dropout / L2 / early stopping. (c) Hidden: <b>ReLU</b> (fast, no saturation for z &gt; 0, avoids vanishing gradients). Output: <b>softmax</b> (5 mutually exclusive classes, probabilities add to 1, pairs with categorical cross-entropy).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q5--parameters-depth-and-width-activations--topics-54-59-52--5-marks">Full solution</a></p>
+<p><a id="q5-8"></a></p>
+<p><strong>Q5.8 · Weights only, biases excluded</strong> (part of PY-Jun1 Q6 and part of PY-Jun2 Q5, 2 + 2 marks)
+(a) (PY-Jun1 Q6) A Medical Diagnostic System classifies patient reports into 4 disease categories: Diabetes, Hypertension, Asthma, and Healthy. For a given patient's test report, the network produces the following logit scores: Z = [1.6, 3.0, −0.5, −0.9] [5 Marks]</p>
+<p>Class Order: [Diabetes, Hypertension, Asthma, Healthy]</p>
+<p>(c) The Fully Connected Neural Network(FCNN) for this diagnostic system has the following architecture (biases excluded): Compute the total trainable weights
+  - Input Features: 30
+  - Hidden Layer 1: 20 neurons
+  - Hidden Layer 2: 12 neurons
+  - Output Layer: 4 neurons</p>
+<p><em>(the rest of this question is in Q4.22 (parts a, b))</em></p>
+<p>(b) (PY-Jun2 Q5) You are developing an Image Recognition Classifier capable of identifying 5 object categories: Cat, Dog, Car, Bird, and Horse. For a given input image, your neural network produces the following raw logit scores at the output layer: [5 Marks]</p>
+<p>Z = [2.5, 0.3, −1.2, 3.1, 0.7]</p>
+<p>Class Order: [Cat, Dog, Car, Bird, Horse]</p>
+<p>c). Design a Fully Connected Neural Network (FCNN) for this 5-class image recognition problem with the following specifications and also compute the total number of trainable weights in ths=is network.
+  - Input Features: 20
+  - Hidden Layer 1: 15 neurons
+  - Hidden Layer 2: 10 neurons
+  - Output Layer: 5 neurons
+  - Biases excluded</p>
+<p>("ths=is" is the paper's own typo for "this".)</p>
+<p><em>(the rest of this question is in Q4.23 (parts a, b))</em></p>
+<p><strong>Step 0 · Which data to use:</strong> only the layer sizes. The logits Z and class orders belong to the other parts.</p>
+<details><summary>Answer</summary>(a) 30 × 20 = 600; 20 × 12 = 240; 12 × 4 = 48; total = <b>888 weights</b>. (b) Design: 20 inputs → 15 <b>ReLU</b> → 10 <b>ReLU</b> → 5 <b>softmax</b>, loss = <b>categorical cross-entropy</b> (ReLU is the default for hidden layers and avoids vanishing gradients; softmax because exactly one of 5 classes is right). Weights: 20 × 15 = 300; 15 × 10 = 150; 10 × 5 = 50; total = <b>500 weights</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q6--softmax-cross-entropy-weight-count--topics-412-54--5-marks">Full solution (a)</a> · <a href="DNN_Exam_Ready_Guide.html#q5--softmax-cross-entropy-weight-count--topics-412-54--5-marks">Full solution (b)</a></p>
+<p><a id="q5-9"></a></p>
+<p><strong>Q5.9 · Keras code for MNIST</strong> (PY-Jun2 Q3, 5 marks, no split printed)
+(PY-Jun2 Q3) Consider the following Python code snippet to train a deep neural network on the MNIST handwritten digit dataset using Keras: [5 Marks]</p>
+<pre><code class="language-python">from tensorflow.keras.datasets import mnist
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Flatten
+from tensorflow.keras.utils import to_categorical
+
+# Load data
+(x_train, y_train), (x_test, y_test) = mnist.load_data()
+x_train, x_test = x_train / 255.0, x_test / 255.0
+y_train, y_test = to_categorical(y_train, 10), to_categorical(y_test, 10)
+
+# Build model
+model = Sequential([
+    Flatten(input_shape=(28, 28)),
+    Dense(128, activation='relu'),
+    Dense(64, activation='relu'),
+    Dense(10, activation='softmax')
+])
+
+model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+model.fit(x_train, y_train, epochs=5, batch_size=32, validation_split=0.1)
+</code></pre>
+<p><em>(The code is a picture inside the .doc file; it is copied here from that picture.)</em></p>
+<ul>
+<li>a). First layer of the model is: Flatten (input_shape=(28, 28))</li>
+<li>i) What is the role of the Flatten layer in this network?</li>
+<li>ii) What is the output shape of the Flatten layer?</li>
+<li>b) Why does the output layer have exactly 10 neurons?</li>
+<li>c) Why is Softmax the appropriate activation function for this layer?</li>
+<li>d) What would the output of this layer look like for a single input image? Give an example.</li>
+<li>e) Calculate the total number of trainable parameters in the network layer by layer</li>
+</ul>
+<p><strong>Step 0 · Which data to use:</strong> all four layers of the model are used in (e): Flatten(28, 28) → Dense(128, relu) → Dense(64, relu) → Dense(10, softmax). The imports, the data loading and scaling, <code>to_categorical</code> and the compile/fit settings (adam, epochs=5, batch_size=32, validation_split=0.1) are context only.</p>
+<details><summary>Answer</summary>(a) (i) Flatten turns the 28 × 28 grid into one vector, because Dense layers only accept vectors; it only reshapes, so <b>0 parameters</b>. (ii) <b>784</b> (Keras shows (None, 784)). (b) One neuron per digit 0–9 = <b>10 classes</b>. (c) Each image is exactly one digit (mutually exclusive), and softmax gives 10 probabilities that add to 1; the largest is the prediction. (d) e.g. [0.01, 0.02, 0.01, 0.03, 0.01, 0.02, 0.01, 0.85, 0.02, 0.02] → predict <b>"7"</b>. (e) Flatten 0; Dense(128): 784 × 128 + 128 = <b>100,480</b>; Dense(64): 128 × 64 + 64 = <b>8,256</b>; Dense(10): 64 × 10 + 10 = <b>650</b>; total = <b>109,386</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q3-keras-code-mnist--topic-54-reading-keras-code--5-marks">Full solution</a></p>
+<a id="topic-55--forward-pass-worked-example-"></a><h3 id="topic-55-forward-pass-worked-example">Topic 5.5 · Forward pass, worked example ★★</h3>
+<p><a id="q5-10"></a></p>
+<p><strong>Q5.10 · Forward pass, ReLU hidden and sigmoid outputs</strong> (Slide M5 p3, 4 marks)
+Problem: Consider a simple 2-layer neural network with the following parameters. Calculate the forward propagation step by step.</p>
+<p>Network Architecture:</p>
+<ul>
+<li>Input layer: 2 neurons</li>
+<li>Hidden layer: 3 neurons (ReLU activation)</li>
+<li>Output layer: 2 neurons (Sigmoid activation)</li>
+</ul>
+<p>Given Parameters:</p>
+<ul>
+<li>x = [1.0, 0.5]ᵀ</li>
+<li>W[1] = [[0.5, 0.2], [−0.3, 0.8], [0.1, −0.4]], b[1] = [0.1, −0.2, 0.3]ᵀ</li>
+<li>W[2] = [[0.4, −0.1, 0.6], [0.2, 0.7, −0.3]], b[2] = [0.2, −0.1]ᵀ</li>
+</ul>
+<p>(Slide p4 adds the target y = [1, 0]ᵀ. Use z[l] = W[l]·a[l−1] + b[l], row i of W = weights into neuron i. Compute z[1], a[1], z[2], ŷ, and also the BCE loss averaged over the 2 outputs, L = −(1/2) Σₖ [yₖ ln ŷₖ + (1 − yₖ) ln(1 − ŷₖ)], which the deck does on slide 15.)</p>
+<details><summary>Answer</summary>z[1]₁ = 0.5 + 0.1 + 0.1 = 0.7; z[1]₂ = −0.3 + 0.4 − 0.2 = −0.1; z[1]₃ = 0.1 − 0.2 + 0.3 = 0.2 → <b>z[1] = [0.7, −0.1, 0.2]</b>, <b>a[1] = ReLU = [0.7, 0, 0.2]</b>. z[2]₁ = 0.28 + 0 + 0.12 + 0.2 = 0.60; z[2]₂ = 0.14 + 0 − 0.06 − 0.1 = −0.02 → <b>z[2] = [0.60, −0.02]</b>, <b>ŷ = [σ(0.60), σ(−0.02)] = [0.6457, 0.4950]</b>. L = −½[ln 0.6457 + ln 0.5050] = −½[−0.4374 − 0.6832] = <b>0.5603</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#55-forward-pass-worked-example-">Full solution</a></p>
+<p><a id="q5-11"></a></p>
+<p><strong>Q5.11 · Forward pass with MSE loss</strong> (PY-Jun2 Q6, 5 marks, no split printed)
+Consider the following DFNN Architecture. [5 Marks]</p>
+<p><em>Figure (a picture inside the .doc file):</em> a 2–3–1 network. Inputs x1 and x2 on the left are each joined to all three hidden neurons h1, h2, h3 in the middle (6 lines); h1, h2 and h3 are each joined to the single output y on the right (3 lines). No numbers are written on the figure.</p>
+<ul>
+<li>Inputs: x₁ = 0.5, x₂ = 0.3 and output: y = 1</li>
+<li>Hidden layer weights: w₁₁ = 0.4, w₁₂ = 0.3, w₁₃ = 0.2, w₂₁ = 0.2, w₂₂ = 0.6, w₂₃ = 0.4</li>
+<li>biases: b₁ = 0.1, b₂ = 0.2, b₃ = 0.1</li>
+<li>Output layer weights: w₃₁ = 0.5, w₃₂ = 0.7, w₃₃ = 0.7 | bias: b₄ = 0.3</li>
+<li>Activation: Sigmoid at each neuron.</li>
+<li>Compute the predicted value (ŷ) of this architecture</li>
+<li>Calculate Loss by considering MSE as Loss Function</li>
+</ul>
+<p>(Read wᵢⱼ as from input i to hidden neuron j, and w₃ⱼ as from hidden neuron j to the output; state this assumption.)</p>
+<details><summary>Answer</summary>(a) z₁ = 0.2 + 0.06 + 0.1 = 0.36 → h₁ = <b>0.5890</b>; z₂ = 0.15 + 0.18 + 0.2 = 0.53 → h₂ = <b>0.6295</b>; z₃ = 0.1 + 0.12 + 0.1 = 0.32 → h₃ = <b>0.5793</b>. z_out = 0.2945 + 0.44065 + 0.40551 + 0.3 = 1.4407 → <b>ŷ = σ(1.4407) = 0.8086</b>. (b) e = ŷ − y = −0.1914; <b>MSE = (−0.1914)² = 0.0366</b> (0.0183 with the ½(ŷ − y)² convention; say which you use).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q6--forward-pass-and-mse-loss--topics-22-55--5-marks">Full solution</a></p>
+<a id="topic-56--backpropagation-the-four-equations-"></a><h3 id="topic-56-backpropagation-the-four-equations">Topic 5.6 · Backpropagation: the four equations ★★★</h3>
+<p><a id="q5-12"></a></p>
+<p><strong>Q5.12 · Predictive maintenance: forward pass, δ(2) and ∂L/∂W(2)</strong> (PY-Mk Q1, 6 marks: (a) 2, (b) 2, (c) 2)
+A manufacturing company is developing a neural-network-based predictive maintenance system to estimate the probability of machine failure from two normalized sensor measurements. For one training sample, the input vector and target output are</p>
+<p>x = [x₁, x₂]ᵀ = [0.6, 0.2]ᵀ, y = 1.</p>
+<p>The feedforward neural network contains:</p>
+<ul>
+<li>two input neurons,</li>
+<li>two Sigmoid neurons in one hidden layer, and</li>
+<li>one Sigmoid output neuron.</li>
+</ul>
+<p>The input-to-hidden and hidden-to-output weights are</p>
+<p>W⁽¹⁾ = [[0.4, −0.5], [0.3, 0.2]] (row 1 = [0.4, −0.5], row 2 = [0.3, 0.2]), W⁽²⁾ = [0.7, −0.4]ᵀ (a column).</p>
+<p>The hidden-layer and output-layer biases are</p>
+<p>b⁽¹⁾ = [0, 0]ᵀ, b⁽²⁾ = 0.</p>
+<p>Use the column-vector convention and the following equations:</p>
+<p>z⁽¹⁾ = (W⁽¹⁾)ᵀx + b⁽¹⁾, a⁽¹⁾ = σ(z⁽¹⁾), z⁽²⁾ = (W⁽²⁾)ᵀa⁽¹⁾ + b⁽²⁾, ŷ = σ(z⁽²⁾),</p>
+<p>where σ(z) = 1/(1 + e^(−z)), σ′(z) = σ(z)(1 − σ(z)).</p>
+<p>The network uses the Binary Cross-Entropy loss</p>
+<p>L = −[y ln(ŷ) + (1 − y) ln(1 − ŷ)]</p>
+<p>and the learning rate is η = 0.1. [2+2+2=6 Marks]</p>
+<ul>
+<li>(a) Perform the complete forward propagation and calculate z⁽¹⁾, a⁽¹⁾, z⁽²⁾, ŷ, L. Round Sigmoid activations and the loss to two decimal places.</li>
+<li>(b) Starting from the Binary Cross-Entropy loss, use the chain rule to show that the output-layer error term simplifies to δ⁽²⁾ = ∂L/∂z⁽²⁾ = ŷ − y. Hence, derive an expression for the gradient of the loss with respect to the hidden-to-output weights: ∂L/∂W⁽²⁾.</li>
+<li>(c) Numerically calculate δ⁽²⁾, ∂L/∂W⁽²⁾. Round the gradient values to two decimal places.</li>
+</ul>
+<p><strong>Step 0 · Which data to use:</strong> everything except η = 0.1. No part asks for a weight update, so the learning rate is not needed. σ′(z) is used in (b).</p>
+<details><summary>Answer</summary>(a) Each hidden neuron uses one <b>column</b> of W⁽¹⁾: z₁ = 0.4(0.6) + 0.3(0.2) = <b>0.30</b>, z₂ = −0.5(0.6) + 0.2(0.2) = <b>−0.26</b>; a⁽¹⁾ = [0.5744, 0.4354] → <b>[0.57, 0.44]</b>; z⁽²⁾ = 0.7(0.57) − 0.4(0.44) = <b>0.223</b>; ŷ = σ(0.223) = 0.5555 → <b>0.56</b>; L = −ln 0.56 = <b>0.58</b>. (b) ∂L/∂ŷ = −y/ŷ + (1 − y)/(1 − ŷ) = (ŷ − y)/[ŷ(1 − ŷ)]; ∂ŷ/∂z⁽²⁾ = ŷ(1 − ŷ); multiply, ŷ(1 − ŷ) cancels → <b>δ⁽²⁾ = ŷ − y</b>. Since ∂z⁽²⁾/∂wⱼ = aⱼ⁽¹⁾: <b>∂L/∂W⁽²⁾ = (ŷ − y)·a⁽¹⁾</b>. (c) δ⁽²⁾ = 0.56 − 1 = <b>−0.44</b>; ∂L/∂W⁽²⁾ = [−0.44 × 0.57, −0.44 × 0.44] = <b>[−0.25, −0.19]</b>. Both negative, so both weights go up and ŷ moves towards 1.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q1--forward-pass-δ2--ŷ--y-and-lw2--topic-56--6-marks-a-2-b-2-c-2">Full solution</a></p>
+<p><a id="q5-13"></a></p>
+<p><strong>Q5.13 · The class backprop example: sigmoid hidden, softmax output</strong> (Class S6, 6 marks)
+A 2 → 3 → 2 network has a sigmoid hidden layer, a softmax output and cross-entropy loss L = −Σ yₖ ln ŷₖ. Use z[l] = W[l]·a[l−1] + b[l].</p>
+<ul>
+<li>x = [1.0, 0.5]ᵀ, y = [1, 0]ᵀ, η = 0.1</li>
+<li>W[1] = [[0.5, 0.2], [−0.3, 0.8], [0.1, −0.4]], b[1] = [0.1, −0.2, 0.3]ᵀ</li>
+<li>W[2] = [[0.4, −0.1, 0.6], [0.2, 0.7, −0.3]], b[2] = [0.2, −0.1]ᵀ</li>
+</ul>
+<p>(a) Forward pass: a[1], z[2], ŷ and L. (b) δ[2], ∂L/∂W[2] and ∂L/∂b[2]. (c) δ[1] and ∂L/∂W[1]. (d) Update W[2], b[2] and the weight W[1]₂₁. (e) After all weights are updated, the new loss is 0.4030. Does this show the update worked? Give one more sanity check.</p>
+<details><summary>Answer</summary>(a) z[1] = [0.70, −0.10, 0.20] → <b>a[1] = [0.6682, 0.4750, 0.5498]</b>; <b>z[2] = [0.7497, 0.2012]</b>; e^z = [2.1163, 1.2229], sum 3.3392 → <b>ŷ = [0.6338, 0.3662]</b>; <b>L = −ln 0.6338 = 0.4561</b>. (b) <b>δ[2] = ŷ − y = [−0.3662, 0.3662]</b>; ∂L/∂W[2] = δ[2]·a[1]ᵀ = <b>[[−0.2447, −0.1740, −0.2014], [0.2447, 0.1740, 0.2014]]</b>; ∂L/∂b[2] = δ[2]. (c) W[2]ᵀδ[2] = [−0.0732, 0.2930, −0.3296]; a(1 − a) = [0.2217, 0.2494, 0.2475] → <b>δ[1] = [−0.0162, 0.0731, −0.0816]</b>; ∂L/∂W[1] = δ[1]·xᵀ = <b>[[−0.0162, −0.0081], [0.0731, 0.0365], [−0.0816, −0.0408]]</b>. (d) <b>W[2]new = [[0.4245, −0.0826, 0.6201], [0.1755, 0.6826, −0.3201]]</b>, <b>b[2]new = [0.2366, −0.1366]</b>, <b>W[1]₂₁ = −0.3 − 0.1(0.0731) = −0.3073</b>. (e) Yes: loss <b>0.4561 → 0.4030</b> and ŷ₁ rises 0.6338 → 0.6683. Other checks: each gradient has its weight's shape; row 1 of ∂L/∂W[2] is negative so those weights go up, raising z₁.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#56-backpropagation-the-four-equations-">Full solution</a></p>
+<a id="topic-57--weight-update-from-a-given-gradient-"></a><h3 id="topic-57-weight-update-from-a-given-gradient">Topic 5.7 · Weight update from a given gradient ★★★</h3>
+<p><a id="q5-14"></a></p>
+<p><strong>Q5.14 · Backprop gradients with a ReLU hidden layer</strong> (Slide M5 p14, 5 marks)
+Problem: Using the previous network, calculate the backward propagation.
+Given:</p>
+<ul>
+<li>Forward propagation results from previous problem</li>
+<li>Target output: y = [1, 0]ᵀ</li>
+<li>Loss function: Binary Cross-Entropy (BCE)</li>
+</ul>
+<p>Calculate the gradients ∂L/∂W[2], ∂L/∂b[2], ∂L/∂W[1], and ∂L/∂b[1].</p>
+<p>("The previous network" is Q5.10: 2 → 3 → 2, ReLU hidden, sigmoid outputs. Its forward results: x = [1.0, 0.5]ᵀ, W[2] = [[0.4, −0.1, 0.6], [0.2, 0.7, −0.3]], z[1] = [0.7, −0.1, 0.2]ᵀ, a[1] = [0.7, 0, 0.2]ᵀ, a[2] = ŷ = [0.6457, 0.4950]ᵀ. Follow the slide and use δ[2] = a[2] − y.)</p>
+<details><summary>Answer</summary><b>δ[2] = [−0.3543, 0.4950]</b>. ∂L/∂W[2] = δ[2]·a[1]ᵀ = <b>[[−0.2480, 0, −0.0709], [0.3465, 0, 0.0990]]</b> (column 2 is 0 because a[1]₂ = 0); <b>∂L/∂b[2] = [−0.3543, 0.4950]</b>. W[2]ᵀδ[2] = [−0.1417 + 0.0990, 0.0354 + 0.3465, −0.2126 − 0.1485] = [−0.0427, 0.3819, −0.3611]; ReLU′(z[1]) = [1, 0, 1] → <b>δ[1] = [−0.0427, 0, −0.3611]</b> (dead neuron 2 gets no update). ∂L/∂W[1] = δ[1]·xᵀ = <b>[[−0.0427, −0.0214], [0, 0], [−0.3611, −0.1806]]</b>; <b>∂L/∂b[1] = [−0.0427, 0, −0.3611]</b>. (Slide shows −0.022 for ∂L/∂W[1]₁₂ from rounding; correct is −0.0214.)</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#57-weight-update-from-a-given-gradient-">Full solution</a></p>
+<p><a id="q5-15"></a></p>
+<p><strong>Q5.15 · One update from given gradients</strong> (Slide M5 p28, 2 marks)
+Problem: Using the gradients computed in previous problem, update the network parameters with learning rate α = 0.1.
+Given gradients:</p>
+<ul>
+<li>∂L/∂W[2] = [[−0.248, 0.000, −0.071], [0.347, 0.000, 0.099]],  ∂L/∂b[2] = [−0.354, 0.495]ᵀ</li>
+<li>∂L/∂W[1] = [[−0.043, −0.022], [0.000, 0.000], [−0.361, −0.181]],  ∂L/∂b[1] = [−0.043, 0.000, −0.361]ᵀ</li>
+</ul>
+<p>Calculate the updated parameters.</p>
+<p>(Old values, from Q5.10: W[1] = [[0.5, 0.2], [−0.3, 0.8], [0.1, −0.4]], b[1] = [0.1, −0.2, 0.3]ᵀ, W[2] = [[0.4, −0.1, 0.6], [0.2, 0.7, −0.3]], b[2] = [0.2, −0.1]ᵀ.)</p>
+<p><strong>Step 0 · Which data to use:</strong> all four gradient blocks and all the old values; every entry uses the same rule w_new = w_old − α·∂L/∂w. Zero gradients leave that entry unchanged.</p>
+<details><summary>Answer</summary>w_new = w_old − α·∂L/∂w, entry by entry (e.g. W[2]₁₁ = 0.4 − 0.1(−0.248) = 0.4 + 0.0248 = 0.4248). <b>W[2]new = [[0.4248, −0.1, 0.6071], [0.1653, 0.7, −0.3099]]</b>; <b>b[2]new = [0.2354, −0.1495]ᵀ</b>; <b>W[1]new = [[0.5043, 0.2022], [−0.3, 0.8], [0.1361, −0.3819]]</b>; <b>b[1]new = [0.1043, −0.2, 0.3361]ᵀ</b>. The deck (slides 29–30) rounds these to 3 decimals: 0.425, 0.607, 0.165, −0.310, 0.235, −0.150, 0.504, 0.202, 0.136, −0.382, 0.104, 0.336. A negative gradient makes the weight go up; the middle hidden neuron's weights don't change because its gradients are 0.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#57-weight-update-from-a-given-gradient-">Full solution</a></p>
+<a id="topic-58--vanishing-and-exploding-gradients-"></a><h3 id="topic-58-vanishing-and-exploding-gradients">Topic 5.8 · Vanishing and exploding gradients ★★</h3>
+<p><a id="q5-16"></a></p>
+<p><strong>Q5.16 · Fault-diagnosis network: vanishing vs exploding</strong> (PY-Mk Q4, 6 marks: (a) 1, (b) 1, (c) 2, (d) 2)
+A research group is training a deep neural network for fault diagnosis. During backpropagation, the gradient arriving from the output layer is g_out = 0.8.</p>
+<ul>
+<li>Case A: m_A = 0.25</li>
+<li>Case B: m_B = 1.8</li>
+</ul>
+<p>The network contains L = 10 hidden layers and gradient propagation is approximated as g_first = g_out m^L. [1+1+2+2=6 Marks]</p>
+<ul>
+<li>(a) Calculate the gradient reaching the first layer for Case A.</li>
+<li>(b) Calculate the gradient reaching the first layer for Case B.</li>
+<li>(c) Identify which case corresponds to Vanishing Gradients and which corresponds to Exploding Gradients. Explain their effect on learning.</li>
+<li>(d) Explain any two techniques used to mitigate gradient instability such as He/Xavier initialization, Batch Normalization, Residual Connections, Gradient Clipping, ReLU or Leaky ReLU.</li>
+</ul>
+<details><summary>Answer</summary>(a) 0.25¹⁰ = 9.5367 × 10⁻⁷; g_first = 0.8 × 9.5367 × 10⁻⁷ = <b>7.63 × 10⁻⁷</b>. (b) 1.8¹⁰ = 357.0467; g_first = 0.8 × 357.0467 = <b>285.64</b>. (c) <b>Case A (m &lt; 1) vanishing</b>: early layers get ≈ 0 gradient, barely change, stop learning, training is very slow. <b>Case B (m &gt; 1) exploding</b>: huge updates, unstable training, loss jumps or becomes NaN. (d) e.g. <b>He/Xavier initialisation</b> (weight variance set by layer size so m stays ≈ 1; helps both) and <b>gradient clipping</b> (if the gradient norm exceeds a threshold, scale it down; stops exploding). Also valid: ReLU, batch norm, residual connections.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q4--vanishing-and-exploding-gradients--topic-58--6-marks-a-1-b-1-c-2-d-2">Full solution</a></p>
+<p><a id="q5-17"></a></p>
+<p><strong>Q5.17 · Gradient flow through a 4-layer sigmoid network</strong> (Slide M5 p33, 2 marks)
+Problem: Consider a 4-layer network with sigmoid activations. Analyze gradient flow through the network.
+Given:</p>
+<ul>
+<li>All weight matrices have spectral norm ‖W[l]‖ = 0.8</li>
+<li>Sigmoid derivatives at each layer: g′[l] = 0.25 (maximum sigmoid derivative)</li>
+<li>Initial gradient magnitude at output: |δ[4]| = 1.0</li>
+</ul>
+<p>Calculate the gradient magnitude at each layer and discuss the implications.</p>
+<p>Gradient Propagation Formula: |δ[l−1]| = |δ[l]| · ‖W[l]‖ · |g′[l−1]|
+(Give |δ[3]|, |δ[2]|, |δ[1]| and the percentage of the output gradient that reaches layer 1.)</p>
+<details><summary>Answer</summary>Factor per layer = 0.8 × 0.25 = 0.2. <b>|δ[3]| = 0.2</b>, <b>|δ[2]| = 0.04</b>, <b>|δ[1]| = 0.008</b>, so only <b>0.8%</b> reaches layer 1. The first layer gets an extremely weak learning signal: the <b>vanishing gradient</b> problem in deep sigmoid networks.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#58-vanishing-and-exploding-gradients-">Full solution</a></p>
+<p><a id="q5-18"></a></p>
+<p><strong>Q5.18 · Training challenges of deep networks</strong> (PY-Sep Q1(c), part of PY-Sep Q1, 2 marks)
+The development of neural networks from the Perceptron to deep neural networks was driven by the need to overcome limitations in learning complex representations.</p>
+<p>(c) Deep networks introduced new training challenges. Explain the vanishing-gradient and exploding-gradient problems, including their effect on learning in earlier layers of a deep network. [2]</p>
+<p><em>(the rest of this question is in Q2.10 (a) and Q5.19 (b))</em></p>
+<details><summary>Answer</summary>Backprop uses the chain rule, so an early layer's gradient is a <b>product of one factor per later layer</b> (weight × activation derivative). <b>Vanishing:</b> factors &lt; 1 (sigmoid′ ≤ 0.25) shrink the product towards 0, so the earliest layers barely change and stop learning. <b>Exploding:</b> factors &gt; 1 (large weights) make the product huge, so early layers get huge updates and training becomes unstable (loss jumps or NaN). Either way the early layers, which should learn the basic features, are damaged most.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q1-theory--perceptron--hidden-layers--deep-networks--topics-27-59-58--6-marks-a-2-b-2-c-2">Full solution</a></p>
+<a id="topic-59--depth-vs-width-"></a><h3 id="topic-59-depth-vs-width">Topic 5.9 · Depth vs width ★</h3>
+<p><a id="q5-19"></a></p>
+<p><strong>Q5.19 · Why go from shallow to deep</strong> (PY-Sep Q1(b), part of PY-Sep Q1, 2 marks)
+The development of neural networks from the Perceptron to deep neural networks was driven by the need to overcome limitations in learning complex representations.</p>
+<p>(b) Why was there a further shift from shallow neural networks to deep neural networks? Explain how increasing the number of hidden layers helps in learning hierarchical and more complex representations. [2]</p>
+<p><em>(the rest of this question is in Q2.10 (a) and Q5.18 (c))</em></p>
+<details><summary>Answer</summary>One wide hidden layer can approximate any continuous function in theory (<b>universal approximation</b>), but it may need an enormous number of neurons and learns poorly. A deep network builds <b>hierarchical features</b>, each layer on top of the one below: edges → corners/textures → parts (eyes, wheels) → whole objects. Re-using lower-level features is <b>more parameter-efficient</b>: complex functions with far fewer neurons, and better generalisation. Cost: depth brings vanishing/exploding gradients; width grows parameters fast and overfits.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q1-theory--perceptron--hidden-layers--deep-networks--topics-27-59-58--6-marks-a-2-b-2-c-2">Full solution</a></p>
+<a id="topic-510--parameters-vs-hyperparameters--taught-together-with-parameter-counting"></a><h3 id="topic-510-parameters-vs-hyperparameters-taught-together-with-parameter-counting">Topic 5.10 · Parameters vs hyperparameters ★★★ (taught together with parameter counting)</h3>
+<p><a id="q5-20"></a></p>
+<p><strong>Q5.20 · Count 784 → 256 → 128 → 10, then sort parameters from hyperparameters</strong> (Slide M5 p21 + Class S5, 4 marks)
+A fully connected network for MNIST is 784 → 256 → 128 → 10 (ReLU hidden layers, softmax output). It is trained with learning rate 0.01, batch size 32, for 20 epochs.
+(a) Count the trainable parameters layer by layer, and the total. (b) How many are there if biases are excluded? (c) Classify each as a parameter or a hyperparameter: W[1], b[3], the learning rate, the batch size, the number of hidden layers, the number of epochs, the choice of ReLU. (d) What is one epoch?</p>
+<details><summary>Answer</summary>(a) 784 × 256 + 256 = <b>200,960</b>; 256 × 128 + 128 = <b>32,896</b>; 128 × 10 + 10 = <b>1,290</b>; total = <b>235,146</b> (85% in layer 1; the input layer has 0). (b) 200,704 + 32,768 + 1,280 = <b>234,752</b> weights. (c) <b>Parameters</b> (learnt by gradient descent): W[1], b[3]. <b>Hyperparameters</b> (chosen before training): learning rate, batch size, number of hidden layers, epochs, ReLU. (d) One epoch = <b>one full pass over all the training data</b> (not one iteration).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#510-parameters-vs-hyperparameters--taught-together-with-parameter-counting">Full solution</a></p>
+<p><a id="q5-21"></a></p>
+<p><strong>Q5.21 · Keras code for a binary classifier</strong> (PY-Jun1 Q3, 5 marks, no split printed)
+(PY-Jun1 Q3) Consider the following Python code snippet and answer the questions followed. [5 Marks]</p>
+<pre><code class="language-python">model = Sequential()
+model.add(Dense(64, input_dim=30, activation='relu'))
+model.add(Dense(32, activation='relu'))
+model.add(Dense(1, activation='sigmoid'))
+
+model.compile(loss='binary_crossentropy', optimizer='SGD', metrics=['accuracy'])
+model.fit(X_train, y_train, epochs=20, batch_size=16)
+
+test_loss, test_acc = model.evaluate(X_test, y_test)
+print(f&quot;Test Loss: {test_loss}, Test Accuracy: {test_acc}&quot;)
+</code></pre>
+<p><em>(The code is a picture inside the .doc file; it is copied here from that picture.)</em></p>
+<ul>
+<li>(i) Draw the architecture related to the above code snippet</li>
+<li>(ii) Nature of the problem being solved (Binary / Multi-class Classification or Regression)</li>
+<li>(iii) Why is the Sigmoid activation function used in the output layer instead of ReLU or Softmax? Under what condition would you replace Sigmoid with Softmax at the output layer?</li>
+<li>(iv) Calculate the number of trainable parameters (weights + biases) for each layer in the network.</li>
+<li>(v) Why is binary cross-entropy chosen as the loss function?</li>
+<li>(vi) What does an epoch represent in the training process?</li>
+<li>(vii) Suppose the model outputs a prediction value of 0.73 for a particular instance. Then discuss the inference of the model output.</li>
+</ul>
+<p><strong>Step 0 · Which data to use:</strong> the three <code>Dense</code> lines (30 inputs → 64 ReLU → 32 ReLU → 1 sigmoid) for (i)–(iv), <code>loss='binary_crossentropy'</code> for (v) and <code>epochs=20</code> for (vi). <code>optimizer='SGD'</code>, <code>batch_size=16</code>, <code>metrics</code> and the evaluate/print lines are context only.</p>
+<details><summary>Answer</summary>(i) One box per layer: 30 inputs → 64 ReLU → 32 ReLU → 1 sigmoid, fully connected. (ii) <b>Binary classification</b> (one sigmoid output). (iii) Sigmoid gives one probability in (0, 1); ReLU is unbounded and softmax on one neuron always gives 1. Use <b>softmax for more than 2 mutually exclusive classes</b>. (iv) 30 × 64 + 64 = <b>1,984</b>; 64 × 32 + 32 = <b>2,080</b>; 32 × 1 + 1 = <b>33</b>; total = <b>4,097</b>. (v) BCE, −[y ln ŷ + (1 − y) ln(1 − ŷ)], is the loss for one probability against a 0/1 label and punishes confident wrong answers heavily. (vi) <b>One full pass over all the training data</b> (here epochs=20, so 20 passes). (vii) <b>73% probability of the positive class</b>; 0.73 ≥ 0.5, so it predicts positive.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q3-keras-code--topic-54-reading-keras-code--5-marks">Full solution</a></p>
+<hr />
+<a id="m6--convolutional-neural-networks"></a><h2 id="m6-convolutional-neural-networks">M6 · Convolutional neural networks</h2>
+<p>The professor: the paper will cover "basic CNN architecture, some of convolutional operator" (S8 0:05:11). Nearly every CNN question is output size, parameter count, convolution or pooling by hand, or receptive field. If p and s are not given, use p = 0, s = 1.</p>
+<a id="topic-61--image-as-a-matrix-"></a><h3 id="topic-61-image-as-a-matrix">Topic 6.1 · Image as a matrix ★</h3>
+<p><a id="q6-1"></a></p>
+<p><strong>Q6.1 · Pixels and image shape</strong> (Class S7, 2 marks)
+(a) A pixel is stored in 8 bits. What range of values can it take, and which end is darkest? (b) Write the shape of a 224 × 224 grey image and a 224 × 224 colour (RGB) image. (c) How many numbers does the RGB image hold?</p>
+<details><summary>Answer</summary>(a) 2⁸ − 1 = 255, so values run <b>0 (darkest) to 255 (brightest)</b>. (b) Grey <b>224 × 224 × 1</b>; RGB <b>224 × 224 × 3</b> (three grids stacked). (c) 224 × 224 × 3 = <b>150,528</b> numbers.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#61-image-as-a-matrix-">Full solution</a></p>
+<a id="topic-62--why-a-cnn-instead-of-an-mlp-"></a><h3 id="topic-62-why-a-cnn-instead-of-an-mlp">Topic 6.2 · Why a CNN instead of an MLP ★★★</h3>
+<p><a id="q6-2"></a></p>
+<p><strong>Q6.2 · MLP vs conv for a 224 × 224 × 3 image</strong> (Slide M6 p17–18, set as homework in Class S7, 3 marks)
+Quick Check: Why Not a Plain MLP? "A 224 × 224 × 3 colour image is flattened and fed to a fully connected layer with 1000 neurons. How many parameters does this one layer have?" Compare: a 3 × 3 convolution with 64 filters. Discuss: "Which two ideas make this 80,000× difference possible?"</p>
+<p>Added part (not on the slide): (c) Give two reasons why the MLP is a bad choice for images.</p>
+<details><summary>Answer</summary>(a) N_in = 224 × 224 × 3 = 150,528; FC = 150,528 × 1,000 + 1,000 = <b>150,529,000</b> (about 15 crore). (b) (3 × 3 × 3 + 1) × 64 = 28 × 64 = <b>1,792</b>. Discuss: <b>local connectivity and parameter sharing</b> (slide p18). (c) Any two: too many parameters (slow, huge memory, overfits); it ignores which pixels are neighbours; it is not shift-proof (an object that moves must be learned again). The conv count does not depend on the image size.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#87-mlp-vs-conv-parameters-for-a-224--224--3-image-s7-homework--topic-62">Full solution</a></p>
+<p><a id="q6-3"></a></p>
+<p><strong>Q6.3 · Surveillance system: FC design vs CNN design</strong> (PY-Mk Q5, 6 marks: (a) 1, (b) 1, (c) 2, (d) 2)
+A surveillance system processes RGB images of size 128 × 128 × 3. Two alternative designs are being evaluated. <strong>Design A:</strong> The entire image is flattened and connected directly to a fully connected layer containing 512 neurons. <strong>Design B:</strong> The first convolution layer contains 32 filters of size 3 × 3 with stride 1 and padding 1. After a sequence of convolution and pooling operations, the final feature map is 8 × 8 × 128 which is connected to a fully connected layer of 512 neurons. [1+1+2+2=6 Marks]</p>
+<ul>
+<li>(a) Compute the trainable parameters in Design A.</li>
+<li>(b) Compute the trainable parameters in the first convolution layer of Design B.</li>
+<li>(c) Compute the trainable parameters between the final feature map and the fully connected layer of Design B.</li>
+<li>(d) Explain how local connectivity, weight sharing and pooling operations reduce parameter count in CNNs compared to FCNNs.</li>
+</ul>
+<details><summary>Answer</summary>(a) N_in = 128 × 128 × 3 = 49,152; 49,152 × 512 + 512 = <b>25,166,336</b>. (b) (3 × 3 × 3 + 1) × 32 = 28 × 32 = <b>896</b>. (c) N_in = 8 × 8 × 128 = 8,192; 8,192 × 512 + 512 = <b>4,194,816</b>. (d) <b>Local connectivity</b>: each conv neuron sees only a 3 × 3 patch, so 27 weights instead of 49,152. <b>Weight sharing</b>: the same 28 numbers of a filter are reused at every position, so the count does not grow with image size. <b>Pooling</b>: shrinks H and W with 0 parameters, so the final FC layer gets far fewer inputs (25,166,336 / 4,194,816 ≈ 6×).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q5--fc-vs-cnn-parameters--topics-62-63-67--6-marks-a-1-b-1-c-2-d-2">Full solution</a></p>
+<a id="topic-63--cnn-principles-local-connectivity-weight-sharing-hierarchy-translation-invariance-"></a><h3 id="topic-63-cnn-principles-local-connectivity-weight-sharing-hierarchy-translation-invariance">Topic 6.3 · CNN principles: local connectivity, weight sharing, hierarchy, translation invariance ★★</h3>
+<p><a id="q6-4"></a></p>
+<p><strong>Q6.4 · The key principles of CNNs</strong> (Slide M6 p30, 3 marks)
+(a) Explain local connectivity and weight sharing, and say why each one helps. (b) What do the early, middle and deep layers of a CNN learn to detect? (c) Which operation is translation <em>equivariant</em> and which adds translation <em>invariance</em>: convolution or pooling? Say what each word means.</p>
+<details><summary>Answer</summary>(a) <b>Local connectivity</b>: each output neuron is connected only to a small patch (e.g. 3 × 3), so far fewer connections. <b>Weight sharing</b>: the same filter slides over the whole image, so the parameter count does not depend on image size. (b) Early: <b>edges and corners</b>; middle: <b>textures and parts</b> (eyes, nose); deep: <b>whole objects</b> (faces). (c) <b>Convolution is equivariant</b> (input shifts, feature map shifts the same way); <b>pooling adds invariance</b> (small shifts do not change the output).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#63-cnn-principles-local-connectivity-weight-sharing-hierarchy-translation-invariance-">Full solution</a></p>
+<a id="topic-64--convolution-by-hand-"></a><h3 id="topic-64-convolution-by-hand">Topic 6.4 · Convolution by hand ★★★</h3>
+<p><a id="q6-5"></a></p>
+<p><strong>Q6.5 · The 6 × 6 class example with Filter 1</strong> (Slide M6 p48, 4 marks)
+The slides (M6 Interactive p41–48, "Convolution Operation") show "Input Image 6 × 6", "Filter 1" and, on p48, "Filter 2", with "stride s = 1": "Start at top left corner. Perform element wise product and add all the values." Convolve the image I with Filter 1 (K), stride 1, no padding, no bias. (a) What is the output size? (b) Compute O(0,0), O(0,1) and O(1,0), showing the patch each time. (c) Give the full feature map. (d) What pattern does this filter detect?</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>I</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>K (Filter 1) = [1 −1 −1; −1 1 −1; −1 −1 1]. Filter 2 = [−1 1 −1; −1 1 −1; −1 1 −1].</p>
+<p><strong>Step 0 · Which data to use:</strong> I and Filter 1 only. Filter 2 makes the slide's second feature map and is not asked here.</p>
+<details><summary>Answer</summary>(a) (6 − 3)/1 + 1 = <b>4</b>, so 4 × 4. (b) O(0,0): patch [1 0 0; 0 1 0; 0 0 1] → 1 + 1 + 1 = <b>3</b>. O(0,1): patch [0 0 0; 1 0 0; 0 1 1] → −1 − 1 + 1 = <b>−1</b>. O(1,0): patch [0 1 0; 0 0 1; 1 0 0] → −1 − 1 − 1 = <b>−3</b>. (c) Rows: <b>[3 −1 −3 −1], [−3 1 0 −3], [−3 −3 0 1], [3 −2 −2 −1]</b>. (d) The 1s run along the main diagonal, so it fires (value 3) on <b>diagonal lines</b>. Tip: multiply only where the image has 1s. ⚠ The slide misprints rows 2–3 as −3 −1 0 −3 / −3 −2 0 1; trust your working.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#64-convolution-by-hand-">Full solution</a></p>
+<p><a id="q6-6"></a></p>
+<p><strong>Q6.6 · Compute a feature map, stride 1 and stride 2</strong> (Slide M6 p49, 3 marks)
+Input X (5 × 5) and kernel K (3 × 3), stride 1, no padding:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>X</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>K = [1 0 −1; 1 0 −1; 1 0 −1]</p>
+<p>(1) Output size? (2) Position (0,0)? (3) Position (0,1)? (4) Full map? Extra (not on the slide): compute the map again with stride 2.</p>
+<details><summary>Answer</summary>Each output = 3 × (left column sum − right column sum) of the patch. (a) Size (5 − 3)/1 + 1 = 3; map <b>[0 9 9; 0 9 9; 0 9 9]</b> (3 × 3). (b) Size ⌊(5 − 3)/2⌋ + 1 = 2; map <b>[0 9; 0 9]</b> (2 × 2). The 9s mark the vertical edge between the 3s and the 0s.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#64-convolution-by-hand-">Full solution</a></p>
+<p><a id="q6-7"></a></p>
+<p><strong>Q6.7 · Strided convolution, numerical</strong> (Slide M6 numerical deck p35, second set Problem 2, 3 marks)
+Given: Input I (4×4) and Kernel K (2×2):</p>
+<p>I = [1 2 3 4; 5 6 7 8; 9 10 11 12; 13 14 15 16], K = [1 0; 0 −1]</p>
+<p>Task: Compute output with stride = 2, no padding. Hint (on the slide): Output size = (4 − 2)/2 + 1 = 2, so output is 2 × 2.</p>
+<details><summary>Answer</summary>Size (4 − 2)/2 + 1 = <b>2</b>, so 2 × 2. Patches jump 2: [1 2; 5 6] → 1 − 6 = −5; [3 4; 7 8] → 3 − 8 = −5; [9 10; 13 14] → 9 − 14 = −5; [11 12; 15 16] → 11 − 16 = −5. Output <b>[−5 −5; −5 −5]</b>. (K = top-left − bottom-right, and bottom-right is always top-left + 5.)</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#second-set-problem-2--strided-convolution-numerical">Full solution</a></p>
+<a id="topic-65--output-size-"></a><h3 id="topic-65-output-size">Topic 6.5 · Output size ★★★</h3>
+<p><a id="q6-8"></a></p>
+<p><strong>Q6.8 · Output-size drill, work back to k, same padding</strong> (Slide M6 p74, 4 marks)
+(a) Class Exercise: Output Size Drill (M6 Interactive p74–80). Output = (n + 2p − k)/s + 1. Work out each row before the reveal.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>k</th>
+<th>p</th>
+<th>s</th>
+<th>Output</th>
+<th>Where you meet it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32</td>
+<td>5</td>
+<td>0</td>
+<td>1</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>32</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>227</td>
+<td>11</td>
+<td>0</td>
+<td>4</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>224</td>
+<td>7</td>
+<td>3</td>
+<td>2</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>28</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>32</td>
+<td>4</td>
+<td>0</td>
+<td>3</td>
+<td>?</td>
+<td>?</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Use the floor, ⌊(n + 2p − k)/s⌋ + 1, when the division is not exact.) Parts (b)–(d) are from class (S7), not the slide: (b) A 32 × 32 input becomes 28 × 28 with p = 0, s = 1. What kernel size was used? (c) What padding gives "same" output (O = n, s = 1) for k = 3, 5 and 7? (d) Give one (k, s, p) that turns 224 into 112.</p>
+<details><summary>Answer</summary>(a) <b>28, 32, 55, 112, 14, 10</b>. Working: 27 + 1; 31 + 1; 216/4 = 54, + 1; 223/2 = 111.5 → floor 111, + 1; 26/2 = 13, + 1; 28/3 = 9.33 → floor 9, + 1. (b) 28 = 32 − k + 1, so <b>k = 5</b>. (c) p = (k − 1)/2 = <b>1, 2, 3</b>. (d) Any of <b>(3, 2, 1), (5, 2, 2), (7, 2, 3)</b>, e.g. (224 + 6 − 7)/2 = 111.5 → 111, + 1 = 112.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#65-output-size-">Full solution</a></p>
+<p><a id="q6-9"></a></p>
+<p><strong>Q6.9 · Feature map size, basic</strong> (Slide M6 numerical deck p2, Problem 1, 3 marks)
+Given: Input image: 224 × 224 × 3 (RGB). Convolutional layer: 64 filters, kernel size 7 × 7. Stride: s = 2. Padding: p = 3. Questions: (1) What is the output feature map size (height, width, depth)? (2) How many total activations (neurons) in the output? (3) What is the receptive field of each output neuron? Formula (given): O = (n + 2p − k)/s + 1.</p>
+<details><summary>Answer</summary>(a) (224 + 6 − 7)/2 = 223/2 = 111.5 → floor 111, + 1 = 112; depth = 64 filters → <b>112 × 112 × 64</b>. (b) 112 × 112 × 64 = <b>802,816</b>. (c) First layer, so RF = kernel size = <b>7 × 7</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-1--feature-map-size-basic">Full solution</a></p>
+<p><a id="q6-10"></a></p>
+<p><strong>Q6.10 · Strided convolution, output size</strong> (Slide M6 numerical deck p33, second set Problem 1, 2 marks)
+Given: Input: 32 × 32 grayscale image. Kernel: 5 × 5. Padding: p = 2. Stride: s = 2. Questions: (1) What is the output feature map size? (2) How many positions does the kernel visit? (3) If we have 64 such filters, what is the output volume? Formula (given): O = (n + 2p − k)/s + 1.</p>
+<details><summary>Answer</summary>(a) (32 + 4 − 5)/2 = 31/2 = 15.5 → floor 15, + 1 = <b>16 × 16</b>. (b) 16 × 16 = <b>256</b> positions. (c) <b>16 × 16 × 64</b>. (Do not round 15.5 up to 16 and then add 1.)</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#second-set-problem-1--strided-convolution-output-size">Full solution</a></p>
+<a id="topic-66--feature-maps-number-of-filters-bias-"></a><h3 id="topic-66-feature-maps-number-of-filters-bias">Topic 6.6 · Feature maps, number of filters, bias ★★</h3>
+<p><a id="q6-11"></a></p>
+<p><strong>Q6.11 · Output depth and biases</strong> (Class S7, 2 marks)
+A 32 × 32 × 3 input goes through a conv layer with 64 filters of size 3 × 3, no padding, stride 1. (a) What is the output shape? (b) How many feature maps does it produce? (c) How many bias values does the layer have?</p>
+<details><summary>Answer</summary>(a) (32 − 3)/1 + 1 = 30, depth = number of filters → <b>30 × 30 × 64</b>. (b) One map per filter → <b>64</b>. (c) One bias per filter (not per channel) → <b>64</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#66-feature-maps-number-of-filters-bias-">Full solution</a></p>
+<a id="topic-67--conv-parameters-"></a><h3 id="topic-67-conv-parameters">Topic 6.7 · Conv parameters ★★★</h3>
+<p><a id="q6-12"></a></p>
+<p><strong>Q6.12 · Parameters of two conv layers</strong> (Slide M6 p129, 2 marks)
+Number of parameters in a convolutional layer (M6 Interactive p129):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Example 1: First Convolutional Layer</th>
+<th>Example 2: Deeper Convolutional Layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>RGB image (224 × 224 × 3)</td>
+<td>Feature map (56 × 56 × 128)</td>
+</tr>
+<tr>
+<td>Kernel size</td>
+<td>5 × 5</td>
+<td>3 × 3</td>
+</tr>
+<tr>
+<td>Number of filters</td>
+<td>64</td>
+<td>256</td>
+</tr>
+<tr>
+<td>Bias</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Find the parameters per filter and the total parameters for each example. Also (p131, number of parameters in pooling layers): Max Pooling Example: Input (56 × 56 × 128), Pool size 2 × 2, Stride 2. Average Pooling Example: Input (56 × 56 × 128), Pool size 2 × 2, Stride 2. Give the output shape and the number of parameters of each.</p>
+<p><strong>Step 0 · Which data to use:</strong> for the conv layers only the kernel size, input depth and filter count matter. The 224 × 224 and 56 × 56 sizes are not needed for parameters (they are needed for the pooling output shape).</p>
+<details><summary>Answer</summary>Example 1: (5 × 5 × 3 + 1) × 64 = 76 × 64 = <b>4,864</b>. Example 2: (3 × 3 × 128 + 1) × 256 = 1,153 × 256 = <b>295,168</b>. H and W never enter. Pool: <b>0 parameters</b>, (56 − 2)/2 + 1 = 28 → <b>28 × 28 × 128</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#67-conv-parameters-">Full solution</a></p>
+<p><a id="q6-13"></a></p>
+<p><strong>Q6.13 · Parameters: conv vs fully connected</strong> (Slide M6 numerical deck p10, Problem 5, 3 marks)
+Given: Input: 28 × 28 × 64. Convolutional layer: 128 filters, 5 × 5 kernel. Bias: Yes (one per filter). Questions: (1) How many parameters (weights + biases)? (2) How many parameters in a fully connected layer mapping the same input to 128 outputs? (3) What is the parameter reduction ratio? Formula (given): Conv params = (k × k × C_in + 1) × C_out. FC params = (H × W × C_in + 1) × C_out.</p>
+<details><summary>Answer</summary>(a) (5 × 5 × 64 + 1) × 128 = 1,601 × 128 = <b>204,928</b>. (b) N_in = 28 × 28 × 64 = 50,176; 50,176 × 128 + 128 = <b>6,422,656</b>. (c) 6,422,656 / 204,928 = 31.3410 ≈ <b>31×</b> fewer for the conv. (Not 28·28·(64 + 1)·128 = 6,522,880: the bias is one per output neuron.)</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-5--parameters-conv-vs-fully-connected">Full solution</a></p>
+<p><a id="q6-14"></a></p>
+<p><strong>Q6.14 · Parameters in a complete CNN</strong> (Slide M6 numerical deck p12, Problem 6, 4 marks)
+Given network: (1) Conv1: 32 filters, 3 × 3, input 32 × 32 × 3 (2) Conv2: 64 filters, 3 × 3, input 16 × 16 × 32 (3) FC1: 128 units, input 8 × 8 × 64 (flattened) (4) FC2: 10 units (output), input 128. Question: Total parameters in the network? (The deck's solution includes biases; give each layer's count too.)</p>
+<p><strong>Step 0 · Which data to use:</strong> for Conv1 and Conv2 only the kernel, input depth (3, 32) and filter count matter; the 32 × 32 and 16 × 16 sizes are not needed. FC1 needs the whole 8 × 8 × 64 (flattened to 4,096).</p>
+<details><summary>Answer</summary>Conv1 = (3·3·3 + 1) × 32 = <b>896</b>. Conv2 = (3·3·32 + 1) × 64 = 289 × 64 = <b>18,496</b>. FC1: N_in = 8 × 8 × 64 = 4,096; 4,096 × 128 + 128 = <b>524,416</b>. FC2 = 128 × 10 + 10 = <b>1,290</b>. Total = <b>545,098</b>; FC1 alone ≈ 96%.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-6--parameters-in-a-complete-cnn">Full solution</a></p>
+<a id="topic-68--multi-channel-convolution-"></a><h3 id="topic-68-multi-channel-convolution">Topic 6.8 · Multi-channel convolution ★★★</h3>
+<p><a id="q6-15"></a></p>
+<p><strong>Q6.15 · Two-channel input, one 3 × 3 × 2 filter</strong> (Slide M6 p91, 4 marks)
+Multi-Channel Example: Numerical (M6 Interactive p91). Setup: input 4 × 4 × 2, filter 3 × 3 × 2, stride 1, no padding ⇒ output 2 × 2 × 1.</p>
+<p>Ch1 = [1 2 3 0; 4 5 6 1; 7 8 9 2; 0 1 2 3], Ch2 = [0 1 0 1; 1 0 1 0; 0 1 0 1; 1 0 1 0]
+K₁ = [1 0 −1; 1 0 −1; 1 0 −1], K₂ = [0 1 0; 1 0 1; 0 1 0]</p>
+<p>Your turn: compute output position (0, 0) before the reveal. Added parts (not on the slide; take b = 0): (a) Check the output size. (b) Show each channel's contribution to position (0, 0). (c) Give the full output map.</p>
+<details><summary>Answer</summary>(a) (4 − 3)/1 + 1 = 2 → <b>2 × 2 × 1</b> (one filter gives one map). (b) Ch1 patch [1 2 3; 4 5 6; 7 8 9] with K1 = left column − right column = (1 + 4 + 7) − (3 + 6 + 9) = −6; Ch2 patch [0 1 0; 1 0 1; 0 1 0] with K2 = 1 + 1 + 1 + 1 = +4; O(0,0) = −6 + 4 + 0 = <b>−2</b>. (c) Ch1 map [−6 12; −6 8] + Ch2 map [4 0; 0 4] = <b>[−2 12; −6 12]</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#68-multi-channel-convolution-">Full solution</a></p>
+<p><a id="q6-16"></a></p>
+<p><strong>Q6.16 · Multi-channel convolution with bias, full map</strong> (Slide M6 numerical deck p16, Problem 8, 4 marks)
+Given: Input with 2 channels (4×4 each). Channel 1: I₁ = [1 2 3 0; 4 5 6 1; 7 8 9 2; 0 1 2 3]. Channel 2: I₂ = [0 1 0 1; 1 0 1 0; 0 1 0 1; 1 0 1 0]. Filter (2 channels, 2×2): K₁ = [1 0; 0 −1], K₂ = [1 1; 1 1], b = 2. (The slide states no task; its solution computes O(0,0) with stride 1, no padding.) Find the output size and the full output map.</p>
+<details><summary>Answer</summary>Size (4 − 2)/1 + 1 = <b>3 × 3 × 1</b>. Ch1 (top-left − bottom-right): [−4 −4 2; −4 −4 4; 6 6 6]. Ch2 (window sum of the checkerboard): every value 2. Output = Ch1 + Ch2 + 2 (one bias): <b>[0 0 6; 0 0 8; 10 10 10]</b>. O(0,0) = −4 + 2 + 2 = <b>0</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-8--multi-channel-convolution-numerical-full-map">Full solution</a></p>
+<p><a id="q6-17"></a></p>
+<p><strong>Q6.17 · Multi-channel output</strong> (Slide M6 numerical deck p18, Problem 9, 3 marks)
+Given: Input: 32 × 32 × 3 (RGB image). We want 64 output channels. Kernel size: 3 × 3. Stride=1, padding=1. Questions: (1) How many filters do we need? (2) What is the shape of each filter? (3) Total parameters (including biases)? (4) Output shape?</p>
+<details><summary>Answer</summary>(a) <b>64</b> (one filter per output channel). (b) <b>3 × 3 × 3</b> (depth = input depth). (c) (27 + 1) × 64 = <b>1,792</b> (1,728 without bias). (d) (32 + 2 − 3)/1 + 1 = 32 → <b>32 × 32 × 64</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-9--multi-channel-output">Full solution</a></p>
+<a id="topic-69--pooling-"></a><h3 id="topic-69-pooling">Topic 6.9 · Pooling ★★★</h3>
+<p><a id="q6-18"></a></p>
+<p><strong>Q6.18 · Max vs average pooling</strong> (Slide M6 p105, 3 marks)
+Class Exercise: Max vs. Average Pooling. 2 × 2 window, stride 2:</p>
+<p>I = [1 3 2 1; 4 6 5 0; 7 2 1 8; 3 1 0 4]</p>
+<p>(a) Max pooling: ? (b) Average pooling: ? Then (slide 106): (c) You want to know whether an edge appears anywhere in the window. Which pooling? (d) During backprop, which inputs of a max-pool window receive gradient?</p>
+<details><summary>Answer</summary>Size (4 − 2)/2 + 1 = 2. Windows [1 3; 4 6], [2 1; 5 0], [7 2; 3 1], [1 8; 0 4]. (a) Max <b>[6 5; 7 8]</b>. (b) Sums 14, 8, 13, 13, ÷ 4 → <b>[3.5 2.0; 3.25 3.25]</b>. (c) <b>Max</b>. (d) <b>Only the maximum</b>; the other three get 0. Parameters = 0.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#69-pooling-">Full solution</a></p>
+<p><a id="q6-19"></a></p>
+<p><strong>Q6.19 · Pooling with stride 2 and stride 1</strong> (Slide M6 numerical deck p20, Problem 10, 4 marks)
+Given: Input feature map (4×4) I = [1 3 2 4; 5 6 8 7; 9 2 1 3; 4 7 5 6]. Task: Apply the following pooling operations: (1) Max pooling: 2 × 2, stride=2 (2) Average pooling: 2 × 2, stride=2 (3) Max pooling: 2 × 2, stride=1 (overlapping). Also give the output size each time.</p>
+<details><summary>Answer</summary>(a) 2 × 2: <b>[6 8; 9 6]</b>. (b) 2 × 2: 15/4, 21/4, 22/4, 15/4 → <b>[3.75 5.25; 5.5 3.75]</b>. (c) (4 − 2)/1 + 1 = 3 → 3 × 3, overlapping windows: <b>[6 8 8; 9 8 8; 9 7 6]</b>. Parameters 0 for all three.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-10--pooling-numerical">Full solution</a></p>
+<p><a id="q6-20"></a></p>
+<p><strong>Q6.20 · AlexNet max pooling</strong> (Class S8, 2 marks)
+A 55 × 55 × 96 feature map goes through max pooling with a 3 × 3 window and stride 2. Find the output shape and the number of parameters.</p>
+<details><summary>Answer</summary>(55 − 3)/2 = 26, + 1 = <b>27</b>; depth stays 96 → <b>27 × 27 × 96</b>. Parameters = <b>0</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#88-alexnet-max-pooling-s8-class-example--topic-69">Full solution</a></p>
+<a id="topic-610--11-convolution--its-numericals-problems-1113-are-"></a><h3 id="topic-610-11-convolution-its-numericals-problems-1113-are">Topic 6.10 · 1×1 convolution ★ (its numericals, Problems 11–13, are ★★★)</h3>
+<p><a id="q6-21"></a></p>
+<p><strong>Q6.21 · 1 × 1 convolution, numerical</strong> (Slide M6 numerical deck p23, Problem 11, 4 marks)
+Given: Input with 3 channels (2×2 spatial), I = [Position (0,0) Position (0,1); Position (1,0) Position (1,1)]. At position (0,0): [2, 3, 1] (3 channels). At position (0,1): [1, 4, 2]. At position (1,0): [3, 2, 4]. At position (1,1): [2, 1, 3]. Filter: 1×1 conv with 2 output channels. Filter 1: w₁ = [1, −1, 2], b₁ = 1. Filter 2: w₂ = [0, 2, −1], b₂ = −1. Task: (a) Compute output at all positions. Added parts (not in the deck): (b) What is the output shape? (c) How many parameters does the layer have?</p>
+<details><summary>Answer</summary>(a) Output = w · x + b per pixel: (0,0) <b>[2, 4]</b>; (0,1) <b>[2, 5]</b>; (1,0) <b>[10, −1]</b>; (1,1) <b>[8, −2]</b>. E.g. (0,0): f₁ = 2 − 3 + 2 + 1 = 2, f₂ = 0 + 6 − 1 − 1 = 4. (b) <b>2 × 2 × 2</b> (H, W unchanged, depth 3 → 2). (c) (1·1·3 + 1) × 2 = <b>8</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-11--11-convolution-numerical">Full solution</a></p>
+<p><a id="q6-22"></a></p>
+<p><strong>Q6.22 · 1 × 1 conv for dimensionality reduction</strong> (Slide M6 numerical deck p25, Problem 12, 4 marks)
+Given: Input: 56 × 56 × 256. Want to reduce to: 56 × 56 × 64. Then apply: 3 × 3 conv to get 56 × 56 × 256 (with padding=1). Questions: (1) Parameters for direct 3 × 3 conv: 256 → 256? (2) Parameters with 1×1 bottleneck: 256 → 64 → 256? (3) Parameter reduction ratio? (The deck's solution reads (2) as 1 × 1 (256 → 64), then 3 × 3 (64 → 64), then 1 × 1 (64 → 256), all with bias.)</p>
+<p><strong>Step 0 · Which data to use:</strong> channel counts and kernel sizes only; 56 × 56 and padding = 1 do not change the parameter counts.</p>
+<details><summary>Answer</summary>(a) (3·3·256 + 1) × 256 = 2,305 × 256 = <b>590,080</b>. (b) 257 × 64 = 16,448; 577 × 64 = 36,928; 65 × 256 = 16,640; total <b>70,016</b>. (c) 590,080 / 70,016 = 8.4278 ≈ <b>8.4×</b> fewer.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-12--11-conv-for-dimensionality-reduction">Full solution</a></p>
+<p><a id="q6-23"></a></p>
+<p><strong>Q6.23 · ResNet bottleneck analysis</strong> (Slide M6 numerical deck p27, Problem 13, 5 marks)
+Given: Input/Output both 56 × 56 × 256. Basic Block: Conv1: 3 × 3 × 256 → 256. Conv2: 3 × 3 × 256 → 256. Bottleneck Block: Conv1: 1 × 1 × 256 → 64. Conv2: 3 × 3 × 64 → 64. Conv3: 1 × 1 × 64 → 256. Questions: (1) Parameters in Basic Block? (2) Parameters in Bottleneck Block? (3) FLOPs (multiply-adds) for each? (approximate) (The deck counts biases in (1) and (2), ignores them in (3), and uses the 56 × 56 output positions. Also give the parameter ratio.)</p>
+<details><summary>Answer</summary>(a) 2 × (3·3·256 + 1) × 256 = 2 × 590,080 = <b>1,180,160</b>. (b) 16,448 + 36,928 + 16,640 = <b>70,016</b>; ratio 1,180,160 / 70,016 = 16.8556 ≈ <b>16.9×</b>. (c) Basic ≈ 3,136 × (9 × 256 × 256) × 2 = 3,699,376,128 ≈ <b>3.7 G</b>; bottleneck ≈ 3,136 × (256·64 + 9·64·64 + 64·256) = 3,136 × 69,632 = 218,365,952 ≈ <b>0.22 G</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-13--resnet-bottleneck-analysis">Full solution</a></p>
+<a id="topic-611--receptive-field-"></a><h3 id="topic-611-receptive-field">Topic 6.11 · Receptive field ★★</h3>
+<p><a id="q6-24"></a></p>
+<p><strong>Q6.24 · CNN sizes, parameters and receptive field</strong> (PY-Sep Q3, 6 marks: (a) 1, (b) 1, (c) 3, (d) 1)
+A CNN receives an input image of size 64 × 64 × 3 and consists of the following layers: [6 Marks]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>K</th>
+<th>S</th>
+<th>P</th>
+<th>Number of Filters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conv1</td>
+<td>3 × 3</td>
+<td>1</td>
+<td>1</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Conv2</td>
+<td>3 × 3</td>
+<td>2</td>
+<td>1</td>
+<td>32</td>
+</tr>
+<tr>
+<td>MaxPool</td>
+<td>2 × 2</td>
+<td>2</td>
+<td>0</td>
+<td>−</td>
+</tr>
+<tr>
+<td>Conv3</td>
+<td>5 × 5</td>
+<td>1</td>
+<td>0</td>
+<td>64</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>(a) Determine the spatial dimensions of the feature maps after Conv1, Conv2, MaxPool and Conv3. [1]</li>
+<li>(b) Calculate the total number of trainable parameters in Conv2, including biases. [1]</li>
+<li>(c) Calculate the receptive-field size of one neuron in the Conv3 output with respect to the original input image. Clearly show the calculation at each layer. [3]</li>
+<li>(d) State how the stride of Conv2 and the MaxPool layer affects the effective jump between adjacent neurons in the Conv3 feature map. [1]</li>
+</ul>
+<details><summary>Answer</summary>(a) Conv1 (64 + 2 − 3)/1 + 1 = <b>64 × 64 × 16</b>; Conv2 63/2 = 31.5 → 31, + 1 = <b>32 × 32 × 32</b>; MaxPool (32 − 2)/2 + 1 = <b>16 × 16 × 32</b>; Conv3 (16 − 5)/1 + 1 = <b>12 × 12 × 64</b>. (b) C_in = 16: (3·3·16 + 1) × 32 = 145 × 32 = <b>4,640</b>. (c) RF = RF_prev + (K − 1) × J_prev, then J = J_prev × S: Conv1 1 + 2 × 1 = 3 (J = 1); Conv2 3 + 2 × 1 = 5 (J = 2); MaxPool 5 + 1 × 2 = 7 (J = 4); Conv3 7 + 4 × 4 = <b>23</b>, so <b>23 × 23</b>. (d) Each stride multiplies the jump: 1 × 2 × 2 = <b>4</b>, so adjacent Conv3 neurons are 4 input pixels apart and each Conv3 kernel step adds 4 to the RF.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q3--cnn-sizes-parameters-and-receptive-field--topics-65-67-611--6-marks-a-1-b-1-c-3-d-1">Full solution</a></p>
+<p><a id="q6-25"></a></p>
+<p><strong>Q6.25 · Receptive field, all stride 1</strong> (Slide M6 numerical deck p6, Problem 3, 2 marks)
+Given: Stack of convolutional layers, all with stride=1: Layer 1: 3 × 3 conv. Layer 2: 3 × 3 conv. Layer 3: 3 × 3 conv. Layer 4: 5 × 5 conv. Question: What is the receptive field at the output of Layer 4? (Give it after each layer.) Formula (given): RF_l = RF_(l−1) + (k − 1) × ∏ᵢ₌₁^(l−1) sᵢ. Since all strides = 1: RF_l = RF_(l−1) + (k − 1).</p>
+<details><summary>Answer</summary>Stride 1 everywhere, so J = 1 and each layer adds (k − 1): <b>3, 5, 7, 11</b> → <b>11 × 11</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-3--receptive-field-multiple-layers-all-stride-1">Full solution</a></p>
+<p><a id="q6-26"></a></p>
+<p><strong>Q6.26 · Receptive field with pooling</strong> (Slide M6 numerical deck p8, Problem 4, 3 marks)
+Given: (1) Conv1: 3 × 3, stride=1 (2) MaxPool1: 2 × 2, stride=2 (3) Conv2: 3 × 3, stride=1 (4) MaxPool2: 2 × 2, stride=2. Question: What is the receptive field after MaxPool2? General formula (given): RF_l = RF_(l−1) + (k − 1) × ∏ᵢ₌₁^(l−1) sᵢ. (Give the RF and the jump after each layer. Start RF₀ = 1, J₀ = 1.)</p>
+<details><summary>Answer</summary>Conv1: 1 + 2 × 1 = 3 (J 1). MaxPool1: 3 + 1 × 1 = 4 (J 2). Conv2: 4 + 2 × 2 = 8 (J 2). MaxPool2: 8 + 1 × 2 = 10 (J 4). <b>RF = 3, 4, 8, 10 → 10 × 10</b>. Use the old jump in each row; the own-stride version (3, 5, 7, 9) is wrong.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-4--receptive-field-with-pooling">Full solution</a></p>
+<a id="topic-612--dilated-convolution-"></a><h3 id="topic-612-dilated-convolution">Topic 6.12 · Dilated convolution ★★</h3>
+<p><a id="q6-27"></a></p>
+<p><strong>Q6.27 · Dilated kernel size and multi-step RF</strong> (Slide M6 numerical deck p37 and p43, second set Problems 3 and 6, 3 marks)
+(a) Problem 3, "Dilated Convolution - Receptive Field". Given: Kernel size: k = 3 × 3. Dilation rates: r = 1, 2, 3, 4. Questions: (1) What is the effective receptive field for each dilation rate? (2) How many input pixels are actually used (non-zero in dilated kernel)? (3) Which dilation rate gives equivalent receptive field to a 5 × 5 kernel? Formula (given): k_eff = k + (k − 1)(r − 1), where k_eff = effective receptive field size.</p>
+<p>(b) Problem 6, "Multi-Step Dilated Convolution". Given: Stack of 3 convolutional layers, all with 3 × 3 kernels. Configuration: Layer 1: Dilation = 1, stride = 1. Layer 2: Dilation = 2, stride = 1. Layer 3: Dilation = 4, stride = 1. Question: What is the total receptive field of the final layer? Hint: Use the formula RF_l = RF_(l−1) + (k_eff − 1) × ∏ᵢ₌₁^(l−1) sᵢ, where k_eff = k + (k − 1)(r − 1) and all strides = 1.</p>
+<details><summary>Answer</summary>k_eff = k + (k − 1)(r − 1). (a)(1) <b>3, 5, 7, 9</b> (3 × 3, 5 × 5, 7 × 7, 9 × 9). (a)(2) Always <b>3 × 3 = 9</b> pixels. (a)(3) <b>r = 2</b> gives 5 × 5 with only 9 parameters instead of 25. (b) J = 1: 1 + 2 = 3; 3 + (5 − 1) = 7; 7 + (9 − 1) = <b>15</b>, so <b>15 × 15</b>. Each kernel still has only 9 weights.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#612-dilated-convolution-">Full solution</a></p>
+<p><a id="q6-28"></a></p>
+<p><strong>Q6.28 · Dilated convolution, numerical</strong> (Slide M6 numerical deck p39, second set Problem 4, 3 marks)
+Given: Input I (7×7, showing only relevant region) and Kernel K (3×3) = [1 1 1; 1 1 1; 1 1 1].</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>I</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>6</td>
+<td>0</td>
+<td>7</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0</td>
+<td>10</td>
+<td>0</td>
+<td>11</td>
+<td>0</td>
+<td>12</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>13</td>
+<td>0</td>
+<td>14</td>
+<td>0</td>
+<td>15</td>
+<td>0</td>
+<td>16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Task: Compute output at position (0, 0) with dilation rate r = 2. Added part (not in the deck): with stride 1 and no padding, give the full output size.</p>
+<details><summary>Answer</summary>r = 2 skips 1 pixel, so the taps read rows 0, 2, 4 and columns 0, 2, 4: (1 + 2 + 3) + (5 + 6 + 7) + (9 + 10 + 11) = 6 + 18 + 30 = <b>54</b>. k_eff = 5, so the size is (7 − 5)/1 + 1 = <b>3 × 3</b>. (The plain 3 × 3 patch would wrongly give 14.)</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#612-dilated-convolution-">Full solution</a></p>
+<p><a id="q6-29"></a></p>
+<p><strong>Q6.29 · Strided vs dilated convolution</strong> (Slide M6 numerical deck p41, second set Problem 5, 4 marks)
+Given: Input size 64 × 64, kernel 3 × 3, 64 filters. Scenario A: Strided Convolution. Stride = 2, padding = 1. Goal: Reduce spatial size. Scenario B: Dilated Convolution. Dilation = 2, stride = 1, padding = 2. Goal: Increase receptive field. Questions: (1) What is the output size for each scenario? (2) What is the receptive field for each? (3) How many parameters in each case? (The deck's solution takes 1 input channel and counts biases.) Added part (from the M6 Interactive p86 discussion): (4) Which would you use to label every pixel of a road scene that needs wide context?</p>
+<details><summary>Answer</summary>A: (64 + 2 − 3)/2 = 31.5 → 31, + 1 = <b>32 × 32 × 64</b>; RF <b>3 × 3</b>; params 3·3·1·64 + 64 = <b>640</b>. B: k_eff = 5; (64 + 4 − 5)/1 + 1 = <b>64 × 64 × 64</b>; RF <b>5 × 5</b>; params <b>640</b> (gaps have no weights). (d) <b>Dilated</b>: big RF without losing resolution.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#second-set-problem-5--strided-vs-dilated-convolution">Full solution</a></p>
+<a id="topic-613--the-full-cnn-pipeline-tracking-shapes-and-parameters-"></a><h3 id="topic-613-the-full-cnn-pipeline-tracking-shapes-and-parameters">Topic 6.13 · The full CNN pipeline: tracking shapes and parameters ★★★</h3>
+<p><a id="q6-30"></a></p>
+<p><strong>Q6.30 · Track the shapes and parameters</strong> (Slide M6 p100, 5 marks)
+Class Exercise: Track the Shapes and Parameters (M6 Interactive p100). Fill in the table:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Output shape</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>32 × 32 × 3</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Conv 5 × 5, 16 filters, p = 0, s = 1</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>MaxPool 2 × 2, s = 2</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Conv 3 × 3, 32 filters, p = 1, s = 1</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>MaxPool 2 × 2, s = 2</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Flatten</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>FC → 10 classes</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td>?</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Conv and FC layers have bias.) Added part (from class, S8): what share of the total is the FC layer?</p>
+<details><summary>Answer</summary>Conv1: <b>28 × 28 × 16</b>, (5·5·3 + 1) × 16 = <b>1,216</b>. Pool: <b>14 × 14 × 16</b>, 0. Conv2: (14 + 2 − 3) + 1 = <b>14 × 14 × 32</b>, (3·3·16 + 1) × 32 = <b>4,640</b>. Pool: <b>7 × 7 × 32</b>, 0. Flatten: <b>1,568</b>, 0. FC: 1,568 × 10 + 10 = <b>15,690</b>. Total = <b>21,546</b>. FC share = 15,690 / 21,546 = 0.7282 ≈ <b>73%</b>.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#613-the-full-cnn-pipeline-tracking-shapes-and-parameters-">Full solution</a></p>
+<p><a id="q6-31"></a></p>
+<p><strong>Q6.31 · VGG-style shapes and parameters</strong> (PY-Sep Q5, 6 marks: (a) 2, (b) 2, (c) 2)
+A VGG-style network receives an RGB image of size 224 × 224 × 3: two Conv layers with 64 filters, 3 × 3, P = 1 → MaxPool 2 × 2; two Conv layers with 128 filters, 3 × 3, P = 1 → MaxPool 2 × 2; three Conv layers with 256 filters, 3 × 3, P = 1 → MaxPool 2 × 2. The fully connected part begins with 4096 neurons. (State your stride assumption: the paper gives none.)
+(a) Determine the feature-map dimensions after the three pooling operations. (b) Calculate the trainable parameters in the first fully connected layer after the final pooling output, assuming it is fully connected to 4096 neurons. (c) Explain why stacked 3 × 3 convolutions can provide a large receptive field with fewer parameters than a single large kernel.</p>
+<details><summary>Answer</summary>Assume conv S = 1 and pool S = 2 (standard VGG); 3 × 3 convs with P = 1 keep the size. (a) Pool 1 <b>112 × 112 × 64</b>, Pool 2 <b>56 × 56 × 128</b>, Pool 3 <b>28 × 28 × 256</b>. (b) N_in = 28 × 28 × 256 = 200,704; 200,704 × 4096 + 4096 = <b>822,087,680</b>. (c) Each 3 × 3 layer (S = 1) adds 2 to the RF, so two give 5 × 5 and three give 7 × 7, with <b>fewer weights</b> (C channels, no bias: 18C² vs 25C², 27C² vs 49C²; for C = 64: 73,728 vs 102,400 and 110,592 vs 200,704) and <b>more ReLUs</b> (more non-linearity).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#q5--vgg-style-shapes-and-parameters--topics-65-67-611-614--6-marks-a-2-b-2-c-2">Full solution</a></p>
+<p><a id="q6-32"></a></p>
+<p><strong>Q6.32 · Feature map size, sequential layers</strong> (Slide M6 numerical deck p4, Problem 2, 3 marks)
+Given: Input 32 × 32 × 3. Network: (1) Conv: 32 filters, 3 × 3, stride=1, padding=1 (2) MaxPool: 2 × 2, stride=2 (3) Conv: 64 filters, 3 × 3, stride=1, padding=1 (4) MaxPool: 2 × 2, stride=2 (5) Conv: 128 filters, 3 × 3, stride=1, padding=1. Question: What is the output size after each layer?</p>
+<details><summary>Answer</summary><b>32 × 32 × 32 → 16 × 16 × 32 → 16 × 16 × 64 → 8 × 8 × 64 → 8 × 8 × 128</b>. 3 × 3 with p = 1 is "same" padding, so convs keep H and W and only the pools halve them.</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#problem-2--feature-map-size-sequential-layers">Full solution</a></p>
+<a id="topic-614--architectures-in-one-line-each--layer-counts-"></a><h3 id="topic-614-architectures-in-one-line-each-layer-counts">Topic 6.14 · Architectures in one line each ★ (layer counts ✗)</h3>
+<p><a id="q6-33"></a></p>
+<p><strong>Q6.33 · What each network introduced</strong> (Slide M6 p148, 2 marks)
+(a) In one line each, give the key idea of AlexNet, VGG, GoogLeNet (Inception) and ResNet. (b) A residual block computes y = x + F(x). Write ∂y/∂x and say why this helps a very deep network train.</p>
+<details><summary>Answer</summary>(a) <b>AlexNet</b>: won ImageNet 2012 with ReLU, dropout and GPUs. <b>VGG</b>: only 3 × 3 convs and 2 × 2 pools; stacked small kernels. <b>Inception</b>: 1 × 1, 3 × 3, 5 × 5 and pooling in parallel, with 1 × 1 bottlenecks. <b>ResNet</b>: skip connections. (b) <b>∂y/∂x = 1 + ∂F/∂x</b>; the "1" gives the gradient a direct path through every block, so it does not vanish (a plain 20-layer net with factors 0.5 passes only 0.5²⁰ ≈ 9.5 × 10⁻⁷).</details>
+
+<p><a href="DNN_Exam_Ready_Guide.html#614-architectures-in-one-line-each--layer-counts-">Full solution</a></p>
+<hr />
+<h2 id="tick-list">Tick list</h2>
+<p>Must-do = ★★★ or a past-paper numerical. Tick each one when you can do it cold, without looking.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Must-do</th>
+<th>If time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Q1.1, Q1.2</td>
+<td>Q1.3</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Q2.7, Q2.8, Q2.9</td>
+<td>Q2.1–Q2.6, Q2.10, Q2.11</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Q3.4, Q3.6, Q3.7</td>
+<td>Q3.1–Q3.3, Q3.5, Q3.8–Q3.10</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Q4.1, Q4.7, Q4.11–Q4.14, Q4.21, Q4.24</td>
+<td>Q4.2–Q4.6, Q4.8–Q4.10, Q4.15–Q4.20, Q4.22, Q4.23, Q4.25, Q4.26</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>Q5.6, Q5.7, Q5.9, Q5.12, Q5.13, Q5.20</td>
+<td>Q5.1–Q5.5, Q5.8, Q5.10, Q5.11, Q5.14–Q5.19, Q5.21</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Q6.3, Q6.5, Q6.9, Q6.13, Q6.14, Q6.16, Q6.19, Q6.21–Q6.24, Q6.31</td>
+<td>the rest</td>
+</tr>
+</tbody>
+</table></div>
+<p>Night before: read the <a href="DNN_Formula_Sheet.html">DNN_Formula_Sheet.html</a>. Back to the <span title="not included online">master plan</span>.</p>
+</main>
+<div id="top-bar"><a href="#page-top">↑ Top</a></div>
+<script>
+(function(){
+  var nav=document.getElementById('nav'), q=document.getElementById('navq');
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]')).filter(function(a){return !a.classList.contains('ttl')});
+  var map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var heads=[].slice.call(document.querySelectorAll('main h2[id],main h3[id],main h4[id]')).filter(function(h){return map[h.id]});
+  function openTo(a){var d=a.closest('details'); if(d) d.open=true;}
+  var cur=null;
+  function mark(){
+    var best=null; for(var i=0;i<heads.length;i++){ if(heads[i].getBoundingClientRect().top<=90) best=heads[i]; else break; }
+    var a=best?map[best.id]:null; if(a===cur) return;
+    if(cur) cur.classList.remove('on'); cur=a;
+    if(a){ a.classList.add('on'); if(!q.value) openTo(a);
+      var r=a.getBoundingClientRect(), nr=nav.getBoundingClientRect();
+      if(r.top<nr.top+60||r.bottom>nr.bottom-20) a.scrollIntoView({block:'center'}); }
+  }
+  var t=null; window.addEventListener('scroll',function(){ if(t) return; t=setTimeout(function(){t=null;mark()},80); },{passive:true});
+  mark(); window.addEventListener('load',function(){setTimeout(mark,50)}); window.addEventListener('hashchange',function(){setTimeout(mark,50)});
+  q.addEventListener('input',function(){
+    var s=q.value.trim().toLowerCase();
+    nav.querySelectorAll('li,.grp').forEach(function(el){el.style.display=''});
+    if(!s){ nav.querySelectorAll('details').forEach(function(d){d.open=false}); if(cur) openTo(cur); return; }
+    nav.querySelectorAll('li').forEach(function(li){ li.style.display = li.textContent.toLowerCase().indexOf(s)>=0 ? '' : 'none'; });
+    nav.querySelectorAll('.grp').forEach(function(g){ var hit=g.textContent.toLowerCase().indexOf(s)>=0; g.style.display=hit?'':'none'; if(g.tagName==='DETAILS') g.open=hit; });
+  });
+  document.getElementById('navbtn').addEventListener('click',function(){document.body.classList.toggle('navopen')});
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A' && window.innerWidth<=1000) document.body.classList.remove('navopen'); });
+})();
+</script>
+</body></html>

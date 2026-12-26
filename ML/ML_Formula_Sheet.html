@@ -37,6 +37,36 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
   @page{size:A4;margin:9mm}
 }
 </style>
+<style id="mobile-fix">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.6em 0; }
+.tw > table { margin: 0; }
+[class*=grid] > *, .cols > *, .two > *, .controls > * { min-width: 0; }
+pre { overflow-x: auto; max-width: 100%; }
+img, svg, canvas, video, iframe { max-width: 100%; height: auto; }
+a, code { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  [id] { scroll-margin-top: 56px; }
+  #top-bar { right: 8px !important; bottom: 10px !important; gap: 6px !important; }
+  #top-bar a { white-space: nowrap; padding: 6px 10px !important; font-size: 13px !important; }
+  main, article, .content, .wrap, .container { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 1.45rem !important; line-height: 1.25; }
+  h2 { font-size: 1.22rem !important; }
+  h3 { font-size: 1.08rem !important; }
+  table { font-size: 13.5px; }
+  th, td { padding: 5px 7px !important; }
+  td, th { min-width: 3.5em; }
+  blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; }
+  pre { font-size: 12.5px; }
+  details summary { padding: 6px 0; }
+  .grid, .cards { grid-template-columns: 1fr !important; }
+  .grid2, .grid3, .two, .cols { grid-template-columns: 1fr !important; }
+  .controls, .controls label, .controls > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .controls input, .controls select, .controls button, input[type=range], select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .card, .box, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+</style>
 </head>
 <body>
 <h1>ML formula sheet: the night before</h1>
@@ -57,30 +87,30 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 </div>
 
 <div class="card"><h2><span class="n">1</span>M1 · What ML is</h2>
-<table>
+<div class="tw"><table>
 <tr><td>T, P, E</td><td>Task, Performance measure, Experience (data). "Learns if P on T improves with E."</td></tr>
 <tr><td>Supervised</td><td>data has a <b>label</b> column → classification (category) or regression (number)</td></tr>
 <tr><td>Unsupervised</td><td>no label → find groups (k-means)</td></tr>
 <tr><td>Use ML when</td><td>no expert rules, rules can't be explained, patterns change (drift), personalisation</td></tr>
 <tr><td>Don't</td><td>exact rules exist (payroll, tax)</td></tr>
-</table>
+</table></div>
 </div>
 
 <div class="card"><h2><span class="n">2</span>M2 · Data and preprocessing</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Min-max</td><td class="f">v′ = (v − min)/(max − min) · (new_max − new_min) + new_min</td></tr>
 <tr><td>Z-score</td><td class="f">v′ = (v − μ)/σ</td></tr>
 <tr><td>Decimal</td><td class="f">v′ = v / 10ʲ (smallest j with all |v′| &lt; 1)</td></tr>
 <tr><td>IQR fences</td><td class="f">Q1 − 1.5·IQR , Q3 + 1.5·IQR</td></tr>
 <tr><td>3σ rule</td><td class="f">outlier if |x − μ| &gt; 3σ</td></tr>
 <tr><td>Missing</td><td>numeric: mean (median if outliers); categorical: mode</td></tr>
-</table>
+</table></div>
 <div class="warn"><b>Golden rule:</b> every number (min, max, μ, σ, fill value) comes from the <b>training</b> data; apply it unchanged to test rows; <b>never delete test rows</b>. A test value can scale above 1; that's fine.</div>
 <div class="tip"><b>Outliers:</b> case 1 noise/typo → remove · case 2 meaningful (fraud) → keep. Sampling: <b>stratified</b>, never plain random. Leakage = using info not available at prediction time.</div>
 </div>
 
 <div class="card"><h2><span class="n">3</span>M3 · Linear regression</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Model</td><td class="f">ŷ = θ₀ + θ₁x₁ + … + θₙxₙ (x₀ = 1)</td></tr>
 <tr><td>Cost</td><td class="f">J = (1/2N) Σ (ŷ − y)²</td></tr>
 <tr><td>GD update</td><td class="f">θⱼ := θⱼ − (α/N) Σ (ŷ − y)·xⱼ</td></tr>
@@ -88,89 +118,89 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 <tr><td>MAE · MSE</td><td class="f">(1/N)Σ|ŷ − y| · (1/N)Σ(ŷ − y)²</td></tr>
 <tr><td>RMSE · R²</td><td class="f">√MSE · 1 − SSE/SST</td></tr>
 <tr><td>SSE, SST</td><td class="f">Σ(y − ŷ)² , Σ(y − ȳ)²</td></tr>
-</table>
+</table></div>
 <div class="tip"><b>Recipe:</b> table of ŷ, e = ŷ − y, e·x₁, e·x₂ → Σ row → α/N once → update all θ with the <b>old</b> values. Comment on the result (cost up = α too big / features unscaled).</div>
 <div class="tip"><b>DNN letters:</b> θ = w, θ₀ = b, α = η, h(x) = ŷ. Same formulas.</div>
 </div>
 
 <div class="card"><h2><span class="n">4</span>Coefficients, units, gradients</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Coefficient</td><td>change in ŷ for +1 in that x, <b>others fixed</b>; intercept = ŷ when all x = 0</td></tr>
 <tr><td>Units ×k</td><td>if x is multiplied by k (kWh → Wh: k = 1000), coefficient ÷ k; <b>predictions unchanged</b></td></tr>
 <tr><td>∂J/∂θ &lt; 0</td><td>J falls as θ rises → GD <b>increases</b> θ (θ − α·(neg))</td></tr>
 <tr><td>|∂J/∂θ| big</td><td>far from optimum · near 0 → (nearly) converged</td></tr>
-</table>
+</table></div>
 <div class="warn">"Biggest coefficient = strongest feature" only after <b>standardising</b>: size depends on units and range.</div>
 </div>
 
 <div class="card"><h2><span class="n">5</span>Bias, variance, regularisation</h2>
-<table>
+<div class="tw"><table>
 <tr><th></th><th>Train error</th><th>Test error</th><th>Fix</th></tr>
 <tr><td>High bias</td><td>high</td><td>high (≈ train)</td><td>more features, more complex model</td></tr>
 <tr><td>High variance</td><td>very low</td><td>high (big gap)</td><td>more data, simpler model, early stopping, regularisation</td></tr>
-</table>
-<table>
+</table></div>
+<div class="tw"><table>
 <tr><td>Ridge (L2)</td><td class="f">θⱼ := θⱼ(1 − αλ) − (α/N)Σ(ŷ − y)xⱼ</td></tr>
 <tr><td>Lasso (L1)</td><td class="f">θⱼ := θⱼ − (α/N)Σ(ŷ − y)xⱼ − αλ·sign(θⱼ)</td></tr>
-</table>
+</table></div>
 <div class="tip">θ₀ is <b>never</b> regularised. Lasso can make weights <b>exactly 0</b> (feature selection); Ridge only shrinks. Huge λ → all weights ≈ 0 → underfit. Learning curves meeting low = bias (more data won't help).</div>
 </div>
 
 <div class="card"><h2><span class="n">6</span>M4 · Logistic regression</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Sigmoid</td><td class="f">h = σ(z) = 1 / (1 + e⁻ᶻ), z = θ₀ + θ₁x₁ + …</td></tr>
 <tr><td>Predict</td><td>class 1 if h ≥ 0.5 (same as z ≥ 0)</td></tr>
 <tr><td>Log-odds</td><td class="f">log(p/(1 − p)) = z</td></tr>
 <tr><td>Odds ratio</td><td class="f">e^θⱼ: odds <b>× e^θⱼ</b> per +1 in xⱼ (a factor, not %)</td></tr>
 <tr><td>Loss (log₂)</td><td class="f">J = −(1/N) Σ [y log₂h + (1 − y) log₂(1 − h)]</td></tr>
 <tr><td>GD update</td><td class="f">θⱼ := θⱼ − (α/N) Σ (h − y)·xⱼ</td></tr>
-</table>
+</table></div>
 <div class="warn">Same loss in <b>DNN uses ln</b>. ML exam: log₂ (e.g. −log₂0.881 = 0.183, not 0.127). Squared error + sigmoid is non-convex → use cross-entropy (convex).</div>
 </div>
 
 <div class="card"><h2><span class="n">7</span>Evaluation: confusion matrix and ROC</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Accuracy</td><td class="f">(TP + TN) / total ; error = 1 − accuracy</td></tr>
 <tr><td>Precision</td><td class="f">TP / (TP + FP)</td></tr>
 <tr><td>Recall = TPR</td><td class="f">TP / (TP + FN)</td></tr>
 <tr><td>F1</td><td class="f">2PR/(P + R) = 2TP/(2TP + FP + FN)</td></tr>
 <tr><td>FPR</td><td class="f">FP / (FP + TN) ; specificity = 1 − FPR</td></tr>
 <tr><td>OvR · OvO</td><td class="f">K models · K(K − 1)/2 models</td></tr>
-</table>
+</table></div>
 <div class="tip"><b>"Both ways":</b> list row numbers for each cell, check the cells add to the total. <b>ROC:</b> each score as threshold (≥), TP/FP → (FPR, TPR); + moves up, − moves right; AUC = sum of rectangles; best = nearest (0, 1). Diagonal = random, AUC 0.5.</div>
 <div class="warn"><b>Accuracy trap:</b> on imbalanced data, "predict all negative" already scores ~99%. Missed fraud/patient (FN) costly → favour <b>recall</b>; spam → precision.</div>
 </div>
 
 <div class="card"><h2><span class="n">8</span>M5 · Decision trees: impurity and gain</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Entropy</td><td class="f">H(S) = −Σ pᵢ log₂ pᵢ (pure = 0; 50/50 = 1)</td></tr>
 <tr><td>Info gain</td><td class="f">H(S) − Σ (|Sᵥ|/|S|) H(Sᵥ)</td></tr>
 <tr><td>SplitInfo</td><td class="f">−Σ (|Sᵥ|/|S|) log₂(|Sᵥ|/|S|)</td></tr>
 <tr><td>Gain ratio</td><td class="f">Gain / SplitInfo (punishes ID-like attributes)</td></tr>
 <tr><td>Gini</td><td class="f">1 − Σ pᵢ² ; weighted Σ(|Sᵥ|/|S|)·Gini(Sᵥ) → pick lowest</td></tr>
 <tr><td>Handy values</td><td>H(1,1) = 1 · H(1,3) = 0.811 · H(1,2) = 0.918 · H(1,4) = 0.722 · H(9,5) = 0.940 · H(5,3) = 0.954</td></tr>
-</table>
+</table></div>
 <div class="tip"><b>Continuous attribute:</b> sort, try midpoints (class-change midpoints are enough), binary ≤ split. <b>Gini: binary splits only</b> → try every 2-group grouping. Leaf still mixed with no attributes left → majority vote (state tie-break). <b>Unseen value:</b> majority/most frequent branch, treat as missing (C4.5), or map ordinal to nearest level.</div>
 </div>
 
 <div class="card"><h2><span class="n">9</span>Pruning and MDL</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Pre-prune</td><td>stop splitting if gain ≤ threshold / too few rows</td></tr>
 <tr><td>Post-prune</td><td>bottom-up: replace a node by a leaf (training majority) if <b>prune-set accuracy doesn't drop</b></td></tr>
 <tr><td>MDL cost</td><td class="f">internal·⌈log₂ m⌉ + leaves·⌈log₂ k⌉ + errors·log₂ N</td></tr>
-</table>
+</table></div>
 <div class="tip">m = #attributes, k = #classes, N = #rows; lower cost wins. No N given → solve for break-even N (her example: 14 + 7log₂N = 26 + 4log₂N → N = 16).</div>
 </div>
 
 <div class="card"><h2><span class="n">10</span>Calculator keys (Casio fx-991ES PLUS)</h2>
-<table>
+<div class="tw"><table>
 <tr><td>log₂ x</td><td><span class="key">log□□</span> 2 <span class="key">▶</span> x, or ln x ÷ ln 2 (check log₂8 = 3)</td></tr>
 <tr><td>eˣ</td><td><span class="key">SHIFT</span> <span class="key">ln</span></td></tr>
 <tr><td>Sigmoid</td><td>type <span class="f">1 ÷ (1 + e^(−X))</span>, <span class="key">CALC</span> X = z. Check σ(2) = 0.8808</td></tr>
 <tr><td>Entropy</td><td>type <span class="f">−X·log₂X − (1−X)·log₂(1−X)</span>, <span class="key">CALC</span>. Check X = 9/14 → 0.9403 (X = 0 or 1: write 0)</td></tr>
 <tr><td>Regression</td><td><span class="key">MODE</span> <span class="key">3</span> <span class="key">2</span> (A+BX) → data → <span class="key">AC</span> <span class="key">SHIFT</span> <span class="key">1</span> Reg → A, B, r. Check (1,2),(2,4),(3,5): A 0.6667, B 1.5</td></tr>
 <tr><td>Errors per row</td><td>type <span class="f">5 − 0.03X − 0.03Y − M</span>, <span class="key">CALC</span> once per row</td></tr>
-</table>
+</table></div>
 </div>
 
 <div class="card"><h2><span class="n">11</span>Last-minute traps</h2>

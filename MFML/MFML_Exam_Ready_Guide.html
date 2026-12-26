@@ -32,7 +32,37 @@ li{margin:4px 0} main a{color:#0969da}
 #top-bar a{background:#0969da;color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 @media (max-width:1000px){main{margin-left:auto} #nav{transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 8px rgba(0,0,0,.15)} body.navopen #nav{transform:none} #navbtn{display:block} main{padding-top:52px}}
 @media print{#top-bar,#nav,#navbtn{display:none} main{margin-left:auto} h4{break-after:avoid}}
-</style></head><body><a id="page-top"></a>
+</style><style id="mobile-fix">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.6em 0; }
+.tw > table { margin: 0; }
+[class*=grid] > *, .cols > *, .two > *, .controls > * { min-width: 0; }
+pre { overflow-x: auto; max-width: 100%; }
+img, svg, canvas, video, iframe { max-width: 100%; height: auto; }
+a, code { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  [id] { scroll-margin-top: 56px; }
+  #top-bar { right: 8px !important; bottom: 10px !important; gap: 6px !important; }
+  #top-bar a { white-space: nowrap; padding: 6px 10px !important; font-size: 13px !important; }
+  main, article, .content, .wrap, .container { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 1.45rem !important; line-height: 1.25; }
+  h2 { font-size: 1.22rem !important; }
+  h3 { font-size: 1.08rem !important; }
+  table { font-size: 13.5px; }
+  th, td { padding: 5px 7px !important; }
+  td, th { min-width: 3.5em; }
+  blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; }
+  pre { font-size: 12.5px; }
+  details summary { padding: 6px 0; }
+  .grid, .cards { grid-template-columns: 1fr !important; }
+  .grid2, .grid3, .two, .cols { grid-template-columns: 1fr !important; }
+  .controls, .controls label, .controls > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .controls input, .controls select, .controls button, input[type=range], select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .card, .box, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+</style>
+</head><body><a id="page-top"></a>
 <button id="navbtn" aria-label="Show navigation">☰</button>
 <nav id="nav"><a class="ttl" href="#page-top">MFML: exam-ready guide</a>
 <input id="navq" type="search" placeholder="Filter sections… (e.g. ROC, PY1-Q3)">
@@ -102,7 +132,7 @@ li{margin:4px 0} main a{color:#0969da}
 <h2 id="part-1-every-symbol-in-the-course">Part 1: Every symbol in the course</h2>
 <p>Read this once. Come back whenever a symbol confuses you.</p>
 <h3 id="greek-letters-used-in-mfml">Greek letters used in MFML</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -162,9 +192,9 @@ li{margin:4px 0} main a{color:#0969da}
 <td>The <strong>gradient</strong>: the row of all partial derivatives</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="signs-and-notation">Signs and notation</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -319,12 +349,12 @@ li{margin:4px 0} main a{color:#0969da}
 <td>3! = 6</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <h2 id="topic-1-gaussian-elimination">Topic 1: Gaussian elimination</h2>
 <p><strong>★★★: the most important topic.</strong> It usually comes as Q1 (about 4 marks).</p>
 <h3 id="symbols">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -354,7 +384,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>A staircase shape: each pivot is to the right of the pivot above, and zero rows are at the bottom</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="in-simple-words">In simple words</h3>
 <p>You have several equations. You want to change them into a "staircase" so that the last row has only one unknown.</p>
 <p>Then you solve from the bottom row upwards. That last part is called <strong>back-substitution</strong>.</p>
@@ -422,7 +452,7 @@ Check (equation 3):  1 − 2 + 2(3) = 5 ✓
 <h2 id="topic-2-infinitely-many-solutions-and-rank">Topic 2: Infinitely many solutions and rank</h2>
 <p><strong>★★★.</strong> It usually comes as Q2. His homework was a 4×5 system with two free variables.</p>
 <a id="symbols-1"></a><h3 id="symbols_1">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -452,10 +482,10 @@ Check (equation 3):  1 − 2 + 2(3) = 5 ✓
 <td>Number of free variables = number of columns − rank</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-1"></a><h3 id="in-simple-words_1">In simple words</h3>
 <p>After row reduction you look at the rows. Three things can happen:</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>What you see after REF</th>
@@ -476,7 +506,7 @@ Check (equation 3):  1 − 2 + 2(3) = 5 ✓
 <td><strong>Infinitely many</strong> solutions</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>When there are infinitely many, the answer is: <strong>one solution + t × a direction</strong>.</p>
 <a id="how-the-professor-taught-it-1"></a><h3 id="how-the-professor-taught-it_1">How the professor taught it</h3>
 <ul>
@@ -545,7 +575,7 @@ Check:  t = 0 gives (3, 0, 1):  3 + 0 + 1 = 4 ✓
 <h2 id="topic-3-inverse-by-gaussjordan">Topic 3: Inverse by Gauss–Jordan</h2>
 <p><strong>★★★.</strong> About 3 marks. His homework had two matrices, and one of them had <strong>no</strong> inverse.</p>
 <a id="symbols-2"></a><h3 id="symbols_2">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -570,7 +600,7 @@ Check:  t = 0 gives (3, 0, 1):  3 + 0 + 1 = 4 ✓
 <td>REF, and also every pivot is 1 with zeros above and below it</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-2"></a><h3 id="in-simple-words_2">In simple words</h3>
 <p>Write A and I side by side. Use row operations until the left side becomes I. The right side is then A⁻¹.</p>
 <p>If a row of zeros appears on the left, A has <strong>no inverse</strong> (it is "singular").</p>
@@ -626,7 +656,7 @@ Example: [[2, 1], [5, 3]]⁻¹ = (1/1)·[[3, −1], [−5, 2]].</p>
 <h2 id="topic-4-span-independence-basis">Topic 4: Span, independence, basis</h2>
 <p><strong>★★★.</strong> It comes as Q3-type questions. Two homeworks are from here.</p>
 <a id="symbols-3"></a><h3 id="symbols_3">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -666,7 +696,7 @@ Example: [[2, 1], [5, 3]]⁻¹ = (1/1)·[[3, −1], [−5, 2]].</p>
 <td>A set that contains 0 and stays inside itself when you add or scale</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-3"></a><h3 id="in-simple-words_3">In simple words</h3>
 <ul>
 <li><strong>Span</strong> of one arrow is a line. Span of two arrows that point in different directions is a plane.</li>
@@ -750,7 +780,7 @@ All three hold, so W is a subspace.  ∎
 <h2 id="topic-5-norms-inner-products-angles">Topic 5: Norms, inner products, angles</h2>
 <p><strong>★★★.</strong> Q4/Q5-type. Several homeworks.</p>
 <a id="symbols-4"></a><h3 id="symbols_4">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -790,7 +820,7 @@ All three hold, so W is a subspace.  ∎
 <td>The angle between two vectors</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-4"></a><h3 id="in-simple-words_4">In simple words</h3>
 <p>The dot product tells you how much two arrows point the same way.</p>
 <ul>
@@ -875,7 +905,7 @@ Absolutely homogeneous: for any number c,
 <h2 id="topic-6-orthogonal-matrices-and-gramschmidt">Topic 6: Orthogonal matrices and Gram–Schmidt</h2>
 <p><strong>★★★.</strong> He called Gram–Schmidt <strong>"perhaps one of the most famous algorithm[s] in the first half of the course"</strong> (22 Nov, 1:14:22).</p>
 <a id="symbols-5"></a><h3 id="symbols_5">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -900,7 +930,7 @@ Absolutely homogeneous: for any number c,
 <td>QᵀQ = I, so Qᵀ = Q⁻¹. Its columns are orthonormal</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-5"></a><h3 id="in-simple-words_5">In simple words</h3>
 <p><strong>Gram–Schmidt</strong> is a machine. You put in a basis whose vectors are not at right angles. It gives back a basis of the <strong>same space</strong> where every pair is at right angles and every vector has length 1.</p>
 <h3 id="how-the-professor-taught-it-his-method-not-the-textbook-projection-formula">How the professor taught it (his method, not the textbook projection formula)</h3>
@@ -971,7 +1001,7 @@ Check: lengths are √(9+1)/√10 = 1 ✓ and the dot product is (−3 + 3)/10 =
 <h2 id="topic-7-eigenvalues-and-eigenvectors">Topic 7: Eigenvalues and eigenvectors</h2>
 <p><strong>★★★.</strong> Q4/Q5-type, and needed for Topics 8, 10 and 13.</p>
 <a id="symbols-6"></a><h3 id="symbols_6">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1011,7 +1041,7 @@ Check: lengths are √(9+1)/√10 = 1 ✓ and the dot product is (−3 + 3)/10 =
 <td>Number of free variables in (A − λI)v = 0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-6"></a><h3 id="in-simple-words_6">In simple words</h3>
 <p>Most vectors change direction when you multiply by A. A few special ones keep their direction and only get longer or shorter. Those are the <strong>eigenvectors</strong>. The amount of stretch is the <strong>eigenvalue</strong>.</p>
 <p>Two steps, always:</p>
@@ -1082,7 +1112,7 @@ Check: A(1, 1) = (4+1, 2+3) = (5, 5) = 5·(1, 1) ✓
 <h2 id="topic-8-trace-determinant-diagonalisation">Topic 8: Trace, determinant, diagonalisation</h2>
 <p><strong>★★★.</strong> <strong>"Many many times exam questions have come based on these, trace and determinant"</strong> (29 Nov, 1:27:38).</p>
 <a id="symbols-7"></a><h3 id="symbols_7">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1112,7 +1142,7 @@ Check: A(1, 1) = (4+1, 2+3) = (5, 5) = 5·(1, 1) ✓
 <td>A written using its eigenvalues and eigenvectors</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-7"></a><h3 id="in-simple-words_7">In simple words</h3>
 <p>Two facts that save a lot of time:</p>
 <ul>
@@ -1161,7 +1191,7 @@ Check:  PD = [ 5   2 ]    (PD)P⁻¹ = [ 10/3+2/3   5/3−2/3 ] = [ 4  1 ] ✓
 <h2 id="topic-9-cholesky">Topic 9: Cholesky</h2>
 <p><strong>★★★.</strong> <strong>"It's a very common question for exam. So please don't skip this part"</strong> (29 Nov, 1:21:46).</p>
 <a id="symbols-8"></a><h3 id="symbols_8">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1191,7 +1221,7 @@ Check:  PD = [ 5   2 ]    (PD)P⁻¹ = [ 10/3+2/3   5/3−2/3 ] = [ 4  1 ] ✓
 <td>Only for symmetric positive definite A</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-8"></a><h3 id="in-simple-words_8">In simple words</h3>
 <p>Cholesky is a "square root" for a matrix. You find a lower-triangular L so that L times its transpose gives A back.</p>
 <p>You fill L <strong>one column at a time</strong>, top to bottom. Always take the <strong>positive</strong> square root.</p>
@@ -1243,7 +1273,7 @@ Check (row 2 · row 3):            2·2 + 3·2 + 0·5 = 10 = a32 ✓
 <h2 id="topic-10-svd-and-spectral-norm">Topic 10: SVD and spectral norm</h2>
 <p><strong>★★★, about 5–6 marks.</strong> <strong>"SVD is a common question exam. It has been asked many times… five or six mark… highly likely"</strong> (6 Dec, 1:03:28 to 1:05:00).</p>
 <a id="symbols-9"></a><h3 id="symbols_9">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1283,7 +1313,7 @@ Check (row 2 · row 3):            2·2 + 3·2 + 0·5 = 10 = a32 ✓
 <td>The largest singular value, σ₁</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-9"></a><h3 id="in-simple-words_9">In simple words</h3>
 <p>Every matrix, of any shape, can be split into three simple steps: a rotation (Vᵀ), a stretch along the axes (Σ), and another rotation (U).</p>
 <p>To find them, you only need eigenvalues and eigenvectors of AᵀA, which you already know how to do.</p>
@@ -1348,7 +1378,7 @@ Check (row 3, column 1 of UΣVᵀ):
 <h2 id="topic-11-taylor-polynomial-in-one-variable">Topic 11: Taylor polynomial in one variable</h2>
 <p><strong>★★★.</strong> <strong>"Question will be framed exactly how it is given in the previous slide"</strong> (13 Dec, 0:20:33).</p>
 <a id="symbols-10"></a><h3 id="symbols_10">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1383,7 +1413,7 @@ Check (row 3, column 1 of UΣVᵀ):
 <td>A Taylor polynomial with a = 0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-10"></a><h3 id="in-simple-words_10">In simple words</h3>
 <p>A Taylor polynomial copies a function near one point, using its value, slope, curve, and so on. The higher the degree, the better the copy.</p>
 <a id="how-the-professor-taught-it-8"></a><h3 id="how-the-professor-taught-it_8">How the professor taught it</h3>
@@ -1425,7 +1455,7 @@ Check at x = 1.1:  T2 = 1 + 0.4 + 0.06 = 1.46,  f(1.1) = 1.4641  (close ✓)
 <h2 id="topic-12-partial-derivatives-gradient-chain-rule">Topic 12: Partial derivatives, gradient, chain rule</h2>
 <p><strong>★★★.</strong> About 4 marks (Q6-type).</p>
 <a id="symbols-11"></a><h3 id="symbols_11">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1455,7 +1485,7 @@ Check at x = 1.1:  T2 = 1 + 0.4 + 0.06 = 1.46,  f(1.1) = 1.4641  (close ✓)
 <td>Table of all partial derivatives of a vector function: row i = gradient of output i</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-11"></a><h3 id="in-simple-words_11">In simple words</h3>
 <ul>
 <li>A <strong>partial derivative</strong> asks: if I change only x a tiny bit, how fast does f change?</li>
@@ -1529,7 +1559,7 @@ Answer:  df/dt = 2 sin t (cos t − 1)
 <p><strong>★★★, about 6 marks.</strong> It is the <strong>last topic</strong> in the mid-sem syllabus.</p>
 <p>He called the tree diagram <strong>"the most important topic that you learn today"</strong> (20 Dec, 2:06:11), and <strong>"The second most important thing that you learn today is 2D Taylor series"</strong> (20 Dec, 2:06:37).</p>
 <a id="symbols-12"></a><h3 id="symbols_12">Symbols</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1569,7 +1599,7 @@ Answer:  df/dt = 2 sin t (cos t − 1)
 <td>Goes up one way and down another, like a horse saddle</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="in-simple-words-12"></a><h3 id="in-simple-words_12">In simple words</h3>
 <p>A <strong>critical point</strong> is where the ground is flat. It could be the bottom of a bowl (<strong>minimum</strong>), the top of a hill (<strong>maximum</strong>), or a saddle.</p>
 <p>The <strong>Hessian</strong> tells you the shape of the ground there, and the number <strong>D</strong> decides which it is.</p>
@@ -1722,7 +1752,7 @@ CRITICAL POINTS (tree diagram)
 <hr />
 <h2 id="casio-fx-991es-plus-checks">Casio fx-991ES PLUS checks</h2>
 <p>Use these only to <strong>check</strong> a final number. The marks are for the working.</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>To check</th>
@@ -1751,7 +1781,7 @@ CRITICAL POINTS (tree diagram)
 <td><code>MODE</code> <code>8</code> (VECTOR) → <code>SHIFT</code> <code>5</code> → Dot; length: <code>SHIFT</code> <code>hyp</code> (Abs)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Skip these for the mid-sem</strong> (the professor said they are not in it): every proof he named, LU decomposition and elementary matrices, MATLAB commands, chain rules with 3 or more middle variables, and the definitions of inflection points.</p>
 <hr />
 <h2 id="part-2-past-papers-and-sample-questions-solved-for-full-marks">Part 2: Past papers and sample questions, solved for full marks</h2>
@@ -1775,7 +1805,7 @@ CRITICAL POINTS (tree diagram)
 <p>Every number was re-checked by computer. The comprehensive (EC3) papers come after the mid-sem cut-off, so they stay in the <span title="not included online">Study Guide</span>.</p>
 <p><strong>A note on past papers.</strong> The professor said previous papers "have no relevance as far as the course team is concerned" (20 Dec, 1:27:34). He said it about a 100-mark paper. These 30-mark papers are still the best practice for the format. But SVD, Cholesky and Gram–Schmidt can come even though these two papers didn't ask them, which is why the webinar problems are here too.</p>
 <h3 id="which-problem-practises-which-topic">Which problem practises which topic</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Topic</th>
@@ -1836,10 +1866,11 @@ CRITICAL POINTS (tree diagram)
 <td><a href="#set-1-q7-6-marks-a-15-b-25-c-2">Set 1 Q7</a>, <a href="#set-2-q7-6-marks-a-2-b-2-c-2">Set 2 Q7</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>How to practise:</strong> cover the solution and write your own answer on paper with a timer (about 3 minutes per mark). Then compare line by line.</p>
 <hr />
 <h2 id="mid-sem-ec2-set-1">Mid-sem EC2 Set 1</h2>
+<p><strong>Paper instructions (printed on page 1):</strong> Closed Book · Weightage 30% · Duration 90 minutes · 7 questions · Total Marks 30. "1. All questions are compulsory. 2. State your assumptions clearly wherever required. No doubts will be entertained in the examination hall. 3. All vectors are column vectors."</p>
 <h3 id="set-1-q1-4-marks-a-2-b-2">Set 1 Q1 [4 marks: (a) 2, (b) 2]</h3>
 <p><em>Source: <code>MFML/PastQuestionPapers(2025-2026 SEM 2) (1)/2025-2026_SEM_2_AIMLCZC416_MATHEMATICAL_FOUNDATIONS_FOR_MACHINE_LEARNING_EC2_REGULAR_SET-1_20-06-2026_AN.pdf</code>, page 1, Q1.</em> Topic: <a href="#topic-1-gaussian-elimination">Gaussian elimination</a>.</p>
 <blockquote>
@@ -2150,6 +2181,7 @@ T2 = −1 + 0·(x−1) + 0·(y−1) + ½[ 6(x−1)² + 2(−3)(x−1)(y−1) + 6
 <p><strong>Check:</strong> at (1.1, 1.1), T2 = −1 + 0.03 − 0.03 + 0.03 = −0.97, and f = 1.331 + 1.331 − 3.63 = −0.968 ✓ (close).</p>
 <hr />
 <h2 id="mid-sem-ec2-set-2">Mid-sem EC2 Set 2</h2>
+<p><strong>Paper instructions (printed on page 1):</strong> Closed Book · Weightage 30% · Duration 90 minutes · 7 questions · Total Marks 30. "1. All questions are compulsory. 2. State your assumptions clearly wherever required. No doubts will be entertained in the examination hall. 3. All vectors are column vectors."</p>
 <h3 id="set-2-q1-4-marks-a-2-b-2">Set 2 Q1 [4 marks: (a) 2, (b) 2]</h3>
 <p><em>Source: <code>MFML/PastQuestionPapers(2025-2026 SEM 2) (1)/2025-2026_SEM_2_AIMLCZC416_MATHEMATICAL_FOUNDATIONS_FOR_MACHINE_LEARNING_EC2_REGULAR_SET-2_20-06-2026_AN.pdf</code>, page 1, Q1.</em> Topic: <a href="#topic-1-gaussian-elimination">Gaussian elimination</a>.</p>
 <blockquote>
@@ -2925,7 +2957,8 @@ Multiply through by cⁿ:
 <h3 id="webinar-p3a-6-marks-a-1-b-1-c-2-d-1-e-1">Webinar P3A [6 marks: (a) 1, (b) 1, (c) 2, (d) 1, (e) 1]</h3>
 <p><em>Source: <code>MFML/Updated_Webinar_2.pdf</code>, pages 28–30 ("Problem 3").</em> Topic: <a href="#topic-8-trace-determinant-diagonalisation">Trace, det, diagonalisation</a>.</p>
 <blockquote>
-<p>(A) Given that the matrix A = [[1, 0, a], [0, 2, 0], [a, 0, b]], a, b ∈ ℝ has 2 and −1 as its eigenvalues with algebraic multiplicity of 2 and 1 respectively. Further, the eigenvector corresponding to eigenvalue −1 is e3 = (1, 0, −√2)ᵀ.<br />
+<p>Q Answer the following<br />
+(A) Given that the matrix A = [[1, 0, a], [0, 2, 0], [a, 0, b]], a, b ∈ ℝ has 2 and −1 as its eigenvalues with algebraic multiplicity of 2 and 1 respectively. Further, the eigenvector corresponding to eigenvalue −1 is e3 = (1, 0, −√2)ᵀ.<br />
 (a) Find the value of b (1 mark)<br />
 (b) Write all the eigenvalues and their geometric multiplicity (1 mark)<br />
 (c) By observation, and using the properties of a symmetric matrix, find the other two eigenvectors (e1 and e2) of A. (2 mark)<br />

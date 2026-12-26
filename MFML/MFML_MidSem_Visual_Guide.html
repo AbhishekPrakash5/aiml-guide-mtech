@@ -140,6 +140,36 @@ textarea{font:13.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;padding:8px 10px
 .presets button{font-size:12.5px;padding:3px 10px}
 .vec{font-family:ui-monospace,Menlo,monospace}
 </style>
+<style id="mobile-fix">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.6em 0; }
+.tw > table { margin: 0; }
+[class*=grid] > *, .cols > *, .two > *, .controls > * { min-width: 0; }
+pre { overflow-x: auto; max-width: 100%; }
+img, svg, canvas, video, iframe { max-width: 100%; height: auto; }
+a, code { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  [id] { scroll-margin-top: 56px; }
+  #top-bar { right: 8px !important; bottom: 10px !important; gap: 6px !important; }
+  #top-bar a { white-space: nowrap; padding: 6px 10px !important; font-size: 13px !important; }
+  main, article, .content, .wrap, .container { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 1.45rem !important; line-height: 1.25; }
+  h2 { font-size: 1.22rem !important; }
+  h3 { font-size: 1.08rem !important; }
+  table { font-size: 13.5px; }
+  th, td { padding: 5px 7px !important; }
+  td, th { min-width: 3.5em; }
+  blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; }
+  pre { font-size: 12.5px; }
+  details summary { padding: 6px 0; }
+  .grid, .cards { grid-template-columns: 1fr !important; }
+  .grid2, .grid3, .two, .cols { grid-template-columns: 1fr !important; }
+  .controls, .controls label, .controls > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .controls input, .controls select, .controls button, input[type=range], select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .card, .box, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+</style>
 </head>
 <body>
 <div id="tt"></div>
@@ -189,7 +219,7 @@ textarea{font:13.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;padding:8px 10px
 <section id="exam">
   <h2>Exam playbook <span class="tag">from the 2 past mid-sem papers</span></h2>
   <p class="lead">Both past mid-sem sets (Jun 2026) had the same 7-question layout: <b>30 marks, 90 minutes, closed book</b>. Full solutions are in <a href="#papers">Past papers (solved)</a>.</p>
-  <table>
+  <div class="tw"><table>
     <tr><th>Q</th><th>Question type</th><th class="num">Marks</th><th>Practise with</th></tr>
     <tr><td>1</td><td>Gaussian elimination, <b>unique</b> solution (state every row operation)</td><td class="num">4</td><td><a href="#m1">Row-reduction solver</a></td></tr>
     <tr><td>2</td><td>Gaussian elimination, <b>infinite</b> solutions: ranks, x = x<sub>p</sub> + t·d</td><td class="num">4</td><td><a href="#m1">Row-reduction solver</a></td></tr>
@@ -198,29 +228,29 @@ textarea{font:13.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;padding:8px 10px
     <tr><td>5</td><td>Inner product xᵀAy: angle and distance; or eigenvalues of a rotation (complex ±i)</td><td class="num">4</td><td><a href="#m3">M3</a> · <a href="#m4">Eigen solver</a></td></tr>
     <tr><td>6</td><td>Chain rule through intermediate variables; Jacobian of Ax and gradient of ½‖z‖²</td><td class="num">4</td><td><a href="#m6">M6</a></td></tr>
     <tr><td>7</td><td>Gradient, Hessian, critical points and classification, 2nd-order Taylor, linearisation</td><td class="num">6</td><td><a href="#m7">Hessian solver</a></td></tr>
-  </table>
+  </table></div>
   <div class="eli">The mid-sem is mostly <b>Gaussian elimination (8 marks), spaces and independence (4), eigen and inner products (8), and multivariable calculus (10)</b>. Neither set had SVD, Gram–Schmidt or Cholesky, <b>but the professor flagged SVD ("highly likely", 5–6 marks) and Cholesky ("very common") in class</b>, and Gram–Schmidt is in the lectures, so learn all three. The comprehensive (open book, 40 marks, 120 min) adds gradient descent, line search, PCA via Lagrange multipliers, hard-margin SVM via KKT, and kernel SVMs.</div>
   <h3>Plan for the last days (mid-sem Sat 26 Dec 2026, 1–3 pm)</h3>
   <p>Exams: <b>Sat 26</b> ISM 9–11 am, <b>MFML 1–3 pm</b>; <b>Sun 27</b> ML 9–11 am, DNN 1–3 pm. Wed 23 and Thu 24 go to ML/DNN and ISM. Combined timetable: <span title="not included online">MidSem_Master_Plan.md</span>.</p>
-  <table>
+  <div class="tw"><table>
     <tr><th>When</th><th>Focus</th><th>Do</th></tr>
     <tr><td><b>Fri 25 Dec</b> morning</td><td>Lectures 4–5: eigenvalues/eigenvectors, trace/det, <b>Cholesky</b>, diagonalisation, <b>SVD + spectral norm</b>; Gram–Schmidt if not done</td><td>10 min marking the ISM paper first. <a href="#eigsteps">Eigen step by step</a>, <a href="#m4">M4 Cholesky</a>, <a href="#m5">M5</a>. SVD is "highly likely", worth 5–6 marks</td></tr>
     <tr><td><b>Fri 25 Dec</b> afternoon</td><td>Lecture 6 + sessions 7–8: Taylor, partials, gradient, chain rule, Hessian, max/min (10 marks)</td><td><a href="#m6">M6</a>, then <a href="#maxmin">the max/min card</a>. The chain rule is the same skill as Wed's GD/backprop</td></tr>
     <tr><td><b>Fri 25 Dec</b> evening</td><td>Finish SVD if needed; the professor's <span title="not included online">homework list</span>; quick Gaussian elimination redo</td><td><b>Before bed:</b> <a href="#formulas">formula sheet</a> from memory. Timed past paper only if time remains</td></tr>
     <tr><td><b>Sat 26</b>, 11 am–1 pm</td><td>Break after ISM: revision only</td><td>Eat. Read the formula sheet once; one eigenvalue + one Hessian with a calculator check. Nothing new</td></tr>
-  </table>
+  </table></div>
   <p><b>Cut rule:</b> if Friday runs short, keep <b>eigen + trace/det, SVD, Cholesky and the Hessian tree diagram</b>, and cut the homework list to its ★★★ items.</p>
   <div class="warn"><b>What the professor said in class</b> (all 8 recordings, see <span title="not included online">MFML_Lecture_Analysis.md</span>): "the questions I give as homework, I have a tendency to ask in exam". Most likely: <b>Gaussian elimination</b> ("the most important topic"), <b>SVD</b> ("highly likely", 5–6 marks), <b>Cholesky</b> ("very common"), <b>trace = Σλ, det = Πλ</b>, <b>critical points by the D test</b> ("follow this and you get full marks"), Gram–Schmidt by elimination. Past papers "have no relevance" to the course team, so use them for timed practice only. <b>Safe to skip if short on time:</b> proofs, LU, group theory, and the 3-variable Hessian example.</div>
   <h3 id="casio">Casio fx-991ES PLUS checks</h3>
   <p>For the <b>Casio fx-991ES PLUS 2nd edition</b>. Same recipes as <span title="not included online">MidSem_Master_Plan.md §3.4</span>. <b>The exam marks your row operations and working; the calculator is only for checking the final number.</b> Limits: matrices up to 3×3, vectors up to 3-D, systems up to 3 unknowns.</p>
-  <table>
+  <div class="tw"><table>
     <tr><th>Check</th><th>Keys</th><th>Example</th></tr>
     <tr><td>Eigenvalues</td><td><code>MODE</code> <code>5</code> (EQN) → <code>3</code> quadratic or <code>4</code> cubic</td><td>[[4,1],[2,3]]: 1, −7, 10 → 5, 2. 3×3: expand by hand, e.g. 1, −6, 9, −4 → 4, 1, 1. Rotation-type: solve λ² + 1 = 0 by hand</td></tr>
     <tr><td>Linear system</td><td><code>MODE</code> <code>5</code> → <code>1</code> (2 unknowns) or <code>2</code> (3 unknowns)</td><td>Unique answers only; no unique answer confirms Q2-type systems</td></tr>
     <tr><td>det / inverse / transpose</td><td><code>MODE</code> <code>6</code> (MATRIX, up to 3×3) → <code>SHIFT</code> <code>4</code> → Det / Trn; inverse = MatA <code>x⁻¹</code></td><td>det(A − λI) = 0 for your λ; det of the Hessian; LLᵀ = A for Cholesky</td></tr>
     <tr><td>Partial derivative at a point</td><td><code>SHIFT</code> <code>∫</code> (d/dx), other variables frozen</td><td>∂/∂x of x²y at (1,2): d/dx(X²×2) at x = 1 → 4</td></tr>
     <tr><td>Dot product / length</td><td><code>MODE</code> <code>8</code> (VECTOR) → <code>SHIFT</code> <code>5</code> → Dot; length = <code>SHIFT</code> <code>hyp</code> (Abs)</td><td>cos θ = A·B / (|A||B|)</td></tr>
-  </table>
+  </table></div>
   <div class="exam">Write every row operation next to the matrix (e.g. <code>R3 ← R3 − 2R1</code>). Method marks are given for the operations even if you slip on arithmetic.</div>
 </section>
 
@@ -278,13 +308,13 @@ Permutation P: P⁻¹ = Pᵀ          Diagonal D: D⁻¹ = reciprocals of the di
   A <b>vector space</b> is (V, +) Abelian, plus scalar multiplication with distributivity, associativity λ(ψx) = (λψ)x, and 1·x = x. ℝⁿ and ℝ^{m×n} are both vector spaces.</p>
   <h3>Subspace test</h3>
   <div class="f">U is a subspace ⇔ U ≠ ∅ (it must contain 0), x + y ∈ U, and λx ∈ U</div>
-  <table>
+  <div class="tw"><table>
     <tr><th>Set in ℝ²</th><th>Subspace?</th><th>Why</th></tr>
     <tr><td>y-axis</td><td><span class="pill yes">yes</span></td><td>Closed under + and scaling</td></tr>
     <tr><td>line x = 1</td><td><span class="pill no">no</span></td><td>Doesn't contain 0; 2·(1, y) leaves the line</td></tr>
     <tr><td>square [−1, 1]²</td><td><span class="pill no">no</span></td><td>Scaling by 5 leaves the square</td></tr>
     <tr><td>null space {x : Ax = 0}</td><td><span class="pill yes">yes</span></td><td>A(x + y) = 0 and A(λx) = 0</td></tr>
-  </table>
+  </table></div>
   <h3>Linear independence</h3>
   <p>Σλᵢxᵢ = 0 forces every λᵢ = 0. Otherwise the vectors are dependent: one of them is a combination of the others, so it is redundant.
   A set containing 0 is always dependent. <b>More vectors than dimensions ⇒ dependent.</b></p>
@@ -428,13 +458,13 @@ spectral norm ‖A‖₂ = max ‖Ax‖/‖x‖ = σ₁        condition number 
     <li><b>L5 p18</b>: A = [[1,0,1],[−2,1,0]] → σ = √6, 1. V columns: (5,−2,1)/√30, (0,1,2)/√5, (−1,−2,1)/√6. U columns: (1,−2)/√5, (2,1)/√5.</li>
     <li><b>L5 p30</b>: [[1,2],[3,4]] → σ = 5.465, 0.366, so ‖A‖₂ = 5.465.</li>
   </ul>
-  <table>
+  <div class="tw"><table>
     <tr><th></th><th>EVD A = PDP⁻¹</th><th>SVD A = UΣVᵀ</th></tr>
     <tr><td>Exists for</td><td>Square, and only with n independent eigenvectors</td><td><b>Every</b> m×n matrix</td></tr>
     <tr><td>Basis matrices</td><td>P need not be orthogonal</td><td>U and V are orthonormal</td></tr>
     <tr><td>Relation between them</td><td>P and P⁻¹ are inverses</td><td>U and V unrelated; domain and codomain can differ in size</td></tr>
     <tr><td>Diagonal entries</td><td>Can be negative or complex</td><td>Real and ≥ 0</td></tr>
-  </table>
+  </table></div>
   <div class="widget">
     <div class="wt">Solver: SVD by hand (AᵀA route), with rank-k approximation</div>
     <div class="wd">Any matrix up to 5×5. Shows AᵀA, its eigenvalues, Σ, V, U = AV/σ (completed to an orthonormal basis), and checks the result.</div>
@@ -509,13 +539,13 @@ Critical point: ∇f = 0. H has all eigenvalues &gt; 0 ⇒ min; all &lt; 0 ⇒ m
   <h3 id="maxmin">Unconstrained max/min: the method card</h3>
   <div class="exam">This is where the mid-sem syllabus ends (Q7, 6 marks). <b>1.</b> ∇f = 0 → <b>2.</b> solve for <b>all</b> critical points (factor; x² = 4 gives ±2) → <b>3.</b> Hessian at each point → <b>4.</b> classify. 2 variables: D = f_xx f_yy − f_xy² (D &gt; 0, f_xx &gt; 0 min; D &gt; 0, f_xx &lt; 0 max; D &lt; 0 saddle; <b>D = 0 inconclusive</b>). Any n: eigenvalues of H all &gt; 0 min, all &lt; 0 max, mixed saddle, a zero → inconclusive. Write a table: point | H | D or λ's | type | f.</div>
   <p><b>Example 1 — several critical points:</b> f = x³ − 12x + y³ − 3y. ∇f = (3x² − 12, 3y² − 3) = 0 → x = ±2, y = ±1. H = [[6x, 0], [0, 6y]].</p>
-  <table>
+  <div class="tw"><table>
     <tr><th>Point</th><th>H</th><th class="num">D</th><th>Type</th><th class="num">f</th></tr>
     <tr><td>(2, 1)</td><td>[[12,0],[0,6]]</td><td class="num">72 (f_xx &gt; 0)</td><td>local min</td><td class="num">−18</td></tr>
     <tr><td>(−2, −1)</td><td>[[−12,0],[0,−6]]</td><td class="num">72 (f_xx &lt; 0)</td><td>local max</td><td class="num">18</td></tr>
     <tr><td>(2, −1)</td><td>[[12,0],[0,−6]]</td><td class="num">−72</td><td>saddle</td><td class="num">−14</td></tr>
     <tr><td>(−2, 1)</td><td>[[−12,0],[0,6]]</td><td class="num">−72</td><td>saddle</td><td class="num">14</td></tr>
-  </table>
+  </table></div>
   <p><b>Example 2 — three variables:</b> f = x² + y² + z² − xy − yz − 2x + 2z. ∇f = (2x − y − 2, −x + 2y − z, −y + 2z + 2) = 0. From the first, y = 2x − 2; from the third, z = x − 2; the second becomes 2x − 2 = 0 → <b>(1, 0, −1)</b>, f = −2. H = [[2,−1,0],[−1,2,−1],[0,−1,2]]: leading minors 2, 3, 4 all &gt; 0 → PD → <b>minimum</b> (global, since f is quadratic). Eigenvalues: λ³ − 6λ² + 10λ − 4 = (λ − 2)(λ² − 4λ + 2) → 2, 2 ± √2, all &gt; 0 ✓. Load the "Hessian, 3-var example" preset in the <a href="#m4">eigen solver</a> to check.</p>
   <p><b>Example 3 — D = 0:</b> x⁴ + y², −x⁴ + y² and x³ + y² all have H = [[0,0],[0,2]] at (0,0), so D = 0. They are a <b>min</b> (f ≥ 0), a <b>saddle</b> (−x⁴ &lt; 0 on the x-axis, y² &gt; 0 on the y-axis) and <b>neither</b> (x³ changes sign). Write "test inconclusive", then argue along the axes.</p>
   <div class="eli"><b>MFML → ML/DNN</b> (full table: <span title="not included online">MidSem_Master_Plan.md §2</span>). Gradient descent is <b>w ← w − η∇f</b>, a step downhill. <b>The chain rule is backprop.</b> Hessian PD ⇒ convex ⇒ one global minimum, which is why "MSE has one global minimum" for linear regression. <b>Saddle points</b> (gradient 0, mixed-sign Hessian eigenvalues, like (2, −1) above) are what slows training in deep nets.</div>
@@ -571,7 +601,7 @@ Critical point: ∇f = 0. H has all eigenvalues &gt; 0 ⇒ min; all &lt; 0 ⇒ m
 <ul><li>row 1 = (0, …, 0, p₇₉, 0, …, 0) = p₇₉·e₇₉ᵀ (only entry 79 is non-zero),</li><li>row 79 = (q₁, 0, …, 0) = q₁·e₁ᵀ (only entry 1 is non-zero),</li><li>every other row i is eᵢᵀ, as in the identity.</li></ul>
 <p><b>Fastest method: Gauss–Jordan on [A | I], which needs only 3 elementary operations.</b></p>
 <p>Only rows 1 and 79 differ from the identity, so only they need work:</p>
-<table><tr><th>Step</th><th>Operation</th><th>Row 1 of [A | I]</th><th>Row 79 of [A | I]</th></tr><tr><td>start</td><td>—</td><td>[ p₇₉·e₇₉ᵀ | e₁ᵀ ]</td><td>[ q₁·e₁ᵀ | e₇₉ᵀ ]</td></tr><tr><td>1</td><td>R1 ↔ R79</td><td>[ q₁·e₁ᵀ | e₇₉ᵀ ]</td><td>[ p₇₉·e₇₉ᵀ | e₁ᵀ ]</td></tr><tr><td>2</td><td>R1 ← R1 ÷ q₁ (allowed since q₁ ≠ 0)</td><td>[ e₁ᵀ | (1/q₁)·e₇₉ᵀ ]</td><td>unchanged</td></tr><tr><td>3</td><td>R79 ← R79 ÷ p₇₉ (allowed since p₇₉ ≠ 0)</td><td>unchanged</td><td>[ e₇₉ᵀ | (1/p₇₉)·e₁ᵀ ]</td></tr></table>
+<div class="tw"><table><tr><th>Step</th><th>Operation</th><th>Row 1 of [A | I]</th><th>Row 79 of [A | I]</th></tr><tr><td>start</td><td>—</td><td>[ p₇₉·e₇₉ᵀ | e₁ᵀ ]</td><td>[ q₁·e₁ᵀ | e₇₉ᵀ ]</td></tr><tr><td>1</td><td>R1 ↔ R79</td><td>[ q₁·e₁ᵀ | e₇₉ᵀ ]</td><td>[ p₇₉·e₇₉ᵀ | e₁ᵀ ]</td></tr><tr><td>2</td><td>R1 ← R1 ÷ q₁ (allowed since q₁ ≠ 0)</td><td>[ e₁ᵀ | (1/q₁)·e₇₉ᵀ ]</td><td>unchanged</td></tr><tr><td>3</td><td>R79 ← R79 ÷ p₇₉ (allowed since p₇₉ ≠ 0)</td><td>unchanged</td><td>[ e₇₉ᵀ | (1/p₇₉)·e₁ᵀ ]</td></tr></table></div>
 <p>The left block is now I₁₀₀, so the right block is A⁻¹:</p>
 <p><b>A⁻¹ = I₁₀₀ with row 1 replaced by (1/q₁)·e₇₉ᵀ and row 79 replaced by (1/p₇₉)·e₁ᵀ.</b></p>
 <p>In entries: (A⁻¹)₁,₇₉ = 1/q₁, (A⁻¹)₇₉,₁ = 1/p₇₉, (A⁻¹)ᵢᵢ = 1 for i ≠ 1, 79, and every other entry is 0.</p>
@@ -678,7 +708,7 @@ Step 4:  R5 ← R5 + ¼R4
 <!-- ============================ PAST PAPERS ============================ -->
 <section id="papers">
 <h2>Past papers · solved step by step <span class="tag">2025-26 Sem 2: EC2 mid-sem ×2, EC3 comprehensive ×2</span></h2>
-<p>Every answer below was checked with sympy. Each solution follows the same layout you should use in the exam: <b>what to do → the working → the answer</b>.</p><h3>General method cards (use these on any paper)</h3><table><tr><th>Question says</th><th>Steps</th></tr><tr><td>"Reduce [A | b] to REF, unique/infinite/none?"</td><td>1. Write [A | b]. 2. Use row 1 to clear column 1 below it (write each op, e.g. <code>R2 ← R2 − 2R1</code>). 3. Use row 2 to clear column 2 below it. 4. Read the last rows: <code>0 … 0 | c≠0</code> → none; pivots in every column → unique; otherwise free variables → infinite. 5. Back-substitute from the bottom.</td></tr><tr><td>"General solution = particular + direction"</td><td>1. REF. 2. Free variable = t. 3. Express pivot variables in t. 4. Split x into the part without t (x_p) and the coefficient of t (d). 5. Check A·x_p = b and A·d = 0.</td></tr><tr><td>"Linearly independent?"</td><td>Put the vectors as <b>columns</b>, row-reduce. Every column has a pivot → independent. A free column → dependent; read the relation from the RREF.</td></tr><tr><td>"x's are combinations of independent b's"</td><td>Write each xⱼ's coefficient vector λⱼ as a column. x's independent ⇔ λ's independent ⇔ rank = number of x's.</td></tr><tr><td>"Is W a subspace?"</td><td>Show three things: 0 ∈ W; u, v ∈ W ⇒ u + v ∈ W; u ∈ W ⇒ cu ∈ W. For a span: write u = a·u1 + b·u2 and show the sum/scalar multiple is again of that form.</td></tr><tr><td>"Eigenvalues and eigenspace basis"</td><td>1. det(A − λI) = 0 (triangular → diagonal entries). 2. For each λ, row-reduce A − λI and solve (A − λI)x = 0. 3. The free variables give the basis vectors. 4. AM = root count, GM = number of basis vectors.</td></tr><tr><td>"Angle/distance in ⟨x, y⟩ = xᵀAy"</td><td>Compute three numbers: ⟨x1,x2⟩, ⟨x1,x1⟩, ⟨x2,x2⟩. cos θ = ⟨x1,x2⟩/√(⟨x1,x1⟩⟨x2,x2⟩). Distance = √⟨x1 − x2, x1 − x2⟩.</td></tr><tr><td>"Chain rule through intermediate variables"</td><td>1. Outer partials ∂f/∂a, ∂f/∂b. 2. Inner partials ∂a/∂xᵢ, ∂b/∂xᵢ. 3. ∂f/∂xᵢ = (∂f/∂a)(∂a/∂xᵢ) + (∂f/∂b)(∂b/∂xᵢ). 4. Substitute a, b back and evaluate.</td></tr><tr><td>"Critical points, classify, Taylor"</td><td>1. ∇f = 0, solve. 2. H = [[f_xx, f_xy], [f_xy, f_yy]]. 3. At each point D = f_xx f_yy − f_xy²: D &lt; 0 saddle; D &gt; 0 and f_xx &gt; 0 min; D &gt; 0 and f_xx &lt; 0 max. 4. Taylor at p: f(p) + ∇f(p)·(Δx, Δy) + ½[f_xx Δx² + 2f_xy ΔxΔy + f_yy Δy²], with Δx = x − p₁, Δy = y − p₂.</td></tr></table><h3>Mid-sem EC2 Set 1 (20 Jun 2026, closed book, 30 marks)</h3><details><summary><b>Q1 (4 M). A = [[1,2,−1],[2,5,−1],[−1,1,3]], b = (4, 9, 3).</b></summary><p><button class="mini" data-rr="1 2 -1 | 4;2 5 -1 | 9;-1 1 3 | 3" data-mode="solve">Open in solver</button></p><div class="f">[ 1  2 −1 | 4 ]
+<p>Every answer below was checked with sympy. Each solution follows the same layout you should use in the exam: <b>what to do → the working → the answer</b>.</p><h3>General method cards (use these on any paper)</h3><div class="tw"><table><tr><th>Question says</th><th>Steps</th></tr><tr><td>"Reduce [A | b] to REF, unique/infinite/none?"</td><td>1. Write [A | b]. 2. Use row 1 to clear column 1 below it (write each op, e.g. <code>R2 ← R2 − 2R1</code>). 3. Use row 2 to clear column 2 below it. 4. Read the last rows: <code>0 … 0 | c≠0</code> → none; pivots in every column → unique; otherwise free variables → infinite. 5. Back-substitute from the bottom.</td></tr><tr><td>"General solution = particular + direction"</td><td>1. REF. 2. Free variable = t. 3. Express pivot variables in t. 4. Split x into the part without t (x_p) and the coefficient of t (d). 5. Check A·x_p = b and A·d = 0.</td></tr><tr><td>"Linearly independent?"</td><td>Put the vectors as <b>columns</b>, row-reduce. Every column has a pivot → independent. A free column → dependent; read the relation from the RREF.</td></tr><tr><td>"x's are combinations of independent b's"</td><td>Write each xⱼ's coefficient vector λⱼ as a column. x's independent ⇔ λ's independent ⇔ rank = number of x's.</td></tr><tr><td>"Is W a subspace?"</td><td>Show three things: 0 ∈ W; u, v ∈ W ⇒ u + v ∈ W; u ∈ W ⇒ cu ∈ W. For a span: write u = a·u1 + b·u2 and show the sum/scalar multiple is again of that form.</td></tr><tr><td>"Eigenvalues and eigenspace basis"</td><td>1. det(A − λI) = 0 (triangular → diagonal entries). 2. For each λ, row-reduce A − λI and solve (A − λI)x = 0. 3. The free variables give the basis vectors. 4. AM = root count, GM = number of basis vectors.</td></tr><tr><td>"Angle/distance in ⟨x, y⟩ = xᵀAy"</td><td>Compute three numbers: ⟨x1,x2⟩, ⟨x1,x1⟩, ⟨x2,x2⟩. cos θ = ⟨x1,x2⟩/√(⟨x1,x1⟩⟨x2,x2⟩). Distance = √⟨x1 − x2, x1 − x2⟩.</td></tr><tr><td>"Chain rule through intermediate variables"</td><td>1. Outer partials ∂f/∂a, ∂f/∂b. 2. Inner partials ∂a/∂xᵢ, ∂b/∂xᵢ. 3. ∂f/∂xᵢ = (∂f/∂a)(∂a/∂xᵢ) + (∂f/∂b)(∂b/∂xᵢ). 4. Substitute a, b back and evaluate.</td></tr><tr><td>"Critical points, classify, Taylor"</td><td>1. ∇f = 0, solve. 2. H = [[f_xx, f_xy], [f_xy, f_yy]]. 3. At each point D = f_xx f_yy − f_xy²: D &lt; 0 saddle; D &gt; 0 and f_xx &gt; 0 min; D &gt; 0 and f_xx &lt; 0 max. 4. Taylor at p: f(p) + ∇f(p)·(Δx, Δy) + ½[f_xx Δx² + 2f_xy ΔxΔy + f_yy Δy²], with Δx = x − p₁, Δy = y − p₂.</td></tr></table></div><h3>Mid-sem EC2 Set 1 (20 Jun 2026, closed book, 30 marks)</h3><details><summary><b>Q1 (4 M). A = [[1,2,−1],[2,5,−1],[−1,1,3]], b = (4, 9, 3).</b></summary><p><button class="mini" data-rr="1 2 -1 | 4;2 5 -1 | 9;-1 1 3 | 3" data-mode="solve">Open in solver</button></p><div class="f">[ 1  2 −1 | 4 ]
 [ 2  5 −1 | 9 ]      R2 ← R2 − 2R1      [ 1  2 −1 | 4 ]
 [−1  1  3 | 3 ]      R3 ← R3 + R1   →  [ 0  1  1 | 1 ]
                                          [ 0  3  2 | 7 ]
@@ -719,7 +749,7 @@ At (1, 2): a = 3, b = 2  ⇒  ∂f/∂x1 = 2·3·2 + 2 = 14,  ∂f/∂x2 = 2·3 
 <p><b>∇f(1,2) = [14, 7]</b> (a row vector in the T1 convention).</p></details>
 <details><summary><b>Q7 (6 M). f = x³ + y³ − 3xy.</b></summary><p>(a) <b>∇f = [3x² − 3y, 3y² − 3x]</b>, <b>H = [[6x, −3], [−3, 6y]]</b>.</p>
 <p>(b) ∇f = 0 ⇒ y = x² and x = y² ⇒ x = x⁴ ⇒ x(x³ − 1) = 0 ⇒ x = 0 or 1 (real) ⇒ points <b>(0,0)</b> and <b>(1,1)</b>.</p>
-<table><tr><th>Point</th><th>H</th><th>D = f_xx f_yy − f_xy²</th><th>f_xx</th><th>Type</th></tr><tr><td>(0,0)</td><td>[[0,−3],[−3,0]]</td><td>0 − 9 = −9 &lt; 0</td><td>0</td><td><b>saddle</b></td></tr><tr><td>(1,1)</td><td>[[6,−3],[−3,6]]</td><td>36 − 9 = 27 &gt; 0</td><td>6 &gt; 0</td><td><b>local min</b>, f = −1</td></tr></table>
+<div class="tw"><table><tr><th>Point</th><th>H</th><th>D = f_xx f_yy − f_xy²</th><th>f_xx</th><th>Type</th></tr><tr><td>(0,0)</td><td>[[0,−3],[−3,0]]</td><td>0 − 9 = −9 &lt; 0</td><td>0</td><td><b>saddle</b></td></tr><tr><td>(1,1)</td><td>[[6,−3],[−3,6]]</td><td>36 − 9 = 27 &gt; 0</td><td>6 &gt; 0</td><td><b>local min</b>, f = −1</td></tr></table></div>
 <p>(c) At (1,1): f = −1, ∇f = (0,0), H = [[6,−3],[−3,6]]. With Δx = x − 1, Δy = y − 1:</p>
 <p><b>T₂(x, y) = −1 + ½[6Δx² − 6ΔxΔy + 6Δy²] = −1 + 3(x−1)² − 3(x−1)(y−1) + 3(y−1)²</b>.</p>
 <p>The linear term vanishes because (1,1) is a critical point.</p></details>
@@ -810,13 +840,13 @@ R1 ← R1 + R2:                                 RREF = [1 0 1] [0 1 3] [0 0 0] [
 <div class="f">f_x = 3x² + 12x − 12y + 9 = 0      f_y = 6y − 12x = 0 ⇒ y = 2x
 substitute: 3x² + 12x − 24x + 9 = 3x² − 12x + 9 = 3(x − 1)(x − 3) = 0 ⇒ x = 1, 3
 H = [[6x + 12, −12], [−12, 6]]</div>
-<table><tr><th>Point</th><th>H</th><th>D</th><th>Type</th></tr><tr><td>(1, 2)</td><td>[[18, −12], [−12, 6]]</td><td>108 − 144 = −36 &lt; 0</td><td><b>saddle</b>, f = 4</td></tr><tr><td>(3, 6)</td><td>[[30, −12], [−12, 6]]</td><td>180 − 144 = 36 &gt; 0, f_xx = 30 &gt; 0</td><td><b>local min</b>, f = 0</td></tr></table></details>
+<div class="tw"><table><tr><th>Point</th><th>H</th><th>D</th><th>Type</th></tr><tr><td>(1, 2)</td><td>[[18, −12], [−12, 6]]</td><td>108 − 144 = −36 &lt; 0</td><td><b>saddle</b>, f = 4</td></tr><tr><td>(3, 6)</td><td>[[30, −12], [−12, 6]]</td><td>180 − 144 = 36 &gt; 0, f_xx = 30 &gt; 0</td><td><b>local min</b>, f = 0</td></tr></table></div></details>
 <details><summary><b>Q3 (5 M). f = x² + 4, x = 3, exact line search.</b></summary><p>(a) f′(x) = 2x ⇒ <b>f′(3) = 6</b>. Descent direction d = −6.</p>
 <p>(b) x(α) = 3 − 6α ⇒ <b>h(α) = f(3 − 6α) = (3 − 6α)² + 4 = 36α² − 36α + 13</b>.</p>
 <p>(c) h′(α) = 72α − 36 = 0 ⇒ <b>α* = ½</b> (h″ = 72 &gt; 0, so it is a minimum). The new point is x = 0, f = 4: the exact minimum in one step.</p></details>
 <details><summary><b>Q4 (6 M). f = x² + e⁻ˣ, x0 = 1, α = 0.2.</b></summary><p>(a) <b>f′ = 2x − e⁻ˣ, f″ = 2 + e⁻ˣ &gt; 0</b> for every x ⇒ f is (strictly) convex on [−2, 2] (in fact on all of ℝ).</p>
 <p>(b) x_{k+1} = x_k − 0.2(2x_k − e^{−x_k}):</p>
-<table><tr><th>k</th><th>x_k</th><th>f′(x_{k−1}) used</th><th>f(x_k)</th></tr><tr><td>0</td><td>1</td><td>—</td><td>1.3679</td></tr><tr><td>1</td><td><b>0.6736</b></td><td>1.6321</td><td><b>0.9636</b></td></tr><tr><td>2</td><td><b>0.5061</b></td><td>0.8372</td><td><b>0.8590</b></td></tr><tr><td>3</td><td><b>0.4242</b></td><td>0.4093</td><td><b>0.8342</b></td></tr><tr><td>4</td><td><b>0.3854</b></td><td>0.1942</td><td><b>0.8287</b></td></tr></table>
+<div class="tw"><table><tr><th>k</th><th>x_k</th><th>f′(x_{k−1}) used</th><th>f(x_k)</th></tr><tr><td>0</td><td>1</td><td>—</td><td>1.3679</td></tr><tr><td>1</td><td><b>0.6736</b></td><td>1.6321</td><td><b>0.9636</b></td></tr><tr><td>2</td><td><b>0.5061</b></td><td>0.8372</td><td><b>0.8590</b></td></tr><tr><td>3</td><td><b>0.4242</b></td><td>0.4093</td><td><b>0.8342</b></td></tr><tr><td>4</td><td><b>0.3854</b></td><td>0.1942</td><td><b>0.8287</b></td></tr></table></div>
 <p>f decreases every step, converging to the minimiser x* ≈ 0.3517 (where 2x = e⁻ˣ), f* ≈ 0.8272.</p></details>
 <details><summary><b>Q5 (6 M). PCA on (1,2), (2,1), (3,4), (4,3).</b></summary><p>(a) <b>Mean x̄ = (2.5, 2.5)</b>.</p>
 <p>(b) <b>Centred data</b> X_c = [(−1.5, −0.5), (−0.5, −1.5), (0.5, 1.5), (1.5, 0.5)].</p>
@@ -904,7 +934,7 @@ convex ⇔ H ⪰ 0</div>
 <section id="errors">
   <h2>Mistakes in the slides: don't copy these</h2>
   <p class="lead">Each was checked against the rendered slide image, not just the extracted text.</p>
-  <table>
+  <div class="tw"><table>
     <tr><th>Deck</th><th>Slide says</th><th>Correct</th></tr>
     <tr><td>Lecture 6 p9 (Taylor of x⁴ at 1)</td><td>1 + 4(x−1) + 12(x−1)² + 24(x−1)³ + 24(x−1)⁴</td><td>Divide by k!: <b>1 + 4(x−1) + 6(x−1)² + 4(x−1)³ + (x−1)⁴</b></td></tr>
     <tr><td>Webinar 2, Problem 3B(b)</td><td>e22 = 1/√2</td><td><b>−1/√2</b> (U must be orthogonal; the slide's own U shows −1/√2)</td></tr>
@@ -917,7 +947,7 @@ convex ⇔ H ⪰ 0</div>
     <tr><td>Lecture 1 p40</td><td>"Adding a row to another row"</td><td>Adding a <b>multiple</b> of a row</td></tr>
     <tr><td>Lecture 2 p41</td><td>Example cut off with no answer</td><td>x3 = −x1 + 2x2, so the basis is <b>{x1, x2, x4}</b></td></tr>
     <tr><td>Reading list (xlsx)</td><td>Thomas 14.7 exercises shown as "1931-01-03"</td><td>Excel mangled the exercise numbers; check the original. The sheet is also last year's schedule (2025 dates).</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- ============================ QUIZ ============================ -->
@@ -974,10 +1004,10 @@ function parseMat(txt){
 const clone=M=>M.map(r=>r.slice());
 
 function matHTML(M,o){o=o||{};const piv=o.piv||{};
-  let h='<table class="mat">';
+  let h='<div class="tw"><table class="mat">';
   M.forEach((r,i)=>{const z=r.every(x=>(x instanceof Fr?x.isZero():Math.abs(x)<1e-12));const bad=o.bad&&o.bad.includes(i);
     h+=`<tr class="${bad?'bad':z?'zero':''}">`+r.map((x,j)=>`<td class="${(o.bar>0&&j===o.bar)?'bar ':''}${piv[i]===j?'piv':''}">${o.fmt?o.fmt(x):(x instanceof Fr?x.toString():nfmt(x))}</td>`).join('')+'</tr>';});
-  return h+'</table>';}
+  return h+'</table></div>';}
 function nfmt(x,d){d=d===undefined?4:d;if(Math.abs(x)<1e-10)return '0';const r=+x.toFixed(d);return String(r);}
 function vecHTML(v){return '<span class="vec">('+v.map(x=>x instanceof Fr?x.toString():nfmt(x)).join(', ')+')</span>';}
 function sqrtNice(fr){ /* show √(fraction) nicely */
@@ -1210,13 +1240,13 @@ function runEG(){
     const groups=[];rs.forEach(z=>{const g=groups.find(g=>Math.hypot(g.z[0]-z[0],g.z[1]-z[1])<1e-5*(1+Math.abs(z[0])));if(g){g.am++;g.z=[(g.z[0]*(g.am-1)+z[0])/g.am,(g.z[1]*(g.am-1)+z[1])/g.am];}else groups.push({z,am:1});});
     groups.sort((a,b)=>b.z[0]-a.z[0]||b.z[1]-a.z[1]);
     let totalGM=0,allReal=true;
-    h+='<table><tr><th>λ</th><th class="num">AM</th><th class="num">GM</th><th>Eigenvectors (basis of E<sub>λ</sub>)</th></tr>';
+    h+='<div class="tw"><table><tr><th>λ</th><th class="num">AM</th><th class="num">GM</th><th>Eigenvectors (basis of E<sub>λ</sub>)</th></tr>';
     groups.forEach(g=>{const [re,im]=g.z;if(im!==0){allReal=false;h+=`<tr><td>${nfmt(re)} ${im>0?'+':'−'} ${nfmt(Math.abs(im))}i</td><td class="num">${g.am}</td><td class="num">–</td><td>complex, so no real eigenvector</td></tr>`;return;}
       const rg=ratGuess(re);let vecs,lamS;
       if(rg&&charPoly(A).reduce((s,x,k)=>s.add(x.mul(powF(rg,k))),F0).isZero()){const B=A.map((r,i)=>r.map((x,j)=>i===j?x.sub(rg):x));const R=rref(B,n,true);vecs=nullBasis(R.M,R.pivots,n).basis.map(vecHTML);lamS=rg.toString();}
       if(!vecs||(sym&&vecs.length<g.am)){ /* symmetric ⇒ GM = AM; numeric path handles near-repeated roots */const B=toNum(A).map((r,i)=>r.map((x,j)=>i===j?x-re:x));const sc=Math.max(1,...B.flat().map(Math.abs));vecs=numNull(B,1e-6*sc).map(v=>{const L=nrm(v);return niceVec(nfix(v.map(x=>x/L)));});lamS=niceNum(re);}
       totalGM+=vecs.length;h+=`<tr><td>${lamS}</td><td class="num">${g.am}</td><td class="num">${vecs.length}</td><td>${vecs.join(', ')}</td></tr>`;});
-    h+='</table>';
+    h+='</table></div>';
     const diag=allReal&&totalGM===n;
     h+=`<p>${diag?'<span class="pill yes">diagonalisable</span> There are n independent eigenvectors, so A = PDP⁻¹ with D = diag(λ).':'<span class="pill no">not diagonalisable over ℝ</span> '+(allReal?'GM &lt; AM for some λ: there are too few eigenvectors.':'Some eigenvalues are complex.')}</p>`;
     if(sym){const J=jacobi(toNum(A));h+=`<p><b>Symmetric ⇒ spectral theorem:</b> A = QΛQᵀ with orthonormal Q (columns = unit eigenvectors) and Λ = diag(${J.vals.map(niceNum).join(', ')})</p>${matHTML(T(J.vecs.map(nfix)),{fmt:x=>nfmt(x)})}`;
@@ -1279,10 +1309,10 @@ $('svGo').onclick=runSV;
 
 /* ================= power method ================= */
 $('pmGo').onclick=()=>{const out=$('pmOut');try{const A=toNum(parseMat($('pmIn').value).M);const n=A.length;if(A[0].length!==n)throw new Error('square matrix needed');
-  let x=Array(n).fill(1);let h='<table><tr><th>k</th><th>x_k (normalised)</th><th class="num">Rayleigh xᵀAx / xᵀx</th></tr>';const K=Math.min(40,Math.max(1,+$('pmK').value||8));
+  let x=Array(n).fill(1);let h='<div class="tw"><table><tr><th>k</th><th>x_k (normalised)</th><th class="num">Rayleigh xᵀAx / xᵀx</th></tr>';const K=Math.min(40,Math.max(1,+$('pmK').value||8));
   for(let k=1;k<=K;k++){const y=A.map(r=>r.reduce((s,a,j)=>s+a*x[j],0));const L=nrm(y);if(L<1e-14)throw new Error('Ax = 0: the start vector is in the null space');x=y.map(v=>v/L);
     const Ax=A.map(r=>r.reduce((s,a,j)=>s+a*x[j],0));const rq=x.reduce((s,v,i)=>s+v*Ax[i],0);h+=`<tr><td>${k}</td><td>${vecHTML(x)}</td><td class="num">${nfmt(rq,6)}</td></tr>`;}
-  h+='</table>';const sym=A.every((r,i)=>r.every((v,j)=>Math.abs(v-A[j][i])<1e-12));if(sym){const J=jacobi(A);h+=`<p class="steps">True eigenvalues: ${J.vals.map(v=>nfmt(v,6)).join(', ')} → convergence ratio |λ₂/λ₁| = ${nfmt(Math.abs(J.vals[1]/J.vals[0]),3)}</p>`;}
+  h+='</table></div>';const sym=A.every((r,i)=>r.every((v,j)=>Math.abs(v-A[j][i])<1e-12));if(sym){const J=jacobi(A);h+=`<p class="steps">True eigenvalues: ${J.vals.map(v=>nfmt(v,6)).join(', ')} → convergence ratio |λ₂/λ₁| = ${nfmt(Math.abs(J.vals[1]/J.vals[0]),3)}</p>`;}
   out.innerHTML=h;}catch(e){out.innerHTML=`<p class="warn">${esc(e.message)}</p>`;}};
 
 /* ================= inner product widget ================= */

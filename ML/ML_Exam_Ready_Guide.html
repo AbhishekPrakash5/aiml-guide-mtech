@@ -32,7 +32,37 @@ li{margin:4px 0} main a{color:#0969da}
 #top-bar a{background:#0969da;color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 @media (max-width:1000px){main{margin-left:auto} #nav{transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 8px rgba(0,0,0,.15)} body.navopen #nav{transform:none} #navbtn{display:block} main{padding-top:52px}}
 @media print{#top-bar,#nav,#navbtn{display:none} main{margin-left:auto} h4{break-after:avoid}}
-</style></head><body><a id="page-top"></a>
+</style><style id="mobile-fix">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.6em 0; }
+.tw > table { margin: 0; }
+[class*=grid] > *, .cols > *, .two > *, .controls > * { min-width: 0; }
+pre { overflow-x: auto; max-width: 100%; }
+img, svg, canvas, video, iframe { max-width: 100%; height: auto; }
+a, code { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  [id] { scroll-margin-top: 56px; }
+  #top-bar { right: 8px !important; bottom: 10px !important; gap: 6px !important; }
+  #top-bar a { white-space: nowrap; padding: 6px 10px !important; font-size: 13px !important; }
+  main, article, .content, .wrap, .container { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 1.45rem !important; line-height: 1.25; }
+  h2 { font-size: 1.22rem !important; }
+  h3 { font-size: 1.08rem !important; }
+  table { font-size: 13.5px; }
+  th, td { padding: 5px 7px !important; }
+  td, th { min-width: 3.5em; }
+  blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; }
+  pre { font-size: 12.5px; }
+  details summary { padding: 6px 0; }
+  .grid, .cards { grid-template-columns: 1fr !important; }
+  .grid2, .grid3, .two, .cols { grid-template-columns: 1fr !important; }
+  .controls, .controls label, .controls > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .controls input, .controls select, .controls button, input[type=range], select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .card, .box, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+</style>
+</head><body><a id="page-top"></a>
 <button id="navbtn" aria-label="Show navigation">☰</button>
 <nav id="nav"><a class="ttl" href="#page-top">ML Mid-Sem: Exam-Ready Guide</a>
 <input id="navq" type="search" placeholder="Filter sections… (e.g. ROC, PY1-Q3)">
@@ -52,6 +82,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p><strong>Links not jumping?</strong> The Claude app's file viewer can't jump within a page. Open <strong><a href="ML_Exam_Ready_Guide.html">ML_Exam_Ready_Guide.html</a></strong> in your browser (double-click it in Finder) instead. It's the same guide, and every link works there.</p>
 <p><strong>Night before the exam?</strong> Use the 2-page <strong><a href="ML_Formula_Sheet.html">ML_Formula_Sheet.html</a></strong>: every formula, the calculator keys and the traps on one sheet, with a Print / save as PDF button.</p>
+<p><strong>Revising by topic?</strong> <strong><a href="ML_Important_Questions.html">ML_Important_Questions.html</a></strong> lists 1–3 likely questions per topic (past papers, sample papers, slide exercises and her class problems), each with a hidden answer and a link to the full solution here.</p>
 </blockquote>
 <hr />
 <h2 id="contents">Contents</h2>
@@ -77,7 +108,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li><strong>Use log base 2 everywhere</strong>, even for the logistic-regression loss. (Session 8 [1:59:45])</li>
 </ul>
 <h3 id="what-is-given-and-what-you-must-remember">What is given and what you must remember</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Given in the paper</th>
@@ -106,7 +137,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>All evaluation metrics</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="reading-a-log₂-on-your-calculator"></a><h3 id="reading-a-log2-on-your-calculator">Reading a log₂ on your calculator</h3>
 <p>You have the <strong>Casio fx-991ES PLUS 2nd edition</strong>.</p>
 <ul>
@@ -135,7 +166,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>Ridge/Lasso, odds ratio, scaling and all of decision trees have <strong>no DNN version</strong>; learn those from this guide only.</li>
 </ul>
 <h3 id="symbols-you-will-see-in-every-topic">Symbols you will see in every topic</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -217,12 +248,12 @@ li{margin:4px 0} main a{color:#0969da}
 <td>← or "w_new = w_old − …"</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <p><a id="sec-1"></a></p>
 <a id="1-m1--what-machine-learning-is"></a><h2 id="1-m1-what-machine-learning-is">1. M1 · What machine learning is</h2>
 <h3 id="symbols-and-names">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol / term</th>
@@ -263,7 +294,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>number of links in the email</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <h3 id="the-idea-in-simple-english">The idea in simple English</h3>
 <p>A program <strong>learns</strong> when its performance P on a task T gets better with experience E. This is Tom Mitchell's definition.</p>
@@ -312,7 +343,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p><a id="sec-2"></a></p>
 <a id="2-m2--data-and-preprocessing"></a><h2 id="2-m2-data-and-preprocessing">2. M2 · Data and preprocessing</h2>
 <a id="symbols-and-names-1"></a><h3 id="symbols-and-names_1">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -365,7 +396,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>7</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <a id="the-idea-in-simple-english-1"></a><h3 id="the-idea-in-simple-english_1">The idea in simple English</h3>
 <p>Real data is messy. Before training we fix three things:</p>
@@ -455,7 +486,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p><a id="sec-3"></a></p>
 <a id="3-m3--linear-regression"></a><h2 id="3-m3-linear-regression">3. M3 · Linear regression</h2>
 <a id="symbols-and-names-2"></a><h3 id="symbols-and-names_2">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -526,7 +557,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>0.964</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <a id="the-idea-in-simple-english-2"></a><h3 id="the-idea-in-simple-english_2">The idea in simple English</h3>
 <p>We draw the <strong>best straight line</strong> through the points. "Best" means the total squared error is as small as possible.</p>
@@ -573,7 +604,7 @@ li{margin:4px 0} main a{color:#0969da}
 </blockquote>
 <p>where X = data matrix with a first column of 1s, Xᵀ = X transposed (rows become columns), ( )⁻¹ = matrix inverse (given in the exam).</p>
 <p><strong>Error metrics:</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Metric</th>
@@ -603,18 +634,54 @@ li{margin:4px 0} main a{color:#0969da}
 <td>1 = perfect, 0 = no better than the mean, <strong>can be negative</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>where SSE = Σ(y − ŷ)² (error left over) and SST = Σ(y − ȳ)² (total spread around the mean ȳ, "y-bar").</p>
 <p><em>(DNN: the same four metrics, DNN 3.8. DNN writes R² = 1 − SS_res / SS_tot, where SS_res = SSE and SS_tot = SST. Note: the metric MSE has no ½; only the training cost J has the ½, in both courses.)</em></p>
 <hr />
 <p><a id="pq-1"></a></p>
 <h3 id="exam-style-worked-answer-1-one-gd-iteration-practice-paper-q1">Exam-style worked answer 1: one GD iteration (practice paper Q1)</h3>
 <p><em>Source: <code>ML/ML_Practice_Questions.pdf</code>, page 1, Q1. Marks in the paper: [4 marks: (a) 2, (b) 1, (c) 1].</em></p>
-<p><strong>Question (3 marks):</strong> Data (x, y) = (1, 3), (2, 5), (3, 6). Model ŷ = w₀ + w₁x, start w₀ = 1, w₁ = 0.5, α = 0.1, batch GD. (a) One iteration without regularisation. (b) New w₁ with Ridge and with Lasso, λ = 1, intercept not regularised.</p>
+<p><strong>Question, exactly as in the paper (Q1. Linear regression with regularization [4]):</strong></p>
+<blockquote>
+<p>A café models the number of coffees brewed per hour (y, in tens) from the number of staff on shift (x).</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Hour</th>
+<th>Staff on shift (x)</th>
+<th>Coffees brewed (y)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>3</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>The model is ŷ = w0 + w1x with initial weights w0 = 1 and w1 = 0.5. Use learning rate α = 0.1 and batch gradient descent.<br />
+(a) Perform one iteration of gradient descent without regularization and find the new w0 and w1. [2]<br />
+(b) Starting again from the same initial weights, find the new w1 after one iteration of (i) Ridge and (ii) Lasso regression with λ = 1. The intercept is not regularized. [1]<br />
+(c) Which of the two methods can set a weight exactly to zero? Why is this useful when the café adds ten more features, most of which have little effect on y? [1]</p>
+</blockquote>
+<p>Part (c) is answered in <a href="#pq-1c">8.0 Practice Q1(c)</a>. The "Hour" column is only a row label; it is not a feature.</p>
 <p><strong>Given:</strong> N = 3, w₀ = 1, w₁ = 0.5, α = 0.1, λ = 1.</p>
 <p><strong>Formula:</strong> wⱼ := wⱼ − (α / N) Σ (ŷ − y) xⱼ, with x₀ = 1.</p>
 <p><strong>Step 1: predictions and errors</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>x</th>
@@ -654,7 +721,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>−18.0</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Step 2: update</strong></p>
 <ul>
 <li>α / N = 0.1 / 3 = 0.0333</li>
@@ -676,36 +743,56 @@ li{margin:4px 0} main a{color:#0969da}
 <p><a id="rrchd"></a></p>
 <a id="exam-style-worked-answer-rrchd-two-features-her-class-problem-"></a><h3 id="exam-style-worked-answer-rrchd-two-features-her-class-problem">Exam-style worked answer: RRCHD, two features (her class problem ★★★)</h3>
 <p>This is the problem she worked in Session 4 [1:24:59–1:35:21], right after saying "You need to remember this formula" (Session 4 [0:58:10]). It is from the CS-3/4 slides, around slides 52–58.</p>
-<p><strong>Question (4 marks):</strong> RRCHD (a heart-risk score) is believed to depend linearly on BMI and diastolic pressure (DP) only. Assume the intercept is 5 and both slopes are −0.03. Fit a linear regression and show <strong>only the first iteration</strong> of batch gradient descent with learning rate 0.02. Comment on the result.</p>
-<table>
+<p><strong>Question (4 marks), exactly as on the slide (CS-3/4 deck, slide 53):</strong></p>
+<blockquote>
+<p>Fit a linear regression. Show only the first iteration of Gradient descent algorithm using learning rate of <strong>0.02</strong> for the following data, if the Relative Risk of Coronary Heart Disease is believed to be only linearly dependent on BMI as well as Diastolic Pressure. Assume the intercept of the regression model as <strong>5</strong> and the slope of independent variables as <strong>−0.03 (negative)</strong>.</p>
+</blockquote>
+<div class="tw"><table>
 <thead>
 <tr>
-<th>BMI (x₁)</th>
-<th>DP (x₂)</th>
-<th>RRCHD (y)</th>
+<th>Patient</th>
+<th>Systolic Pressure (mm Hg)</th>
+<th>Diastolic Pressure (mm Hg)</th>
+<th>BMI</th>
+<th>Waist Circumference Threshold (cm)</th>
+<th>RR-CHD (Relative Risk of Coronary Heart Disease)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>35</td>
+<td>1</td>
+<td>140</td>
 <td>80</td>
+<td>35</td>
+<td>100</td>
 <td>1.81</td>
 </tr>
 <tr>
+<td>2</td>
+<td>120</td>
+<td>80</td>
 <td>25</td>
 <td>80</td>
 <td>1.22</td>
 </tr>
 <tr>
-<td>30</td>
+<td>3</td>
+<td>130</td>
 <td>100</td>
+<td>30</td>
+<td>60</td>
 <td>1.71</td>
 </tr>
 </tbody>
-</table>
-<blockquote>
-<p>The slide table also has systolic pressure and waist circumference. These are <strong>distractors</strong>: the question says "only BMI and DP", so ignore them. She warned that some columns are there to test whether you read the question.</p>
-</blockquote>
+</table></div>
+<p><strong>Step 0: pick the columns the question names.</strong> It says RR-CHD depends "only" on <strong>BMI</strong> and <strong>Diastolic Pressure</strong>. So:</p>
+<ul>
+<li>x₁ = BMI = 35, 25, 30</li>
+<li>x₂ = Diastolic Pressure = 80, 80, 100</li>
+<li>y = RR-CHD = 1.81, 1.22, 1.71</li>
+<li><strong>Systolic Pressure, Waist Circumference and Patient are not used.</strong> They are distractors: she warned that some columns are there to test whether you read the question. Write one line saying so in the exam.</li>
+<li>Watch the order: on the slide, Diastolic comes <strong>before</strong> BMI. Don't swap the values when you copy them.</li>
+</ul>
 <p><strong>Given:</strong> N = 3, θ₀ = 5, θ₁ = θ₂ = −0.03, α = 0.02, x₀ = 1 for every row.</p>
 <p><strong>Formula:</strong></p>
 <blockquote>
@@ -714,7 +801,7 @@ li{margin:4px 0} main a{color:#0969da}
 </blockquote>
 <p>where x₁ = BMI, x₂ = DP, and h(xᵢ) − yᵢ = the error for row i.</p>
 <p><strong>Step 1: predictions and errors</strong> (h = 5 − 0.03x₁ − 0.03x₂)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Row</th>
@@ -759,7 +846,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>−31.40</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Step 2: the step size</strong></p>
 <ul>
 <li>α / N = 0.02 / 3 = <strong>0.006667</strong></li>
@@ -792,7 +879,7 @@ li{margin:4px 0} main a{color:#0969da}
 <a id="exam-style-worked-answer-2-error-metrics-and-r²"></a><h3 id="exam-style-worked-answer-2-error-metrics-and-r2">Exam-style worked answer 2: error metrics and R²</h3>
 <p><strong>Question (2 marks):</strong> A fitted line ŷ = 0.667 + 1.5x is used on (1, 2), (2, 4), (3, 5). Find MAE, RMSE and R².</p>
 <p><strong>Working:</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>x</th>
@@ -842,7 +929,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>SST = 4.667</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>ȳ = (2 + 4 + 5) / 3 = 3.667</li>
 <li>MAE = (0.167 + 0.333 + 0.167) / 3 = <strong>0.222</strong></li>
@@ -863,7 +950,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p><strong>Check:</strong> every point fits exactly (x = 3 gives 4). She said the derivation and long closed-form sums won't be asked; know the formula and why GD is used instead (it doesn't scale to many features, and XᵀX may have no inverse).</p>
 <hr />
 <h3 id="bias-variance-and-overfitting-no-maths-but-very-important">Bias, variance and overfitting (no maths, but "very important")</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Term</th>
@@ -886,7 +973,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>high</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>She called this "A very important topic" (Session 5 [0:17:40]) and asked "how to handle overfitting? This is very important" (Session 5 [0:39:58]).</p>
 <p><strong>The 4 fixes for overfitting:</strong></p>
 <ol>
@@ -903,7 +990,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p><a id="sec-4"></a></p>
 <a id="4-m4--logistic-regression-and-evaluation"></a><h2 id="4-m4-logistic-regression-and-evaluation">4. M4 · Logistic regression and evaluation</h2>
 <a id="symbols-and-names-3"></a><h3 id="symbols-and-names_3">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -980,7 +1067,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>0.8125</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <a id="the-idea-in-simple-english-3"></a><h3 id="the-idea-in-simple-english_3">The idea in simple English</h3>
 <p>Logistic regression is for <strong>yes/no</strong> answers. It first computes z, just like linear regression. Then it pushes z through the <strong>sigmoid</strong>, an S-shaped curve that always gives a number between 0 and 1.</p>
@@ -1022,7 +1109,7 @@ li{margin:4px 0} main a{color:#0969da}
 <em>(DNN: one example: w ← w − η (ŷ − y) x; a batch of B: g = (1/B) Σ (ŷ − y) x, then w ← w − η g. Identical, with h = ŷ. DNN 4.5, 4.7)</em></p>
 </blockquote>
 <p><strong>Metrics:</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Metric</th>
@@ -1062,17 +1149,47 @@ li{margin:4px 0} main a{color:#0969da}
 <td>Of the real negatives, how many did we clear? (= 1 − FPR)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>(DNN: accuracy, precision, recall and F1 are identical, DNN 4.9–4.10. FPR and specificity are ML only.)</em></p>
 <hr />
 <p><a id="pq-2"></a></p>
 <h3 id="exam-style-worked-answer-1-logistic-regression-practice-paper-q2">Exam-style worked answer 1: logistic regression (practice paper Q2)</h3>
 <p><em>Source: <code>ML/ML_Practice_Questions.pdf</code>, page 1, Q2. Marks in the paper: [5 marks: (a) 1, (b) 1, (c) 2, (d) 1].</em></p>
-<p><strong>Question (5 marks):</strong> z = −3 + 0.5x₁ + 0.4x₂ (x₁ = dust index, x₂ = days since rain; y = 1 means "needs cleaning").
-(a) P(y = 1) for x₁ = 4, x₂ = 3; class at threshold 0.5.
-(b) For panels P1 (2, 1, y = 0) and P2 (6, 4, y = 1), find h(x) and the average cross-entropy loss.
-(c) One batch GD step with α = 0.5.
-(d) Interpret 0.4.</p>
+<p><strong>Question, exactly as in the paper (Q2. Logistic regression [5]):</strong></p>
+<blockquote>
+<p>A solar farm uses logistic regression to decide whether a panel needs cleaning (y = 1) or not (y = 0). The features are the dust index x1 and the number of days since the last rain x2. The current model is<br />
+z = −3 + 0.5x1 + 0.4x2<br />
+(a) Find the probability that a panel with x1 = 4 and x2 = 3 needs cleaning, and give the predicted class. Use a threshold of 0.5. [1]<br />
+(b) Two training panels are given below. Find h(x) for each and the average cross entropy loss. [1]</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>x1</th>
+<th>x2</th>
+<th>y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>6</td>
+<td>4</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>(c) Using only these two panels, perform one iteration of batch gradient descent with α = 0.5 and find the new θ0, θ1 and θ2. [2]<br />
+(d) Interpret the coefficient 0.4 of x2 in terms of odds. Why is the squared error cost not used to train logistic regression? [1]</p>
+</blockquote>
 <p><strong>(a)</strong></p>
 <ul>
 <li>z = −3 + 0.5(4) + 0.4(3) = −3 + 2 + 1.2 = <strong>0.2</strong></li>
@@ -1092,7 +1209,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>The practice PDF uses ln and gets 0.184. Your professor said log₂ for this course, so write "using log base 2" and give <strong>0.265</strong>.</p>
 </blockquote>
 <p><strong>(c)</strong> Given α = 0.5, N = 2, so α / N = 0.25.</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Panel</th>
@@ -1133,7 +1250,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>−0.504</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>θ₀ = −3 − 0.25 × 0 = <strong>−3</strong></li>
 <li>θ₁ = 0.5 − 0.25 × (−0.672) = 0.5 + 0.168 = <strong>0.668</strong></li>
@@ -1152,8 +1269,11 @@ li{margin:4px 0} main a{color:#0969da}
 <p><a id="pq-5"></a></p>
 <h3 id="exam-style-worked-answer-2-confusion-matrix-both-ways-practice-paper-q5">Exam-style worked answer 2: confusion matrix "both ways" (practice paper Q5)</h3>
 <p><em>Source: <code>ML/ML_Practice_Questions.pdf</code>, page 3, Q5. Marks in the paper: [5 marks: (a) 1.5, (b) 2, (c) 1.5].</em></p>
-<p><strong>Question (5 marks):</strong> Fragile (F) is positive.</p>
-<table>
+<p><strong>Question, exactly as in the paper (Q5. Confusion matrix [5]):</strong></p>
+<blockquote>
+<p>A warehouse robot classifies each parcel as Fragile (F) or Not fragile (N). Fragile is the positive class. The actual and predicted labels for twelve parcels are given below.</p>
+</blockquote>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Parcel</th>
@@ -1203,7 +1323,12 @@ li{margin:4px 0} main a{color:#0969da}
 <td>N</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<blockquote>
+<p>(a) Find TP, FN, FP and TN and write the confusion matrix. [1.5]<br />
+(b) Find the accuracy, precision, recall and F1 score for the Fragile class. [2]<br />
+(c) A fragile parcel handled as not fragile may break. Which metric should the warehouse focus on, and why? If the robot lowers its decision threshold, what happens to this metric and to precision? [1.5]</p>
+</blockquote>
 <p><strong>Step 1: count each cell</strong> (write the parcel numbers; it shows your working)</p>
 <ul>
 <li>TP (actual F, predicted F): 1, 4, 7, 10 → <strong>4</strong></li>
@@ -1212,7 +1337,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>TN (actual N, predicted N): 3, 6, 8, 11, 12 → <strong>5</strong></li>
 </ul>
 <p><strong>Step 2: draw the matrix</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th></th>
@@ -1232,7 +1357,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>TN = 5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Step 3: metrics</strong></p>
 <ul>
 <li>Accuracy = (4 + 5) / 12 = <strong>0.75</strong></li>
@@ -1253,8 +1378,11 @@ li{margin:4px 0} main a{color:#0969da}
 <p><a id="pq-4"></a></p>
 <h3 id="exam-style-worked-answer-3-roc-and-auc-practice-paper-q4">Exam-style worked answer 3: ROC and AUC (practice paper Q4)</h3>
 <p><em>Source: <code>ML/ML_Practice_Questions.pdf</code>, page 2, Q4. Marks in the paper: [4 marks: (a) 1.5, (b) 1, (c) 1.5].</em></p>
-<p><strong>Question (4 marks):</strong> Scores for 8 bottles (higher = more likely defective, +):</p>
-<table>
+<p><strong>Question, exactly as in the paper (Q4. ROC curve [4]):</strong></p>
+<blockquote>
+<p>A bottling plant uses a classifier to flag defective bottles. The classifier gives a score for each of eight test bottles. A higher score means the bottle is more likely to be defective (+).</p>
+</blockquote>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Bottle</th>
@@ -1292,10 +1420,15 @@ li{margin:4px 0} main a{color:#0969da}
 <td>−</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<blockquote>
+<p>(a) Using each score as a threshold (predict + when score ≥ threshold), find TP, FP, TPR and FPR. Plot the ROC curve. [1.5]<br />
+(b) Find the area under the ROC curve. [1]<br />
+(c) The plant cannot allow any defective bottle to pass. Which threshold should it use and what false positive rate does it accept? What would an AUC of 0.5 mean for this classifier? [1.5]</p>
+</blockquote>
 <p><strong>Method in plain words:</strong> use each score as the threshold, one at a time. Everything with score ≥ threshold is predicted +. Count TP and FP each time.</p>
 <p><strong>Given:</strong> 4 positives and 4 negatives, so TPR = TP / 4 and FPR = FP / 4.</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Threshold ≥</th>
@@ -1363,7 +1496,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>1.00</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Plot:</strong> FPR on the x-axis, TPR on the y-axis. Start at (0, 0), join the points, end at (1, 1). A "+" moves the curve <strong>up</strong>; a "−" moves it <strong>right</strong>.</p>
 <p><strong>AUC:</strong> add the rectangles under each flat step.</p>
 <ul>
@@ -1378,7 +1511,7 @@ li{margin:4px 0} main a{color:#0969da}
 </blockquote>
 <hr />
 <h3 id="multi-class-in-one-table">Multi-class in one table</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Method</th>
@@ -1398,12 +1531,12 @@ li{margin:4px 0} main a{color:#0969da}
 <td>6</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <p><a id="sec-5"></a></p>
 <a id="5-m5--decision-trees"></a><h2 id="5-m5-decision-trees">5. M5 · Decision trees</h2>
 <a id="symbols-and-names-4"></a><h3 id="symbols-and-names_4">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1468,7 +1601,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>0.5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <a id="the-idea-in-simple-english-4"></a><h3 id="the-idea-in-simple-english_4">The idea in simple English</h3>
 <p>A decision tree asks one question at a time ("Outlook = Sunny?"). Each answer sends a row down a branch until it reaches a <strong>leaf</strong> that gives the class.</p>
@@ -1553,57 +1686,76 @@ li{margin:4px 0} main a{color:#0969da}
 <p><a id="pq-3"></a></p>
 <h3 id="exam-style-worked-answer-2-gini-with-a-continuous-attribute-practice-paper-q3">Exam-style worked answer 2: Gini with a continuous attribute (practice paper Q3)</h3>
 <p><em>Source: <code>ML/ML_Practice_Questions.pdf</code>, page 2, Q3. Marks in the paper: [6 marks: (a) 1, (b) 2.5, (c) 2, (d) 0.5].</em></p>
-<p><strong>Question (6 marks):</strong></p>
-<table>
+<p><strong>Question, exactly as in the paper (Q3. Decision tree using Gini index [6]):</strong></p>
+<blockquote>
+<p>A gym wants to predict whether a member renews the membership. Plan is a discrete attribute and Visits per month is continuous.</p>
+</blockquote>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Member</th>
-<th>M1</th>
-<th>M2</th>
-<th>M3</th>
-<th>M4</th>
-<th>M5</th>
-<th>M6</th>
-<th>M7</th>
-<th>M8</th>
+<th>Plan</th>
+<th>Visits per month</th>
+<th>Renews</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Plan</td>
+<td>M1</td>
 <td>Basic</td>
-<td>Basic</td>
-<td>Premium</td>
-<td>Premium</td>
-<td>Premium</td>
-<td>Basic</td>
-<td>Premium</td>
-<td>Basic</td>
-</tr>
-<tr>
-<td>Visits</td>
 <td>2</td>
-<td>5</td>
-<td>12</td>
-<td>14</td>
-<td>10</td>
-<td>9</td>
-<td>8</td>
-<td>6</td>
+<td>No</td>
 </tr>
 <tr>
-<td>Renews</td>
+<td>M2</td>
+<td>Basic</td>
+<td>5</td>
 <td>No</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Premium</td>
+<td>12</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Premium</td>
+<td>14</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>Premium</td>
+<td>10</td>
 <td>No</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Basic</td>
+<td>9</td>
 <td>Yes</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>Premium</td>
+<td>8</td>
 <td>Yes</td>
-<td>No</td>
-<td>Yes</td>
-<td>Yes</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>Basic</td>
+<td>6</td>
 <td>No</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<blockquote>
+<p>(a) Find the Gini index of the root node and the weighted Gini index of the split on Plan. [1]<br />
+(b) Sort the records by Visits and list the candidate thresholds where the class changes. Find the weighted Gini index of each binary split and select the best threshold. [2.5]<br />
+(c) Choose the root attribute. Split the impure child once more using Plan, draw the tree and predict the class for a Basic member with 11 visits per month. Use majority vote for any leaf that is still impure. [2]<br />
+(d) Why is it enough to check only the midpoints where the class label changes, and not every midpoint? [0.5]</p>
+</blockquote>
 <p><strong>(a) Root and Plan</strong></p>
 <ul>
 <li>Root: 4 Yes, 4 No → Gini = 1 − 0.5² − 0.5² = <strong>0.5</strong></li>
@@ -1614,7 +1766,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p><strong>(b) Visits (continuous)</strong></p>
 <p>Sort by Visits: 2 No, 5 No, 6 No, <strong>|</strong> 8 Yes, 9 Yes, <strong>|</strong> 10 No, <strong>|</strong> 12 Yes, 14 Yes.</p>
 <p>The class changes between 6–8, 9–10 and 10–12, so the midpoints are <strong>7, 9.5 and 11</strong>.</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Split</th>
@@ -1643,7 +1795,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>0.333</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Best threshold: Visits ≤ 7</strong> (lowest, 0.200).</p>
 <p><strong>(c) Tree</strong></p>
 <ul>
@@ -1705,7 +1857,7 @@ li{margin:4px 0} main a{color:#0969da}
 <h2 id="6-one-page-formula-list">6. One-page formula list</h2>
 <p><em>A printable 2-page version with calculator keys and traps: <a href="ML_Formula_Sheet.html">ML_Formula_Sheet.html</a>.</em></p>
 <p>The last column shows how the DNN course writes the same formula (— = not in DNN).</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Topic</th>
@@ -1815,7 +1967,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <p><a id="sec-7"></a></p>
 <h2 id="7-exam-morning-checklist">7. Exam-morning checklist</h2>
@@ -1845,7 +1997,7 @@ li{margin:4px 0} main a{color:#0969da}
 </ul>
 <p>The professor said "previous year's question paper is a type of pattern that you will get" (Session 7 [2:07:06]). Set 1 and Set 2 have the same 5 question types with different numbers, so learn the method once.</p>
 <p><strong>Quick map:</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Problem</th>
@@ -2006,7 +2158,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>30</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>Log base:</strong> the past papers write "log" in the cross-entropy formula without a base. Your professor said log₂ for everything (Session 8 [1:59:45]), so the answers below use log₂ and show the ln value in a note.</p>
 </blockquote>
@@ -2014,7 +2166,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p><a id="pq-index"></a></p>
 <h3 id="80-ml_practice_questionspdf-where-each-question-is-solved">8.0 ML_Practice_Questions.pdf: where each question is solved</h3>
 <p>These are solved in full inside the topic sections, so the method sits next to the theory. Click to jump.</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -2055,7 +2207,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>TP 4, FN 1, FP 2, TN 5; F1 0.727</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="pq-1c"></a></p>
 <a id="practice-q1c--which-method-can-set-a-weight-to-exactly-zero-1-mark"></a><h4 id="practice-q1c-which-method-can-set-a-weight-to-exactly-zero-1-mark">Practice Q1(c) · Which method can set a weight to exactly zero? [1 mark]</h4>
 <ul>
@@ -2067,8 +2219,8 @@ li{margin:4px 0} main a{color:#0969da}
 <p><a id="dt-1"></a></p>
 <a id="dt-1--full-id3-tree-with-information-gain-playtennis"></a><h4 id="dt-1-full-id3-tree-with-information-gain-playtennis">DT-1 · Full ID3 tree with information gain (PlayTennis)</h4>
 <p><em>Source: <code>ML/Decision_Tree_Worked_Problems.pdf</code>, pages 1–2, Problem 1.</em></p>
-<p><strong>Question:</strong> Build the decision tree for PlayTennis (14 days: Outlook, Temperature, Humidity, Wind) using information gain.</p>
-<table>
+<p><strong>Question, exactly as in the worksheet:</strong> Construct the decision tree for PlayTennis using information gain.</p>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Day</th>
@@ -2193,7 +2345,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>No</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Formulas</strong> (write these first; they earn marks):</p>
 <blockquote>
 <p>Entropy(S) = − Σ pᵢ log₂ pᵢ<br />
@@ -2204,7 +2356,7 @@ Gain(S, A) = Entropy(S) − Σᵥ (|Sᵥ| / |S|) × Entropy(Sᵥ)</p>
 <li>Entropy(S) = −(9/14) log₂(9/14) − (5/14) log₂(5/14) = <strong>0.940</strong></li>
 </ul>
 <p>Now compute the gain of <strong>every</strong> attribute (the professor wants all of them, "even if you get 0"):</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Attribute</th>
@@ -2244,7 +2396,7 @@ Gain(S, A) = Entropy(S) − Σᵥ (|Sᵥ| / |S|) × Entropy(Sᵥ)</p>
 <td>0.029</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li><strong>Outlook has the highest gain → root = Outlook.</strong></li>
 <li>Overcast [4, 0] is pure → leaf <strong>Yes</strong>.</li>
@@ -2253,7 +2405,7 @@ Gain(S, A) = Entropy(S) − Σᵥ (|Sᵥ| / |S|) × Entropy(Sᵥ)</p>
 <p>The worksheet writes 0.246 and 0.151 because it rounds earlier. Either is accepted if your working is shown.</p>
 </blockquote>
 <p><strong>Step 2: Outlook = Sunny.</strong> Use <strong>only</strong> the 5 Sunny rows: D1, D2, D8, D9, D11 = [2 Yes, 3 No], entropy 0.971.</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Attribute</th>
@@ -2282,12 +2434,12 @@ Gain(S, A) = Entropy(S) − Σᵥ (|Sᵥ| / |S|) × Entropy(Sᵥ)</p>
 <td>0.020</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li><strong>Split Sunny on Humidity:</strong> High → <strong>No</strong> (D1, D2, D8), Normal → <strong>Yes</strong> (D9, D11).</li>
 </ul>
 <p><strong>Step 3: Outlook = Rain.</strong> Use only D4, D5, D6, D10, D14 = [3 Yes, 2 No], entropy 0.971.</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Attribute</th>
@@ -2316,7 +2468,7 @@ Gain(S, A) = Entropy(S) − Σᵥ (|Sᵥ| / |S|) × Entropy(Sᵥ)</p>
 <td>0.020</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li><strong>Split Rain on Wind:</strong> Weak → <strong>Yes</strong> (D4, D5, D10), Strong → <strong>No</strong> (D6, D14).</li>
 </ul>
@@ -2336,8 +2488,8 @@ Gain(S, A) = Entropy(S) − Σᵥ (|Sᵥ| / |S|) × Entropy(Sᵥ)</p>
 <p><a id="dt-2"></a></p>
 <a id="dt-2--gini-index-with-binary-splits"></a><h4 id="dt-2-gini-index-with-binary-splits">DT-2 · Gini index with binary splits</h4>
 <p><em>Source: <code>ML/Decision_Tree_Worked_Problems.pdf</code>, pages 3–4, Problem 2.</em></p>
-<p><strong>Question:</strong> Build the tree for "Defaulted?" using Gini, with Home Owner and Marital Status.</p>
-<table>
+<p><strong>Question, exactly as in the worksheet:</strong> Construct the decision tree for Defaulted using the Gini index. Use the discrete attributes Home Owner and Marital Status.</p>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>ID</th>
@@ -2394,7 +2546,7 @@ Gain(S, A) = Entropy(S) − Σᵥ (|Sᵥ| / |S|) × Entropy(Sᵥ)</p>
 <td>Yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Formulas:</strong></p>
 <blockquote>
 <p>Gini(node) = 1 − Σ pᵢ²<br />
@@ -2405,7 +2557,7 @@ Weighted Gini = Σⱼ (N(vⱼ) / N) × Gini(vⱼ)  ·  Gain = Gini(parent) − w
 <ul>
 <li>Gini(parent) = 1 − (3/10)² − (7/10)² = 1 − 0.09 − 0.49 = <strong>0.420</strong></li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Split</th>
@@ -2440,14 +2592,14 @@ Weighted Gini = Σⱼ (N(vⱼ) / N) × Gini(vⱼ)  ·  Gain = Gini(parent) − w
 <td><strong>0.343</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>Home Owner and {Single, Divorced}/{Married} <strong>tie at 0.343</strong> (gain 0.077).</li>
 <li><strong>Tie-break (state it):</strong> take Home Owner, as the worksheet does, because it is a natural yes/no attribute.</li>
 <li>Home Owner = Yes [0, 3] is pure → leaf <strong>No</strong>.</li>
 </ul>
 <p><strong>Step 2: Home Owner = No.</strong> Rows 2, 3, 5, 6, 8, 9, 10 = [3 Yes, 4 No], Gini 0.490.</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Split</th>
@@ -2476,7 +2628,7 @@ Weighted Gini = Σⱼ (N(vⱼ) / N) × Gini(vⱼ)  ·  Gain = Gini(parent) − w
 <td>(5/7)(0.480) + (2/7)(0) = <strong>0.343</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li><strong>Split on {Single, Divorced} vs {Married}.</strong></li>
 <li>Married [0, 2] → <strong>No</strong>.</li>
@@ -2498,8 +2650,141 @@ Weighted Gini = Σⱼ (N(vⱼ) / N) × Gini(vⱼ)  ·  Gain = Gini(parent) − w
 <p><a id="dt-3"></a></p>
 <a id="dt-3--gain-ratio-vs-a-customer-id-attribute"></a><h4 id="dt-3-gain-ratio-vs-a-customer-id-attribute">DT-3 · Gain ratio vs a "Customer ID" attribute</h4>
 <p><em>Source: <code>ML/Decision_Tree_Worked_Problems.pdf</code>, page 5, Problem 3.</em></p>
-<p><strong>Question:</strong> 20 customers, 10 in class C0 and 10 in C1. Choose the best attribute among Gender, Car Type and Customer ID using gain ratio.</p>
-<table>
+<p><strong>Question, exactly as in the worksheet:</strong> Select the best attribute among Gender, Car Type and Customer ID using gain ratio.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Customer ID</th>
+<th>Gender</th>
+<th>Car Type</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>M</td>
+<td>Family</td>
+<td>C0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>M</td>
+<td>Sports</td>
+<td>C0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>M</td>
+<td>Sports</td>
+<td>C0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>M</td>
+<td>Sports</td>
+<td>C0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>M</td>
+<td>Sports</td>
+<td>C0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>M</td>
+<td>Sports</td>
+<td>C0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>F</td>
+<td>Sports</td>
+<td>C0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>F</td>
+<td>Sports</td>
+<td>C0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>F</td>
+<td>Sports</td>
+<td>C0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>F</td>
+<td>Luxury</td>
+<td>C0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>M</td>
+<td>Family</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>12</td>
+<td>M</td>
+<td>Family</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>13</td>
+<td>M</td>
+<td>Family</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>14</td>
+<td>M</td>
+<td>Luxury</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>15</td>
+<td>F</td>
+<td>Luxury</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>16</td>
+<td>F</td>
+<td>Luxury</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>17</td>
+<td>F</td>
+<td>Luxury</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>18</td>
+<td>F</td>
+<td>Luxury</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>19</td>
+<td>F</td>
+<td>Luxury</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>20</td>
+<td>F</td>
+<td>Luxury</td>
+<td>C1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 0: count each branch from the table</strong> (this counting is part of the answer):</p>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Attribute</th>
@@ -2520,7 +2805,7 @@ Weighted Gini = Σⱼ (N(vⱼ) / N) × Gini(vⱼ)  ·  Gain = Gini(parent) − w
 <td>20 branches, one row each</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Formulas:</strong></p>
 <blockquote>
 <p>SplitInfo(A) = − Σᵢ (|Sᵢ| / |S|) log₂(|Sᵢ| / |S|)<br />
@@ -2623,7 +2908,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <blockquote>
 <p>A bank wants to build a Decision Tree classifier to predict whether a loan application should be approved based on the following dataset.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Applicant ID</th>
@@ -2716,7 +3001,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <td>No</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>(a) Calculate the entropy of the target attribute Loan Approved. [2 Marks]<br />
 (b) Compute the entropy and Information Gain obtained by splitting on the attribute Existing Loan. [2 Marks]<br />
@@ -2776,7 +3061,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <li><strong>Gain(Employment Type) = 1.0 − 0.636 = 0.364</strong></li>
 </ul>
 <p><em>Existing Loan:</em> <strong>Gain = 1.0</strong> (from part b)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Attribute</th>
@@ -2801,7 +3086,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <td><strong>1.000</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li><strong>Root = Existing Loan</strong> (highest gain).</li>
 <li>Both branches are pure, so both become leaves and the tree stops.</li>
@@ -2835,7 +3120,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <blockquote>
 <p>A binary classification model is trained to predict whether a loan applicant will default (1) or not default (0), based on two features - Credit Score and Debt-to-Income Ratio. The raw training data is given below.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Sample</th>
@@ -2870,7 +3155,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>Initial weights: w0 = 0.0, w1 = 0.5, w2 = -0.5. Learning rate η = 0.5.<br />
 (a) Apply Min-Max normalization to the Credit Score column using the formula: x' = (x - x_min) / (x_max - x_min)<br />
@@ -2967,7 +3252,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <li>S3: 0.3894 − 1 = −0.6106</li>
 <li>S4: 0.5866 − 0 = 0.5866</li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Sample</th>
@@ -3008,7 +3293,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <td><strong>−0.6107</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>Gradients:</em></p>
 <ul>
 <li><strong>dL/dw₀ = −0.0487 / 4 = −0.0122</strong></li>
@@ -3042,7 +3327,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <blockquote>
 <p>A bank has deployed a binary classifier to detect fraudulent transactions. The positive class (y = 1) represents fraud and the negative class (y = 0) represents a legitimate transaction. The classifier is evaluated on a test set of 10,000 transactions, of which only 100 are actual fraud cases - making this a highly imbalanced dataset. Two versions of the classifier are evaluated. Their confusion matrices are given below.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Model A</th>
@@ -3062,8 +3347,8 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <td>9810 (TN)</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Model B</th>
@@ -3083,7 +3368,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <td>9400 (TN)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>(a) For Model A, compute the following. Show all working.<br />
 (i) Accuracy and Error Rate [0.5 Mark]<br />
@@ -3154,7 +3439,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <blockquote>
 <p>An email service provider is building a binary classifier to detect spam (y = 1) versus legitimate email (y = 0). Available features include word frequencies, sender domain reputation, email length, punctuation counts, and interaction terms between these features. Two models are trained and evaluated on a 70/30 train-test split.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Model</th>
@@ -3177,7 +3462,7 @@ Based only on coefficient magnitudes, which feature appears to have the stronges
 <td>67%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>The team also plots learning curves (training and cross-validation accuracy vs. training set size):<br />
 Model A: both curves converge and plateau at around 61%.<br />
@@ -3220,7 +3505,7 @@ Model B: training accuracy stays near 99%; cross-validation accuracy rises slowl
 <blockquote>
 <p>A hospital has deployed a binary classifier to identify patients at high risk of readmission within 30 days. The positive class (y = 1) represents high-risk and the negative class (y = 0) represents low-risk. The classifier is evaluated on a test set of 8,000 patients, of which only 160 are actual high-risk cases — making this a highly imbalanced dataset. Two versions of the classifier are evaluated. Their confusion matrices are given below.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Model A</th>
@@ -3240,8 +3525,8 @@ Model B: training accuracy stays near 99%; cross-validation accuracy rises slowl
 <td>7720 (TN)</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Model B</th>
@@ -3261,7 +3546,7 @@ Model B: training accuracy stays near 99%; cross-validation accuracy rises slowl
 <td>7200 (TN)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>(a) For Model A, compute the following. Show all working.<br />
 (i) Accuracy and Error Rate [0.5 Mark]<br />
@@ -3331,7 +3616,7 @@ Model B: training accuracy stays near 99%; cross-validation accuracy rises slowl
 <blockquote>
 <p>An online retailer is building a binary classifier to predict whether a customer will make a purchase (y = 1) or not (y = 0). Available features include browsing duration, number of pages visited, device type, discount applied, and interaction terms between these features. Two logistic regression models are trained and evaluated on a 70/30 train-test split.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Model</th>
@@ -3354,7 +3639,7 @@ Model B: training accuracy stays near 99%; cross-validation accuracy rises slowl
 <td>69%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>The team also plots learning curves (training and cross-validation accuracy vs. training set size):<br />
 Model A: both curves converge and plateau at around 63%.<br />
@@ -3438,7 +3723,7 @@ where: X₁ = Number of occupants · X₂ = Number of bathrooms · X₃ = Averag
 <blockquote>
 <p>A university wants to build a Decision Tree classifier to predict whether a student will Pass or Fail a course based on the following dataset.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Student</th>
@@ -3531,7 +3816,7 @@ where: X₁ = Number of occupants · X₂ = Number of bathrooms · X₃ = Averag
 <td>Fail</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>(i) Calculate the entropy of the target attribute Result. [2 Marks]<br />
 (ii) Compute the entropy and Information Gain obtained by splitting on the attribute Study Hours. [2 Marks]<br />
@@ -3583,7 +3868,7 @@ where: X₁ = Number of occupants · X₂ = Number of bathrooms · X₃ = Averag
 <li><strong>Gain(Prior GPA) = 1.0 − 0.722 = 0.278</strong></li>
 </ul>
 <p><em>Study Hours:</em> <strong>Gain = 1.0</strong> (from part ii)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Attribute</th>
@@ -3608,7 +3893,7 @@ where: X₁ = Number of occupants · X₂ = Number of bathrooms · X₃ = Averag
 <td><strong>1.000</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li><strong>Root = Study Hours.</strong> Both branches are pure, so both are leaves.</li>
 </ul>
@@ -3641,7 +3926,7 @@ where: X₁ = Number of occupants · X₂ = Number of bathrooms · X₃ = Averag
 <blockquote>
 <p>A binary classification model is trained to predict whether a patient will be readmitted to hospital (1) or not (0), based on two features — Age and Blood Pressure. The raw training data is given below.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Sample</th>
@@ -3676,7 +3961,7 @@ where: X₁ = Number of occupants · X₂ = Number of bathrooms · X₃ = Averag
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>Initial weights: w₀ = 0.0, w₁ = 0.5, w₂ = −0.5. Learning rate η = 0.5.<br />
 (a) Apply Min-Max normalization to the Age column using: x' = (x − x_min) / (x_max − x_min)<br />
@@ -3774,7 +4059,7 @@ Note: Normalized Blood Pressure: P1=0.90, P2=0.75, P3=0.95, P4=0.70<br />
 <li>P3: 0.3834 − 1 = −0.6166</li>
 <li>P4: 0.5374 − 0 = 0.5374</li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Sample</th>
@@ -3815,7 +4100,7 @@ Note: Normalized Blood Pressure: P1=0.90, P2=0.75, P3=0.95, P4=0.70<br />
 <td><strong>−0.3566</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>Gradients:</em></p>
 <ul>
 <li><strong>dL/dw₀ = −0.1599 / 4 = −0.0400</strong></li>
@@ -3859,7 +4144,7 @@ Note: Normalized Blood Pressure: P1=0.90, P2=0.75, P3=0.95, P4=0.70<br />
 <blockquote>
 <p>An IPL franchise wants to predict whether a team will qualify for the playoffs based on its performance in the league stage (8 matches). The analyst has collected the following data for 5 teams:</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Team</th>
@@ -3906,7 +4191,7 @@ Note: Normalized Blood Pressure: P1=0.90, P2=0.75, P3=0.95, P4=0.70<br />
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>This dataset will be used as the training data for building a logistic regression model. One value is missing in the feature "Mean Number of Batsmen Played."<br />
 (a) Suggest appropriate methods to handle the missing value in the Mean Number of Batsmen Played feature before building the logistic regression model. Justify your choice. (1 marks)<br />
@@ -3947,7 +4232,7 @@ e) Calculate and interpret the predicted probability of playoff qualification fo
 <li>z for A: −8 / 5.66 = −1.41; B: −4 / 5.66 = −0.71; C: 0; D: 0.71; E: 1.41</li>
 </ul>
 <p><strong>Updated dataset:</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Team</th>
@@ -3994,7 +4279,7 @@ e) Calculate and interpret the predicted probability of playoff qualification fo
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>Assumption:</strong> population σ (divide by N = 5), as in the sample solution. With the sample formula (N − 1) you would get σ = 31.62 and 6.32; state which one you use.</p>
 </blockquote>
@@ -4005,7 +4290,7 @@ e) Calculate and interpret the predicted probability of playoff qualification fo
 <li>θ = [0.1, 0.1, 0.1, 0.2]</li>
 </ul>
 <p><em>Step 1: z and h for each team</em></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Team</th>
@@ -4070,9 +4355,9 @@ e) Calculate and interpret the predicted probability of playoff qualification fo
 <td>1 / 1.3973 = <strong>0.7157</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>Step 2: errors and products</em></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Team</th>
@@ -4133,7 +4418,7 @@ e) Calculate and interpret the predicted probability of playoff qualification fo
 <td><strong>0.9844</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>Step 3: gradients (sum ÷ m)</em></p>
 <ul>
 <li><strong>∂J/∂θ₀ = 0.3253 / 5 = 0.0651</strong></li>
@@ -4156,7 +4441,7 @@ e) Calculate and interpret the predicted probability of playoff qualification fo
 <li>Formula: J = −(1/m) Σ [y log₂ h + (1 − y) log₂(1 − h)] (log base 2, as per the course)</li>
 <li>New z with θ = [0.0935, 0.1195, 0.0803, 0.1803]:</li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Team</th>
@@ -4203,7 +4488,7 @@ e) Calculate and interpret the predicted probability of playoff qualification fo
 <td>−log₂(0.2811) = 1.8308</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>Sum = 0.6505 + 1.4107 + 0.5307 + 0.3685 + 1.8308 = 4.7912</li>
 <li>J = 4.7912 / 5</li>
@@ -4261,7 +4546,7 @@ ii. Suppose we choose "Agegroup" as the root node. This creates three branches. 
 iii. Compare the attributes "Occupation" and "Income Level". Without performing full Information Gain calculations, argue which of these two attributes appears to separate the "Yes" and "No" classes more effectively. (2 Marks)<br />
 iv. A new customer walks in with the profile: {Age: Young, Income: Low, Occupation: Professional}. Based only on the majority voting of the "Young" subset in the training data, how would this customer be classified? (1 Mark)</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Row</th>
@@ -4329,7 +4614,7 @@ iv. A new customer walks in with the profile: {Age: Young, Income: Low, Occupati
 <td>Yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>(i) Entropy of Purchased [2 marks]</strong></p>
 <ul>
 <li>Formula: H(S) = − Σ pᵢ log₂ pᵢ</li>
@@ -4377,7 +4662,7 @@ iv. A new customer walks in with the profile: {Age: Young, Income: Low, Occupati
 <p><a id="sp1-q4"></a></p>
 <a id="sp1-q4--two-models-at-threshold-05-5-marks-a-2-b-3"></a><h4 id="sp1-q4-two-models-at-threshold-05-5-marks-a-2-b-3">SP1-Q4 · Two models at threshold 0.5 [5 marks: (a) 2, (b) 3]</h4>
 <p><em>Source: <code>ML/EC2_Sample_Paper1_ZG565.pdf</code>, pages 5–6, Q.4.</em></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Instance</th>
@@ -4448,7 +4733,7 @@ iv. A new customer walks in with the profile: {Age: Young, Income: Low, Occupati
 <td>0.04</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>You are asked to evaluate the performance of two classification models, M1 and M2. The test set you have chosen contains 26 binary attributes, labeled as A through Z. The above table shows the posterior probabilities obtained by applying the models to the test set. (Only the posterior probabilities for the positive class are shown). As this is a two-class problem, P(−) = 1−P(+) and P(− | A,...,Z) = 1−P(+ | A,...,Z). Assume that, we are mostly interested in detecting instances from the positive class.<br />
 For both models, M1 and M2, suppose you choose the cutoff threshold to be t = 0.5. In other words, any test instances whose posterior probability is greater than t will be classified as a positive example.<br />
@@ -4464,7 +4749,7 @@ b) Compute the precision, recall, and F-measure for both models at this threshol
 <li>FP (actual −, predicted +): 4 → <strong>1</strong></li>
 <li>TN (actual −, predicted −): 3, 7, 8, 10 → <strong>4</strong></li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>M₁</th>
@@ -4484,7 +4769,7 @@ b) Compute the precision, recall, and F-measure for both models at this threshol
 <td>TN = 4</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>M₂:</em> P &gt; 0.5 for instances 1 (0.61), 3 (0.68)</p>
 <ul>
 <li>TP: 1 → <strong>1</strong></li>
@@ -4492,7 +4777,7 @@ b) Compute the precision, recall, and F-measure for both models at this threshol
 <li>FP: 3 → <strong>1</strong></li>
 <li>TN: 4, 7, 8, 10 → <strong>4</strong></li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>M₂</th>
@@ -4512,7 +4797,7 @@ b) Compute the precision, recall, and F-measure for both models at this threshol
 <td>TN = 4</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>(b) Precision, recall and F-measure [3 marks]</strong></p>
 <p><em>M₁:</em></p>
 <ul>
@@ -4570,7 +4855,7 @@ C. Which feature has a stronger influence on house price—area or age? Justify.
 <h3 id="85-ec-2-sample-paper-2">8.5 EC-2 Sample Paper 2</h3>
 <p><em>Source: <code>ML/EC2_Sample_Paper2_ZG565.pdf</code> (4 pages).</em></p>
 <p>This sample paper has <strong>the same 5 questions as the real EC-2 Set 1 (21 June 2026)</strong>, word for word. They are already solved in full above:</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Sample Paper 2</th>
@@ -4611,7 +4896,7 @@ C. Which feature has a stronger influence on house price—area or age? Justify.
 <td>Bias vs variance</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The only difference is the part labels: Sample Paper 2 labels Q.1 as a(i), a(ii), b, c, and Q.2 as i–iv. The marks are the same.</p>
 </main>
 <div id="top-bar"><a href="#contents">Contents</a><a href="#pq-index">Problem list</a><a href="#page-top">↑ Top</a></div>

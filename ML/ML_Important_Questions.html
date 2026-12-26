@@ -1,0 +1,619 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML Mid-Sem: Important Questions by Topic</title>
+<style>
+:root{color-scheme:light;--nav:300px} html{background:#fff}
+body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;line-height:1.65;color:#1f2328;font-size:16.5px;background:#fff}
+main{max-width:900px;margin:0 auto;padding:24px 28px 120px;margin-left:calc(var(--nav) + 24px)}
+#nav{position:fixed;top:0;left:0;bottom:0;width:var(--nav);overflow-y:auto;background:#f6f8fa;border-right:1px solid #d0d7de;padding:12px 10px 40px;box-sizing:border-box;font-size:13.5px;line-height:1.35;z-index:10}
+#nav .ttl{font-weight:700;font-size:14.5px;margin:2px 4px 8px;display:block;color:#1f2328;text-decoration:none}
+#nav input{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d0d7de;border-radius:6px;margin-bottom:8px;font-size:13px}
+#nav ul{list-style:none;margin:0;padding-left:12px} #nav li{margin:1px 0}
+#nav a{display:block;padding:3px 6px;border-radius:5px;color:#1f2328;text-decoration:none}
+#nav a:hover{background:#e7ecf0} #nav a.on{background:#ddf4ff;color:#0969da;font-weight:600}
+#nav a.lv2{font-weight:600} #nav a.lv4{color:#57606a;font-size:12.8px}
+#nav summary{list-style:none;cursor:pointer;display:flex;align-items:center} #nav summary::-webkit-details-marker{display:none}
+#nav summary::before{content:"▸";width:12px;color:#57606a;flex:none} #nav details[open]>summary::before{content:"▾"}
+#nav summary a{flex:1} #nav .solo{padding-left:12px} #nav .grp{margin:2px 0}
+#navbtn{display:none;position:fixed;top:10px;left:10px;z-index:20;background:#0969da;color:#fff;border:none;border-radius:6px;padding:7px 11px;font-size:16px}
+h1{font-size:2em;border-bottom:2px solid #d0d7de;padding-bottom:.3em}
+h2{margin-top:2.4em;border-bottom:1px solid #d0d7de;padding-bottom:.25em}
+h3{margin-top:1.8em} h4{margin-top:2em;font-size:1.12em;background:#f6f8fa;padding:8px 12px;border-left:4px solid #0969da;border-radius:4px}
+table{border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto}
+th,td{border:1px solid #d0d7de;padding:6px 12px;text-align:left;vertical-align:top;color:#1f2328} th{background:#f6f8fa} td{background:#fff}
+tr:nth-child(even) td{background:#fbfbfc}
+blockquote{margin:14px 0;padding:8px 16px;background:#fff8e6;border-left:4px solid #d4a72c;border-radius:4px}
+pre{background:#f6f8fa;padding:12px;border-radius:6px;overflow-x:auto;line-height:1.3}
+code{background:#eff1f3;padding:1px 5px;border-radius:4px;font-size:.92em} pre code{background:none;padding:0}
+hr{border:none;border-top:1px dashed #d0d7de;margin:2.2em 0}
+li{margin:4px 0} main a{color:#0969da}
+:target{scroll-margin-top:20px} h1,h2,h3,h4{scroll-margin-top:20px}
+#top-bar{position:fixed;right:18px;bottom:18px;display:flex;gap:8px;z-index:5}
+#top-bar a{background:#0969da;color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+@media (max-width:1000px){main{margin-left:auto} #nav{transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 8px rgba(0,0,0,.15)} body.navopen #nav{transform:none} #navbtn{display:block} main{padding-top:52px}}
+@media print{#top-bar,#nav,#navbtn{display:none} main{margin-left:auto} h4{break-after:avoid}}
+</style><style id="mobile-fix">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.6em 0; }
+.tw > table { margin: 0; }
+[class*=grid] > *, .cols > *, .two > *, .controls > * { min-width: 0; }
+pre { overflow-x: auto; max-width: 100%; }
+img, svg, canvas, video, iframe { max-width: 100%; height: auto; }
+a, code { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  [id] { scroll-margin-top: 56px; }
+  #top-bar { right: 8px !important; bottom: 10px !important; gap: 6px !important; }
+  #top-bar a { white-space: nowrap; padding: 6px 10px !important; font-size: 13px !important; }
+  main, article, .content, .wrap, .container { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 1.45rem !important; line-height: 1.25; }
+  h2 { font-size: 1.22rem !important; }
+  h3 { font-size: 1.08rem !important; }
+  table { font-size: 13.5px; }
+  th, td { padding: 5px 7px !important; }
+  td, th { min-width: 3.5em; }
+  blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; }
+  pre { font-size: 12.5px; }
+  details summary { padding: 6px 0; }
+  .grid, .cards { grid-template-columns: 1fr !important; }
+  .grid2, .grid3, .two, .cols { grid-template-columns: 1fr !important; }
+  .controls, .controls label, .controls > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .controls input, .controls select, .controls button, input[type=range], select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .card, .box, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+</style>
+</head><body><a id="page-top"></a>
+<button id="navbtn" aria-label="Show navigation">☰</button>
+<nav id="nav"><a class="ttl" href="#page-top">ML Mid-Sem: Important Questions by Topic</a>
+<input id="navq" type="search" placeholder="Filter sections… (e.g. ROC, PY1-Q3)">
+<div class="grp solo"><a href="#if-you-only-have-2-hours" class="lv2">If you only have 2 hours</a></div><details class="grp"><summary><a href="#m1-what-ml-is" class="lv2">M1 · What ML is</a></summary><ul><li><a href="#topic-1a-t-p-e-and-when-to-use-ml" class="lv3">Topic 1A · T, P, E and when to use ML ★★</a></li></ul></details><details class="grp"><summary><a href="#m2-data-and-preprocessing" class="lv2">M2 · Data and preprocessing</a></summary><ul><li><a href="#topic-2a-scaling-min-max-z-score-using-training-data-only" class="lv3">Topic 2A · Scaling (min-max, z-score) using training data only ★★★</a></li><li><a href="#topic-2b-outliers-find-them-then-decide-what-to-do" class="lv3">Topic 2B · Outliers: find them, then decide what to do ★★★</a></li></ul></details><details class="grp"><summary><a href="#m3-linear-regression" class="lv2">M3 · Linear regression</a></summary><ul><li><a href="#topic-3a-one-gradient-descent-iteration" class="lv3">Topic 3A · One gradient-descent iteration ★★★</a></li><li><a href="#topic-3b-error-metrics-r2-and-the-closed-form" class="lv3">Topic 3B · Error metrics, R² and the closed form ★★</a></li><li><a href="#topic-3c-bias-variance-and-overfitting" class="lv3">Topic 3C · Bias, variance and overfitting ★★★</a></li><li><a href="#topic-3d-reading-coefficients-units-and-gradients" class="lv3">Topic 3D · Reading coefficients, units and gradients ★★</a></li></ul></details><details class="grp"><summary><a href="#m4-logistic-regression-and-evaluation" class="lv2">M4 · Logistic regression and evaluation</a></summary><ul><li><a href="#topic-4a-logistic-gd-and-the-log2-loss" class="lv3">Topic 4A · Logistic GD and the log₂ loss ★★★</a></li><li><a href="#topic-4b-interpreting-coefficients-odds-and-odds-ratio" class="lv3">Topic 4B · Interpreting coefficients: odds and odds ratio ★★★</a></li><li><a href="#topic-4c-confusion-matrix-metrics-and-the-accuracy-trap" class="lv3">Topic 4C · Confusion matrix, metrics and the accuracy trap ★★★</a></li><li><a href="#topic-4d-roc-curve-and-auc" class="lv3">Topic 4D · ROC curve and AUC ★★★</a></li></ul></details><details class="grp"><summary><a href="#m5-decision-trees" class="lv2">M5 · Decision trees</a></summary><ul><li><a href="#topic-5a-entropy-information-gain-full-id3-tree" class="lv3">Topic 5A · Entropy, information gain, full ID3 tree ★★★</a></li><li><a href="#topic-5b-gain-ratio-vs-an-id-attribute" class="lv3">Topic 5B · Gain ratio vs an ID attribute ★★</a></li><li><a href="#topic-5c-gini-binary-splits-only-and-continuous-attributes" class="lv3">Topic 5C · Gini (binary splits only) and continuous attributes ★★</a></li><li><a href="#topic-5d-discretising-binary-splits-and-post-pruning" class="lv3">Topic 5D · Discretising, binary splits and post-pruning ★★★</a></li><li><a href="#topic-5e-mdl-comparing-two-trees" class="lv3">Topic 5E · MDL: comparing two trees ★★</a></li></ul></details><div class="grp solo"><a href="#tick-list" class="lv2">Tick list</a></div></nav>
+<main>
+<h1 id="ml-mid-sem-important-questions-by-topic">ML Mid-Sem: Important Questions by Topic</h1>
+<p><strong>Exam:</strong> Sun 27 Dec 2026, 9–11 am · closed book · 30 marks · one question per module (M1–M5), 4–8 marks each.</p>
+<p><strong>How to use this list:</strong></p>
+<ul>
+<li>Pick 1–3 questions per topic. Start with the ★★★ ones.</li>
+<li>Write the full answer on paper first, in exam style: Given → Formula → Substitute → Working → <strong>Final answer</strong> → Check.</li>
+<li>Then open <strong>Answer</strong> to check the key numbers. The <strong>Full solution</strong> link opens the step-by-step answer in <a href="ML_Exam_Ready_Guide.html">ML_Exam_Ready_Guide.html</a>.</li>
+<li>Use <strong>log₂ everywhere</strong>, including the logistic loss. The sigmoid is not given; the regularisation formula is.</li>
+</ul>
+<p><strong>Where the questions come from:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PY1, PY2</td>
+<td>Last year's EC-2 papers, Set 1 and Set 2 (21 June 2026). The professor said: "previous year's question paper is a type of pattern that you will get".</td>
+</tr>
+<tr>
+<td>SP1</td>
+<td>EC2_Sample_Paper1_ZG565.pdf (Sample Paper 2 is the same as PY1)</td>
+</tr>
+<tr>
+<td>PQ</td>
+<td>ML_Practice_Questions.pdf</td>
+</tr>
+<tr>
+<td>DT</td>
+<td>Decision_Tree_Worked_Problems.pdf</td>
+</tr>
+<tr>
+<td>Slide</td>
+<td>Practice exercises from the lecture slides</td>
+</tr>
+<tr>
+<td>Class</td>
+<td>Questions the professor worked or set in a lecture</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Stars:</strong> ★★★ = she said it will come or is "very important" · ★★ = worked in class, likely part of a question · ★ = good warm-up.</p>
+<hr />
+<h2 id="if-you-only-have-2-hours">If you only have 2 hours</h2>
+<p>Do these six. Together they cover every module and every numerical type.</p>
+<ol>
+<li><a href="#q3-1">Q3.1 RRCHD gradient descent</a> (M3)</li>
+<li><a href="#q4-1">Q4.1 PY1-Q3 scaling + logistic GD</a> (M2 + M4)</li>
+<li><a href="#q4-5">Q4.5 PY1-Q4 fraud on imbalanced data</a> (M4)</li>
+<li><a href="#q5-1">Q5.1 DT-1 full PlayTennis tree</a> (M5)</li>
+<li><a href="#q3-5">Q3.5 PY1-Q5 bias and variance</a> (M3)</li>
+<li><a href="#q2-2">Q2.2 outlier case study</a> (M2)</li>
+</ol>
+<hr />
+<a id="m1--what-ml-is"></a><h2 id="m1-what-ml-is">M1 · What ML is</h2>
+<p>The professor: "I will not ask you what is supervised learning… you will get conceptual question. Analysis-based question." So every answer needs a <strong>reason</strong>, not just a word.</p>
+<a id="topic-1a--t-p-e-and-when-to-use-ml-"></a><h3 id="topic-1a-t-p-e-and-when-to-use-ml">Topic 1A · T, P, E and when to use ML ★★</h3>
+<p><a id="q1-1"></a></p>
+<p><strong>Q1.1 · Fraud detection</strong> (Class-style, 4 marks)
+A bank wants to flag fraudulent card transactions. (a) Give T, P and E. (b) Is ML a good choice? Why? (c) Is it supervised or unsupervised, classification or regression?</p>
+<details><summary>Answer</summary>(a) T = classify each transaction as fraud / not fraud; P = recall on fraud cases (plus precision); E = past transactions labelled fraud / not fraud. (b) Yes: fraud patterns keep changing, so fixed rules go out of date, and the model can be retrained (data drift). (c) Supervised (labels exist), classification (output is a category).</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sec-1">Full solution</a></p>
+<p><a id="q1-2"></a></p>
+<p><strong>Q1.2 · Her Session 1 homework</strong> (Class, 3 marks)
+Give T, P and E for (a) an email spam filter, (b) a program that learns to play checkers, (c) a self-driving car on highways.</p>
+<details><summary>Answer</summary>(a) T: classify email as spam/ham; P: % correctly classified; E: labelled emails. (b) T: play checkers; P: % of games won; E: games played against itself. (c) T: drive on highways using vision; P: average distance before an error; E: images and steering commands recorded from a human driver.</details>
+
+<p><a id="q1-3"></a></p>
+<p><strong>Q1.3 · When not to use ML</strong> (Class-style, 2 marks)
+For each, say whether ML is a good choice and why: (a) computing monthly payroll, (b) recognising a person's face, (c) recommending medicine doses for each patient.</p>
+<details><summary>Answer</summary>(a) No: the rules are exact and known, so write a program. (b) Yes: humans can do it but can't explain the rules. (c) Yes: the model must be personalised to each patient. Her three reasons for ML: no human expertise, expertise that can't be explained, or personalisation.</details>
+
+<hr />
+<a id="m2--data-and-preprocessing"></a><h2 id="m2-data-and-preprocessing">M2 · Data and preprocessing</h2>
+<a id="topic-2a--scaling-min-max-z-score-using-training-data-only-"></a><h3 id="topic-2a-scaling-min-max-z-score-using-training-data-only">Topic 2A · Scaling (min-max, z-score) using training data only ★★★</h3>
+<p>"Please remember this is very, very important. It has to be done based on the training data."</p>
+<p><a id="q2-1"></a></p>
+<p><strong>Q2.1 · Scaling a test value</strong> (Guide, 3 marks)
+Training income: min 12,000, max 98,000, mean 54,000, σ 16,000. (a) Min-max scale 73,600 to [0, 1]. (b) Find its z-score. (c) A test row has income 105,000. Scale it with min-max.</p>
+<details><summary>Answer</summary>(a) (73,600 − 12,000)/86,000 = <b>0.716</b>. (b) (73,600 − 54,000)/16,000 = <b>1.225</b>. (c) (105,000 − 12,000)/86,000 = <b>1.081</b>. It is above 1, and that is fine: use the training min/max, never refit on test data.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sec-2">Full solution</a></p>
+<p><a id="q2-1b"></a></p>
+<p><strong>Q2.1b · Missing value and z-score</strong> (SP1-Q1(a)(b), 4 marks)
+IPL playoffs data: fill the missing value, then z-score scale runs and wickets.</p>
+<details><summary>Answer</summary>Impute the missing value with the training mean: <b>6</b>. Runs: μ = 860, σ = 28.28. Wickets: μ = 48, σ = 5.66 (population σ, i.e. divide by N; say so).</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sp1-q1">Full question and solution</a></p>
+<a id="topic-2b--outliers-find-them-then-decide-what-to-do-"></a><h3 id="topic-2b-outliers-find-them-then-decide-what-to-do">Topic 2B · Outliers: find them, then decide what to do ★★★</h3>
+<p>"Given a case study, identify which points are outliers. What will you do with those points?… such kind of questions you can expect."</p>
+<p><a id="q2-2"></a></p>
+<p><strong>Q2.2 · Outlier case study</strong> (Guide, 4 marks)
+Training values of "minutes on the website per visit": 12, 15, 17, 18, 20, 21, 22, 24, 25, 60. (a) Find outliers with the IQR rule. (b) What would you do with them? (c) A value is missing in one training row. How do you fill it?</p>
+<details><summary>Answer</summary>(a) Q1 = 17, Q3 = 24, IQR = 7; fences 6.5 and 34.5, so <b>60 is an outlier</b>. (b) If it is a logging error (noise, case 1), remove it from training. If it is a real, meaningful visit (case 2), keep it. Never remove a test row. (c) Training mean without 60 = <b>19.33</b>; the median (20.5) is safer when outliers are present.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sec-2">Full solution</a></p>
+<p><a id="q2-3"></a></p>
+<p><strong>Q2.3 · 3σ vs IQR</strong> (Class homework, 2 marks)
+On normally distributed data, which rule flags more points as outliers, 3σ or IQR? Which would you use for skewed data?</p>
+<details><summary>Answer</summary>IQR fences sit at about ±2.70σ and flag about <b>0.70%</b> of points; 3σ flags about <b>0.27%</b>. So IQR flags more (is stricter) on normal data. 3σ assumes the data is normal; IQR assumes no distribution, so use IQR for skewed data.</details>
+
+<hr />
+<a id="m3--linear-regression"></a><h2 id="m3-linear-regression">M3 · Linear regression</h2>
+<a id="topic-3a--one-gradient-descent-iteration-"></a><h3 id="topic-3a-one-gradient-descent-iteration">Topic 3A · One gradient-descent iteration ★★★</h3>
+<p>"The very important gradient descent." Usually one iteration; initial values are given; at most 4–5 features.</p>
+<p><a id="q3-1"></a></p>
+<p><strong>Q3.1 · RRCHD, two features</strong> (Slide 53, Class ★★★, 5 marks)
+Fit a linear regression. Show only the first iteration of Gradient descent algorithm using learning rate of 0.02 for the following data, if the Relative Risk of Coronary Heart Disease is believed to be only linearly dependent on BMI as well as Diastolic Pressure. Assume the intercept of the regression model as 5 and the slope of independent variables as −0.03 (negative).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Patient</th>
+<th>Systolic Pressure (mm Hg)</th>
+<th>Diastolic Pressure (mm Hg)</th>
+<th>BMI</th>
+<th>Waist Circumference Threshold (cm)</th>
+<th>RR-CHD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>140</td>
+<td>80</td>
+<td>35</td>
+<td>100</td>
+<td>1.81</td>
+</tr>
+<tr>
+<td>2</td>
+<td>120</td>
+<td>80</td>
+<td>25</td>
+<td>80</td>
+<td>1.22</td>
+</tr>
+<tr>
+<td>3</td>
+<td>130</td>
+<td>100</td>
+<td>30</td>
+<td>60</td>
+<td>1.71</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read carefully: which columns does the question actually use?</p>
+<details><summary>Answer</summary>Use only BMI (x₁) and Diastolic Pressure (x₂); Systolic, Waist and Patient are distractors. θ after one iteration = <b>(5.0016, 0.0477, 0.1793)</b>. Cost J goes from <b>0.139 to 209.2</b>: it went up, so α is too large for the unscaled features. Say so, and suggest scaling or a smaller α.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#rrchd">Full question and solution</a></p>
+<p><a id="q3-2"></a></p>
+<p><strong>Q3.2 · One iteration + Ridge/Lasso</strong> (PQ-Q1, 4 marks)
+One GD step for a 1-feature model, then the same step with Ridge and with Lasso.</p>
+<details><summary>Answer</summary>Errors −1.5, −3, −3.5; Σe = −8, Σe·x = −18; <b>w0 = 1.267, w1 = 1.100</b>. Ridge w1 = <b>1.05</b>, Lasso w1 = <b>1.00</b>; w0 = 1.267 in both (bias is not regularised). Lasso can set a weight to exactly 0 (feature selection).</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#pq-1">Full question and solution</a></p>
+<a id="topic-3b--error-metrics-r²-and-the-closed-form-"></a><h3 id="topic-3b-error-metrics-r2-and-the-closed-form">Topic 3B · Error metrics, R² and the closed form ★★</h3>
+<p><a id="q3-3"></a></p>
+<p><strong>Q3.3 · MAE, RMSE, R²</strong> (Guide, 2 marks)
+The fitted line ŷ = 0.667 + 1.5x is used on (1, 2), (2, 4), (3, 5). Find MAE, RMSE and R².</p>
+<details><summary>Answer</summary>ŷ = 2.167, 3.667, 5.167; errors 0.167, −0.333, 0.167. MAE = <b>0.222</b>, RMSE = <b>0.236</b>, R² = 1 − 0.167/4.667 = <b>0.964</b>.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sec-3">Full solution</a></p>
+<p><a id="q3-4"></a></p>
+<p><strong>Q3.4 · Closed form</strong> (Guide, 2 marks)
+x = 1, 2, 3, 4, 5 and y = 2, 3, 4, 5, 6. Given (XᵀX)⁻¹ = [[1.1, −0.3], [−0.3, 0.1]], find θ.</p>
+<details><summary>Answer</summary>Xᵀy = [20, 70]. θ0 = 1.1·20 − 0.3·70 = <b>1</b>; θ1 = −0.3·20 + 0.1·70 = <b>1</b>. So ŷ = 1 + x, which fits every point exactly.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sec-3">Full solution</a></p>
+<a id="topic-3c--bias-variance-and-overfitting-"></a><h3 id="topic-3c-bias-variance-and-overfitting">Topic 3C · Bias, variance and overfitting ★★★</h3>
+<p>"A very important topic" and "how to handle overfitting? This is very important." No maths.</p>
+<p><a id="q3-5"></a></p>
+<p><strong>Q3.5 · Diagnose from accuracies</strong> (PY1-Q5, 3 marks)
+Spam classifier. Model A (2 features): train 61%, test 60%. Model B (47 features incl. interactions): train 99%, test 67%. (a) Which model has high bias, which high variance? (b) Suggest a fix for each. (c) Describe an improved model.</p>
+<details><summary>Answer</summary>(a) A = <b>high bias</b> (both accuracies low and close; more data won't help). B = <b>high variance</b> (99% vs 67%). (b) A: add features; B: feature selection, more data or regularisation. (c) A moderate feature set chosen by cross-validation.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#py1-q5">Full question and solution</a> · Similar: <a href="ML_Exam_Ready_Guide.html#py2-q2">PY2-Q2</a></p>
+<p><a id="q3-6"></a></p>
+<p><strong>Q3.6 · "More data didn't help"</strong> (SP1-Q2, 3 marks)
+A student says: "I doubled my dataset size, but my validation RMSE still stayed high while the training RMSE kept dropping. So more data doesn't help." (a) Low/high bias and variance? (b) One likely reason. (c) One corrective action.</p>
+<details><summary>Answer</summary>(a) Training RMSE keeps dropping → <b>low bias</b>; validation stays high → <b>high variance</b> (overfitting). (b) The model is too complex for the data. (c) Use a simpler model or regularisation (early stopping also works).</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sp1-q2">Full question and solution</a></p>
+<a id="topic-3d--reading-coefficients-units-and-gradients-"></a><h3 id="topic-3d-reading-coefficients-units-and-gradients">Topic 3D · Reading coefficients, units and gradients ★★</h3>
+<p><a id="q3-7"></a></p>
+<p><strong>Q3.7 · Coefficients and gradients</strong> (PY1-Q1, 5 marks)
+Bill = 120 + 7.5X1 + 45X2 − 4X3 + 18X4 (X1 kWh, X2 number of ACs, X3 outdoor °C, X4 family members). (i) Interpret all four coefficients. (ii) If X1 changes from kWh to Wh, what happens to its coefficient and to the bill? (iii) The gradient for θ3 is −12: what does that mean? (iv) Which feature looks strongest by magnitude, and why be careful?</p>
+<details><summary>Answer</summary>(i) Each coefficient = change in bill for +1 unit of that feature, others fixed (e.g. +45 per extra AC, −4 per °C). (ii) <b>0.0075 per Wh</b>; the bill doesn't change. (iii) θ := θ − α·(−12), so <b>θ3 will increase</b> (raising it lowers the cost). (iv) <b>X2</b> (45), but coefficients can only be compared after scaling, because the units differ.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#py1-q1">Full question and solution</a> · Similar: <a href="ML_Exam_Ready_Guide.html#py2-q3">PY2-Q3</a></p>
+<p><a id="q3-8"></a></p>
+<p><strong>Q3.8 · Changing units</strong> (SP1-Q5, 4 marks)
+House price per square metre is 200. What is it per square foot?</p>
+<details><summary>Answer</summary>1 m² = 10.764 ft², so 200 / 10.764 = <b>18.58 per ft²</b>. The feature got 10.764 times bigger, so its coefficient gets 10.764 times smaller; predictions don't change.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sp1-q5">Full question and solution</a></p>
+<hr />
+<a id="m4--logistic-regression-and-evaluation"></a><h2 id="m4-logistic-regression-and-evaluation">M4 · Logistic regression and evaluation</h2>
+<a id="topic-4a--logistic-gd-and-the-log₂-loss-"></a><h3 id="topic-4a-logistic-gd-and-the-log2-loss">Topic 4A · Logistic GD and the log₂ loss ★★★</h3>
+<p>The sigmoid is not given: "you are supposed to know". The update has the same form as linear regression.</p>
+<p><a id="q4-1"></a></p>
+<p><strong>Q4.1 · Scaling + logistic GD</strong> (PY1-Q3, 8 marks)
+Min-max scale the features, run one logistic GD iteration, compute the loss, then compare Lasso and Ridge.</p>
+<details><summary>Answer</summary>Loss (log₂) = <b>1.245</b>; w after one step = <b>(0.0061, 0.3935, −0.4237)</b>.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#py1-q3">Full question and solution</a> · Same type: <a href="ML_Exam_Ready_Guide.html#py2-q5">PY2-Q5</a> (L = 1.180, w = (0.0200, 0.4092, −0.4554))</p>
+<p><a id="q4-2"></a></p>
+<p><strong>Q4.2 · Job offer, one iteration</strong> (Slide 25, Class ★★★, 4 marks)
+Data (CGPA, IQ/15 → offer y): (5.5, 6.7 → 1), (5, 7 → 0), (8, 6 → 1), (9, 7 → 1), (6, 8 → 0), (7.5, 7.3 → 0). α = 0.3, start w = (0.5, 0.5, 0.5). Do one batch GD iteration. Why do the weights swing so far?</p>
+<details><summary>Answer</summary>All six h ≈ 0.999 (z ≈ 7). New w = <b>(0.350, −0.424, −0.613)</b>. The start weights are far too big, so every prediction is 1 and the three y = 0 rows give large positive errors that pull the weights down hard.</details>
+
+<p><a id="q4-3"></a></p>
+<p><strong>Q4.3 · Three features + loss after the step</strong> (SP1-Q1(c)–(e), 6 marks)
+IPL playoffs: one logistic GD step on z-scored features, the loss after the step, and a prediction for Team D.</p>
+<details><summary>Answer</summary>Gradients 0.0651, −0.1953, 0.1969, 0.1969; θ = <b>[0.0935, 0.1195, 0.0803, 0.1803]</b>; J after = <b>0.958</b> (log₂); Team D probability = <b>0.7746</b>, so it qualifies.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sp1-q1">Full question and solution</a> · Also: <a href="ML_Exam_Ready_Guide.html#pq-2">PQ-Q2</a> (J = 0.265 in log₂)</p>
+<a id="topic-4b--interpreting-coefficients-odds-and-odds-ratio-"></a><h3 id="topic-4b-interpreting-coefficients-odds-and-odds-ratio">Topic 4B · Interpreting coefficients: odds and odds ratio ★★★</h3>
+<p>"This interpretation is very important… Tell about the log odds and the odds."</p>
+<p><a id="q4-4"></a></p>
+<p><strong>Q4.4 · Odds ratio</strong> (PQ-Q2(d), 1 mark)
+In a fitted model, the coefficient of "number of dry days" is 0.4. Interpret it.</p>
+<details><summary>Answer</summary>Odds ratio = e^0.4 = <b>1.49</b>. Each extra dry day multiplies the odds of the positive class by 1.49 (a factor, not "+49% probability"). The log-odds go up by 0.4.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#pq-2">Full solution</a></p>
+<a id="topic-4c--confusion-matrix-metrics-and-the-accuracy-trap-"></a><h3 id="topic-4c-confusion-matrix-metrics-and-the-accuracy-trap">Topic 4C · Confusion matrix, metrics and the accuracy trap ★★★</h3>
+<p>Asked "both ways": the matrix is given, or you build it from labels and probabilities. "Trust on F score."</p>
+<p><a id="q4-5"></a></p>
+<p><strong>Q4.5 · Fraud on imbalanced data</strong> (PY1-Q4, 6 marks)
+Two fraud models on heavily imbalanced data. From Model A's confusion matrix, compute accuracy, precision, recall, FPR and F1; get Model B's ROC point; recommend a model; say what the ROC diagonal means.</p>
+<details><summary>Answer</summary>Model A: accuracy <b>0.9855</b>, precision <b>0.333</b>, recall <b>0.45</b>, FPR <b>0.0091</b>, F1 <b>0.383</b>. Model B: TPR <b>0.80</b>, FPR 0.0505 → recommend <b>Model B</b> (it catches far more fraud). High accuracy only reflects the majority class. Diagonal = random guessing, AUC 0.5.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#py1-q4">Full question and solution</a> · Same type: <a href="ML_Exam_Ready_Guide.html#py2-q1">PY2-Q1</a> (F1 = 0.353)</p>
+<p><a id="q4-6"></a></p>
+<p><strong>Q4.6 · Build the matrix from probabilities</strong> (SP1-Q4, 5 marks)
+Two models give probabilities; use threshold 0.5, build both confusion matrices and compare.</p>
+<details><summary>Answer</summary>M1: P = <b>0.75</b>, R = <b>0.6</b>, F1 = <b>0.667</b>. M2: P = <b>0.5</b>, R = <b>0.2</b>, F1 = <b>0.286</b>. Choose M1.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sp1-q4">Full question and solution</a> · Also: <a href="ML_Exam_Ready_Guide.html#pq-5">PQ-Q5</a> (TP 4, FN 1, FP 2, TN 5; F1 0.727; focus on recall)</p>
+<a id="topic-4d--roc-curve-and-auc-"></a><h3 id="topic-4d-roc-curve-and-auc">Topic 4D · ROC curve and AUC ★★★</h3>
+<p>"This is important. OK, listen carefully." "This AUC is very important… This is a practice problem."</p>
+<p><a id="q4-7"></a></p>
+<p><strong>Q4.7 · Her ROC slide</strong> (Slide 43, Class ★★★, 4 marks)
+10 instances, sorted by score, with true class (P/N): 0.90 P, 0.80 P, 0.70 N, 0.60 P, 0.55 P, 0.54 N, 0.53 N, 0.51 N, 0.50 P, 0.40 N. Using "predict P if score ≥ t", find TPR and FPR at each threshold, draw the ROC curve, find the best threshold and the AUC.</p>
+<details><summary>Answer</summary>(FPR, TPR) at t = 0.90 … 0.40: (0, .2), (0, .4), (.2, .4), (.2, .6), (.2, .8), (.4, .8), (.6, .8), (.8, .8), (.8, 1), (1, 1). Best threshold <b>0.55</b> at (0.2, 0.8), nearest the top-left corner (TPR − FPR = 0.6). AUC = <b>0.76</b>.</details>
+
+<p><a id="q4-8"></a></p>
+<p><strong>Q4.8 · ROC with a business rule</strong> (PQ-Q4, 4 marks)
+Draw the ROC curve, find the AUC, and pick the threshold if no defective bottle may pass.</p>
+<details><summary>Answer</summary>AUC = <b>0.8125</b>. No defective bottle may pass → TPR must be 1 → threshold <b>0.43</b>, accepting FPR = 0.5. AUC = 0.5 means random guessing.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#pq-4">Full question and solution</a></p>
+<hr />
+<a id="m5--decision-trees"></a><h2 id="m5-decision-trees">M5 · Decision trees</h2>
+<p>"For exam purpose, you need to calculate [entropy]… for all [features]." Always draw the final tree.</p>
+<a id="topic-5a--entropy-information-gain-full-id3-tree-"></a><h3 id="topic-5a-entropy-information-gain-full-id3-tree">Topic 5A · Entropy, information gain, full ID3 tree ★★★</h3>
+<p><a id="q5-1"></a></p>
+<p><strong>Q5.1 · Full PlayTennis tree</strong> (DT-1, 8 marks)
+Build the complete ID3 tree with information gain.</p>
+<details><summary>Answer</summary>H(S) = 0.940. Root = <b>Outlook</b> (gain 0.247). Overcast → Yes; Sunny → split on Humidity; Rain → split on Wind.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#dt-1">Full question and solution</a></p>
+<p><a id="q5-2"></a></p>
+<p><strong>Q5.2 · Shape / Colour / Size</strong> (Slide practice, DT deck p.33, Class ★★★, 8 marks)</p>
+<p>Training data:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Shape</th>
+<th>Colour</th>
+<th>Size</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OB101</td>
+<td>Round</td>
+<td>Green</td>
+<td>Small</td>
+<td>Reject</td>
+</tr>
+<tr>
+<td>OB102</td>
+<td>Square</td>
+<td>Black</td>
+<td>Big</td>
+<td>Allow</td>
+</tr>
+<tr>
+<td>OB103</td>
+<td>Square</td>
+<td>Brown</td>
+<td>Big</td>
+<td>Allow</td>
+</tr>
+<tr>
+<td>OB104</td>
+<td>Round</td>
+<td>Brown</td>
+<td>Small</td>
+<td>Reject</td>
+</tr>
+<tr>
+<td>OB105</td>
+<td>Square</td>
+<td>Green</td>
+<td>Big</td>
+<td>Allow</td>
+</tr>
+<tr>
+<td>OB105</td>
+<td>Square</td>
+<td>Brown</td>
+<td>Small</td>
+<td>Reject</td>
+</tr>
+<tr>
+<td>OB106</td>
+<td>Oval</td>
+<td>Green</td>
+<td>Big</td>
+<td>Reject</td>
+</tr>
+<tr>
+<td>OB107</td>
+<td>Oval</td>
+<td>Brown</td>
+<td>Small</td>
+<td>Allow</td>
+</tr>
+<tr>
+<td>OB108</td>
+<td>Oval</td>
+<td>Green</td>
+<td>Small</td>
+<td>Reject</td>
+</tr>
+</tbody>
+</table></div>
+<p>Test data: OB109 Oval/Black/Small → Reject; OB110 Round/Brown/Big → Allow; OB111 Square/Brown/Big → Allow; OB112 Oval/Green/Small → Allow.</p>
+<p>(1) Grow the full ID3 tree. (2) Can "Object ID" be used as a feature? Justify with entropy. (3) Build the test confusion matrix and find precision, recall and F-score (positive = Allow). (4) Compare training and test accuracy.</p>
+<details><summary>Answer</summary>(1) H(root) = H(4, 5) = 0.991. Gains: Shape <b>0.324</b>, Size 0.229, Colour 0.186 → root = Shape. Round → Reject. Square (3A, 1R) → split on Size: Big → Allow, Small → Reject. Oval (1A, 2R) → split on Colour: Brown → Allow, Green → Reject. (2) Object ID gain = 0.769, higher than any real feature, but it can't be used: it memorises each row and every test ID is unseen. (Gain ratio cuts it to 0.261.) (3) OB109 Oval/Black has no Black branch → Oval majority Reject ✓; OB110 → Reject ✗; OB111 → Allow ✓; OB112 → Reject ✗. TP 1, FP 0, FN 2, TN 1: precision <b>1.0</b>, recall <b>0.333</b>, F1 <b>0.5</b>. (4) Train 100%, test 50%: overfitting (high variance).</details>
+
+<p><a id="q5-3"></a></p>
+<p><strong>Q5.3 · Past-paper trees with unseen values</strong> (PY1-Q2 and PY2-Q4, 8 marks each)
+Loan decision (PY1) and Pass/Fail (PY2) trees with entropy, including a test row with a value never seen in training.</p>
+<p><a href="ML_Exam_Ready_Guide.html#py1-q2">PY1-Q2 full question and solution</a> · <a href="ML_Exam_Ready_Guide.html#py2-q4">PY2-Q4</a> · Shorter: <a href="ML_Exam_Ready_Guide.html#sp1-q3">SP1-Q3</a> (H = 0.954, H(Young) = 0.811, split on Income, customer → Yes)</p>
+<a id="topic-5b--gain-ratio-vs-an-id-attribute-"></a><h3 id="topic-5b-gain-ratio-vs-an-id-attribute">Topic 5B · Gain ratio vs an ID attribute ★★</h3>
+<p><a id="q5-4"></a></p>
+<p><strong>Q5.4 · Customer ID trap</strong> (DT-3, 4 marks)
+Compare the gain ratio of a real attribute with a "Customer ID" attribute.</p>
+<details><summary>Answer</summary>Gain ratio of the real attribute = <b>0.408</b> vs Customer ID = <b>0.231</b>. SplitInfo penalises attributes with many values, so gain ratio picks the real attribute.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#dt-3">Full question and solution</a></p>
+<a id="topic-5c--gini-binary-splits-only-and-continuous-attributes-"></a><h3 id="topic-5c-gini-binary-splits-only-and-continuous-attributes">Topic 5C · Gini (binary splits only) and continuous attributes ★★</h3>
+<p>"Gini index is only applicable to binary splits and not to multi-way splits."</p>
+<p><a id="q5-5"></a></p>
+<p><strong>Q5.5 · Gini with all binary groupings</strong> (DT-2, 4 marks)</p>
+<details><summary>Answer</summary>Two groupings tie at <b>0.343</b>: state your tie-break rule.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#dt-2">Full question and solution</a></p>
+<p><a id="q5-6"></a></p>
+<p><strong>Q5.6 · Gini + continuous "Visits"</strong> (PQ-Q3, 6 marks)</p>
+<details><summary>Answer</summary>Root Gini 0.5; Plan 0.375. Class-change thresholds 7, 9.5, 11 → 0.200, 0.467, 0.333, so the best split is <b>Visits ≤ 7</b>. Root = Visits; ≤ 7 → No; > 7 splits on Plan. A Basic member with 11 visits → <b>Yes</b>.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#pq-3">Full question and solution</a></p>
+<a id="topic-5d--discretising-binary-splits-and-post-pruning-"></a><h3 id="topic-5d-discretising-binary-splits-and-post-pruning">Topic 5D · Discretising, binary splits and post-pruning ★★★</h3>
+<p>"If a pruning question is in an exam, you need to do the pruning manually."</p>
+<p><a id="q5-7"></a></p>
+<p><strong>Q5.7 · Loan default with pruning</strong> (Slide practice, DT deck p.74, Class ★★★, 8 marks)</p>
+<p>Training data:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tid</th>
+<th>Home Owner</th>
+<th>Marital</th>
+<th>Income</th>
+<th>Defaulted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Yes</td>
+<td>Single</td>
+<td>125K</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>No</td>
+<td>Married</td>
+<td>100K</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>No</td>
+<td>Single</td>
+<td>70K</td>
+<td>No</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Yes</td>
+<td>Married</td>
+<td>120K</td>
+<td>No</td>
+</tr>
+<tr>
+<td>5</td>
+<td>No</td>
+<td>Divorced</td>
+<td>95K</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>No</td>
+<td>Married</td>
+<td>60K</td>
+<td>No</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Yes</td>
+<td>Divorced</td>
+<td>220K</td>
+<td>No</td>
+</tr>
+<tr>
+<td>8</td>
+<td>No</td>
+<td>Single</td>
+<td>85K</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>9</td>
+<td>No</td>
+<td>Married</td>
+<td>75K</td>
+<td>No</td>
+</tr>
+<tr>
+<td>10</td>
+<td>No</td>
+<td>Single</td>
+<td>90K</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prune set: (No, Single, 85k → No), (Yes, Single, 100k → Yes), (Yes, Divorced, 70k → No), (No, Married, 90k → Yes).</p>
+<p>(1) Which discretisation of Income is better by entropy: (≤85k, 85–200k, &gt;200k) or (≤90k, &gt;90k)? (2) Which binary split of Marital Status is best? (3) Build the full ID3 tree. (4) Post-prune with the prune set; try at least two internal nodes.</p>
+<details><summary>Answer</summary>H(root) = H(3, 7) = 0.881. (1) 3-way: weighted entropy <b>0.810</b> (gain 0.071) vs 2-way 0.846 → choose the 3-way split. (2) {Married} vs {Single, Divorced}: <b>0.600</b> (best); {Single} vs rest 0.790; {Divorced} vs rest 0.849. (3) Root = Marital. Married → No. Not married → Home Owner: Yes → No; No → Income: 85–200k → Yes, ≤85k is a 1–1 tie (state your rule, e.g. parent majority Yes). (4) Full tree: 1/4 = 25%. Prune Income → still 25%, undo. Prune Home Owner → 2/4 = <b>50%</b>, keep. Say that a 4-row prune set makes this unreliable.</details>
+
+<p><a id="q5-8"></a></p>
+<p><strong>Q5.8 · Post-prune one node</strong> (Guide, 2 marks)
+Node "Wind" has leaves Weak → Yes and Strong → No; its training majority is Yes. The 6 prune-set rows reaching it: Weak &amp; Yes ×2, Weak &amp; No ×1, Strong &amp; Yes ×2, Strong &amp; No ×1. Should it be pruned?</p>
+<details><summary>Answer</summary>Keep the subtree: 3/6 = 50%. Prune to leaf "Yes": 4/6 = 67%. Accuracy doesn't drop, so <b>prune</b>.</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sec-5">Full solution</a></p>
+<a id="topic-5e--mdl-comparing-two-trees-"></a><h3 id="topic-5e-mdl-comparing-two-trees">Topic 5E · MDL: comparing two trees ★★</h3>
+<p>"Last topic for your exam. Minimum description length."</p>
+<p><a id="q5-9"></a></p>
+<p><strong>Q5.9 · Her MDL example</strong> (Class, 3 marks)
+16 attributes, 3 classes. Tree 1: 2 internal nodes, 3 leaves, 7 errors. Tree 2: 4 internal nodes, 5 leaves, 4 errors. Which is better?</p>
+<details><summary>Answer</summary>Bits per internal node ⌈log₂16⌉ = 4; per leaf ⌈log₂3⌉ = 2. Tree 1 = 14 + 7·log₂N; Tree 2 = 26 + 4·log₂N. Equal at <b>N = 16</b>. N &lt; 16 → tree 1; N &gt; 16 → tree 2 (e.g. N = 32: 49 vs 46 bits).</details>
+
+<p><a href="ML_Exam_Ready_Guide.html#sec-5">Full solution</a></p>
+<hr />
+<h2 id="tick-list">Tick list</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Must-do (★★★)</th>
+<th>If time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Q1.1</td>
+<td>Q1.2, Q1.3</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Q2.1, Q2.2</td>
+<td>Q2.1b, Q2.3</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Q3.1, Q3.5</td>
+<td>Q3.2, Q3.3, Q3.4, Q3.6, Q3.7, Q3.8</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Q4.1, Q4.5, Q4.7</td>
+<td>Q4.2, Q4.3, Q4.4, Q4.6, Q4.8</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>Q5.1, Q5.2, Q5.7</td>
+<td>Q5.3–Q5.6, Q5.8, Q5.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Night before: read the <a href="ML_Formula_Sheet.html">ML_Formula_Sheet.html</a>.</p>
+</main>
+<div id="top-bar"><a href="#page-top">↑ Top</a></div>
+<script>
+(function(){
+  var nav=document.getElementById('nav'), q=document.getElementById('navq');
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]')).filter(function(a){return !a.classList.contains('ttl')});
+  var map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var heads=[].slice.call(document.querySelectorAll('main h2[id],main h3[id],main h4[id]')).filter(function(h){return map[h.id]});
+  function openTo(a){var d=a.closest('details'); if(d) d.open=true;}
+  var cur=null;
+  function mark(){
+    var best=null; for(var i=0;i<heads.length;i++){ if(heads[i].getBoundingClientRect().top<=90) best=heads[i]; else break; }
+    var a=best?map[best.id]:null; if(a===cur) return;
+    if(cur) cur.classList.remove('on'); cur=a;
+    if(a){ a.classList.add('on'); if(!q.value) openTo(a);
+      var r=a.getBoundingClientRect(), nr=nav.getBoundingClientRect();
+      if(r.top<nr.top+60||r.bottom>nr.bottom-20) a.scrollIntoView({block:'center'}); }
+  }
+  var t=null; window.addEventListener('scroll',function(){ if(t) return; t=setTimeout(function(){t=null;mark()},80); },{passive:true});
+  mark(); window.addEventListener('load',function(){setTimeout(mark,50)}); window.addEventListener('hashchange',function(){setTimeout(mark,50)});
+  q.addEventListener('input',function(){
+    var s=q.value.trim().toLowerCase();
+    nav.querySelectorAll('li,.grp').forEach(function(el){el.style.display=''});
+    if(!s){ nav.querySelectorAll('details').forEach(function(d){d.open=false}); if(cur) openTo(cur); return; }
+    nav.querySelectorAll('li').forEach(function(li){ li.style.display = li.textContent.toLowerCase().indexOf(s)>=0 ? '' : 'none'; });
+    nav.querySelectorAll('.grp').forEach(function(g){ var hit=g.textContent.toLowerCase().indexOf(s)>=0; g.style.display=hit?'':'none'; if(g.tagName==='DETAILS') g.open=hit; });
+  });
+  document.getElementById('navbtn').addEventListener('click',function(){document.body.classList.toggle('navopen')});
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A' && window.innerWidth<=1000) document.body.classList.remove('navopen'); });
+})();
+</script>
+</body></html>

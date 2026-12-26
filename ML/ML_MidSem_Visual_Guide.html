@@ -127,6 +127,36 @@ h4{margin:16px 0 4px;font-size:15px}
 details summary{cursor:pointer;padding:6px 0}
 .pill.no{background:var(--warn-bg);color:var(--warn-ink)}
 </style>
+<style id="mobile-fix">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.6em 0; }
+.tw > table { margin: 0; }
+[class*=grid] > *, .cols > *, .two > *, .controls > * { min-width: 0; }
+pre { overflow-x: auto; max-width: 100%; }
+img, svg, canvas, video, iframe { max-width: 100%; height: auto; }
+a, code { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  [id] { scroll-margin-top: 56px; }
+  #top-bar { right: 8px !important; bottom: 10px !important; gap: 6px !important; }
+  #top-bar a { white-space: nowrap; padding: 6px 10px !important; font-size: 13px !important; }
+  main, article, .content, .wrap, .container { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 1.45rem !important; line-height: 1.25; }
+  h2 { font-size: 1.22rem !important; }
+  h3 { font-size: 1.08rem !important; }
+  table { font-size: 13.5px; }
+  th, td { padding: 5px 7px !important; }
+  td, th { min-width: 3.5em; }
+  blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; }
+  pre { font-size: 12.5px; }
+  details summary { padding: 6px 0; }
+  .grid, .cards { grid-template-columns: 1fr !important; }
+  .grid2, .grid3, .two, .cols { grid-template-columns: 1fr !important; }
+  .controls, .controls label, .controls > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .controls input, .controls select, .controls button, input[type=range], select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .card, .box, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+</style>
 </head>
 <body>
 <div id="tt"></div>
@@ -178,18 +208,18 @@ details summary{cursor:pointer;padding:6px 0}
   <h3>Mid-sem (Sun 27 Dec, 9–11 am): one question per module, and the recurring types</h3>
   <div class="exam"><b>What the professor said in class (Sessions 5–8):</b> "overall 30 marks, 5 modules. You can expect <b>one question from each module</b>. Each question will have <b>4 to 8 marks</b>… some questions may be from multiple modules combined together." Two hours, no choice. No "define X" questions. <b>log₂ everywhere</b>, including the logistic loss. The <b>regularisation formula is given</b>; memorise the rest (sigmoid, GD update, normal equation, scaling, entropy/Gini/gain ratio, metrics). GD sums are usually <b>one iteration</b> with the weights given. <b>Draw the final tree.</b> <b>k-NN and random forest are not in the mid-sem.</b> M1/M2 also get a question: T/P/E, supervised vs unsupervised, the outlier case study (remove noise, keep meaningful outliers), scaling with training-set min/max. Full notes, with every practice problem solved: <code>Recordings/ML_Lecture_Analysis.md</code>. <b>Timed practice:</b> <code>ML_Practice_Questions.pdf</code> has 5 questions (24 marks) with step-marked answers. Its logistic loss uses ln (0.184); with log₂ it's 0.265.</div>
   <div class="eli">Every mid-sem paper so far has had <b>exactly these 5 question types</b>, worth <b>30 marks in total</b>. Only the story changes (loans, hospitals, IPL, electricity bills); the calculations stay the same. Master these 5 plus the M1/M2 concepts and the Session 8 tree extras (pruning, continuous splits, Gini, MDL).</div>
-  <table>
+  <div class="tw"><table>
     <tr><th>#</th><th>Question type</th><th class="num">Marks</th><th>Seen in</th><th>Practise with</th></tr>
     <tr><td>1</td><td><b>Logistic regression by hand</b>: normalise (min-max or z-score) → z → sigmoid → log-loss → one GD step → L1 vs L2 → effect of λ</td><td class="num">8–10</td><td>S1 Q1 (IPL), Set1 Q3 (loan default), Set2 Q5 (readmission, with Ridge penalty)</td><td><a href="#mp-lr">Logistic GD solver</a></td></tr>
     <tr><td>2</td><td><b>Decision tree by hand</b>: target entropy → IG of an attribute → full tree → what to do with an unseen attribute value</td><td class="num">8</td><td>S1 Q3 (purchase), Set1 Q2 (loan approval), Set2 Q4 (student pass/fail)</td><td><a href="#mp-dt">ID3 solver</a></td></tr>
     <tr><td>3</td><td><b>Imbalanced confusion matrix</b>: accuracy, error rate, precision, recall, FPR, F1 → is accuracy misleading? → ROC points of 2 models → which model, FN vs FP cost → diagonal means AUC 0.5</td><td class="num">5–6</td><td>S1 Q4, Set1 Q4 (fraud), Set2 Q1 (hospital)</td><td><a href="#mp-cm">Two-model metrics solver</a></td></tr>
     <tr><td>4</td><td><b>Interpret a regression equation</b>: meaning of each coefficient → change of units → sign of a gradient → can you compare coefficient sizes?</td><td class="num">4–5</td><td>S1 Q5 (house price), Set1 Q1 (electricity), Set2 Q3 (water)</td><td><a href="#mp-coef">Model answers</a></td></tr>
     <tr><td>5</td><td><b>Bias–variance diagnosis</b> from train/test accuracy and learning curves → two fixes besides regularisation → one improved model</td><td class="num">3</td><td>S1 Q2, Set1 Q5 (spam), Set2 Q2 (retail)</td><td><a href="#mp-bv">Model answers</a></td></tr>
-  </table>
+  </table></div>
   <div class="exam">Closed book: write the <b>formula first</b> (there is often 0.5 mark just for it), then substitute, then compute to 4 decimal places. State any assumption, such as which regularisation convention you used. The instructions say to.</div>
 
   <h3>Finals (EC-3, open book, 40%): what's been asked</h3>
-  <table>
+  <div class="tw"><table>
     <tr><th>Topic</th><th class="num">Marks</th><th>Seen in</th><th>Practise with</th></tr>
     <tr><td>K-Means: one iteration plus why initialisation matters plus its limits</td><td class="num">7</td><td>Set1 Q1, Set2 Q5</td><td><a href="#fx-km">K-Means solver</a></td></tr>
     <tr><td>k-NN: Manhattan distance, plain vs distance-weighted, a changed metric</td><td class="num">6–7</td><td>Set1 Q7, Set2 Q4, S1 Q3 (k-NN regression + LWR)</td><td><a href="#fx-knn">k-NN solver</a></td></tr>
@@ -199,11 +229,11 @@ details summary{cursor:pointer;padding:6px 0}
     <tr><td>Logistic regression with L2 regularisation, one GD step</td><td class="num">4</td><td>Set1 Q2, Set2 Q7</td><td><a href="#mp-lr">Logistic GD solver</a></td></tr>
     <tr><td>Fairness: proxy discrimination, "fairness through unawareness"</td><td class="num">3</td><td>Set1 Q5, Set2 Q3</td><td><a href="#fx-fair">Model answers</a></td></tr>
     <tr><td>Ensembles: bagging vs boosting vs RF, majority-vote probability; gradient boosting; GMM (EM) vs K-Means; Ridge λ cases; DT pruning</td><td class="num">2–6 each</td><td>Sample 1</td><td><a href="#fx-ens">Worked answers</a></td></tr>
-  </table>
+  </table></div>
   <p>The finals cover <b>everything</b>, including the mid-sem topics again (logistic regression with L2, Ridge λ, decision-tree overfitting). "Open book" means printed textbooks only, so your own notes aren't allowed. You still need to know these methods.</p>
 
   <h3>Your calendar</h3>
-  <table>
+  <div class="tw"><table>
     <tr><th>Date</th><th>What</th><th>Do this</th></tr>
     <tr><td><b>6 Dec 2026, 23:59</b></td><td>Assignment 1 (hard deadline, energy forecasting with Linear/Ridge/Lasso)</td><td>See the <a href="#assign">Assignment guide</a>. Run it on BITS Virtual Lab and take the screenshot (worth 0.5 marks)</td></tr>
     <tr><td><b>Wed 23 Dec, first block (start now)</b></td><td>Calculator setup (<span title="not included online">fx-991ES PLUS keystrokes</span>), then M3 linear regression (with DNN Part 3)</td><td>MSE and gradient descent: one GD table by hand</td></tr>
@@ -213,7 +243,7 @@ details summary{cursor:pointer;padding:6px 0}
     <tr><td>Sat 26 Dec</td><td>ISM 9–11 am, MFML 1–3 pm</td><td><b>Evening:</b> formula sheet from memory, then one timed past paper (or one logistic chain + one ID3 + one metrics question). Sleep on time</td></tr>
     <tr><td><b>Sun 27 Dec, 9–11 am</b></td><td>ML mid-sem (30%)</td><td>DNN is 1–3 pm; use the 11–1 break for DNN revision</td></tr>
     <tr><td><b>7 Mar 2027</b></td><td>Finals (40%)</td><td>Use the <a href="#finals">Finals section</a> as the topics are taught</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- ============================ M1 ============================ -->
@@ -223,13 +253,13 @@ details summary{cursor:pointer;padding:6px 0}
 
   <h3>The formal definition (Tom Mitchell): T, P, E</h3>
   <p>A program <b>learns</b> if its performance at some <b>Task T</b>, measured by <b>Performance P</b>, improves with <b>Experience E</b>.</p>
-  <table>
+  <div class="tw"><table>
     <tr><th>Problem</th><th>T (task)</th><th>P (how we score it)</th><th>E (what it learns from)</th></tr>
     <tr><td>Spam filter</td><td>Label email spam/not spam</td><td>% emails labelled correctly</td><td>Emails labelled by humans</td></tr>
     <tr><td>Handwriting</td><td>Recognise handwritten words</td><td>% words correct</td><td>Labelled images of words</td></tr>
     <tr><td>Checkers</td><td>Play checkers</td><td>% games won</td><td>Games played against itself</td></tr>
     <tr><td>Self-driving</td><td>Drive on a highway using cameras</td><td>Average distance before a mistake</td><td>Recorded human driving (images + steering)</td></tr>
-  </table>
+  </table></div>
   <div class="exam">Expect "Define T, P, E for &lt;some problem&gt;." Practise on new problems: fraud detection, movie recommendation, and so on.</div>
 
   <h3>When should you use ML?</h3>
@@ -247,11 +277,11 @@ details summary{cursor:pointer;padding:6px 0}
     <div class="card"><b>Semi-supervised</b><small>A few labels and lots of unlabelled data. E.g. Google Photos: you name one face and it finds the rest.</small></div>
     <div class="card"><b>Reinforcement</b><small>An agent tries actions and gets rewards or penalties (games, robots).</small></div>
   </div>
-  <table>
+  <div class="tw"><table>
     <tr><th>Grouped by…</th><th>Types</th><th>Simple meaning</th></tr>
     <tr><td>How much data per update</td><td>Batch / Mini-batch / Online</td><td>Learn from all data at once / a chunk at a time / one example at a time</td></tr>
     <tr><td>How it generalises</td><td>Instance-based / Model-based</td><td>Memorise examples and compare (k-NN) / fit parameters of a formula (linear regression)</td></tr>
-  </table>
+  </table></div>
 
   <h3>ML workflow (the recipe)</h3>
   <p>1. Should I even use ML? → 2. Gather data → 3. Clean and preprocess → 4. Explore and visualise → 5. Pick a model, a loss and regularisation → 6. Optimise (train) → 7. Tune hyperparameters → 8. Evaluate on the <b>test set</b>, study the mistakes, iterate.</p>
@@ -263,13 +293,13 @@ details summary{cursor:pointer;padding:6px 0}
   <div class="eli">"Garbage in, garbage out." Most real ML work is cleaning data: fixing errors, filling blanks, removing weird values, and putting features on the same scale so no single feature dominates.</div>
 
   <h3>Attribute types: NOIR</h3>
-  <table>
+  <div class="tw"><table>
     <tr><th>Type</th><th>What you can do</th><th>Examples</th><th>Memory trick</th></tr>
     <tr><td><b>N</b>ominal</td><td>Only check equal / not equal</td><td>Zip code, eye colour, ID</td><td>Just <i>names</i></td></tr>
     <tr><td><b>O</b>rdinal</td><td>Order them (&lt;, &gt;)</td><td>Grades, small/medium/large, rating 1–10</td><td>Has an <i>order</i>, but gaps aren't equal</td></tr>
     <tr><td><b>I</b>nterval</td><td>Subtract (differences make sense)</td><td>°C, °F, calendar dates</td><td>No true zero: 20°C isn't "twice as hot" as 10°C</td></tr>
     <tr><td><b>R</b>atio</td><td>Multiply and divide</td><td>Kelvin, length, age, counts</td><td>A true zero, so "twice as much" makes sense</td></tr>
-  </table>
+  </table></div>
   <p>Also: <b>Discrete</b> (countable: counts, zip codes; binary is a special case) vs <b>Continuous</b> (real numbers: height, weight).</p>
 
   <h3>Data quality problems</h3>
@@ -300,11 +330,11 @@ Decimal:   v' = v / 10^j   (smallest j so that max|v'| &lt; 1)</div>
     <div class="tiles"><div class="tile"><div class="k">Min-max</div><div class="v" id="scMM"></div></div><div class="tile"><div class="k">Z-score</div><div class="v" id="scZ"></div></div></div>
     <div id="scPlot"></div>
   </div>
-  <table>
+  <div class="tw"><table>
     <tr><th>Use…</th><th>When</th></tr>
     <tr><td><b>Normalisation</b> (min-max)</td><td>You know the bounds; data roughly uniform (age); distance-based models (k-NN, neural nets). Not for skewed data like income.</td></tr>
     <tr><td><b>Standardisation</b> (z-score)</td><td>The model assumes Gaussian data. Less affected by outliers.</td></tr>
-  </table>
+  </table></div>
   <div class="warn"><b>Rule:</b> fit the scaler on the <b>training set only</b>, then use it to transform both train and test. Otherwise test information "leaks" into training.</div>
 
   <h3>Binning (discretisation)</h3>
@@ -324,13 +354,13 @@ Equal-depth:  each bin holds about the same number of points   (handles skew)</d
   </ul>
 
   <h3>Feature engineering</h3>
-  <table>
+  <div class="tw"><table>
     <tr><th>Technique</th><th>Simple meaning</th><th>Example</th></tr>
     <tr><td>Extraction</td><td>Squash many features into fewer new ones</td><td>PCA (fights the "curse of dimensionality": data gets sparse in high dimensions)</td></tr>
     <tr><td>Selection</td><td>Keep the useful features, drop the rest</td><td>Drop ID columns or columns that are mostly missing</td></tr>
     <tr><td>Construction</td><td>Build a new feature from old ones</td><td>Lifetime = last purchase − first purchase; x²; x₁·x₂</td></tr>
     <tr><td>Encoding</td><td>Turn categories into numbers</td><td><b>One-hot</b> for nominal (Red→[1,0,0]); <b>label encoding</b> for ordinal (Low=0, Med=1, High=2)</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- ============================ M3 ============================ -->
@@ -380,29 +410,29 @@ Stop when ‖θ_new − θ_old‖ &lt; ε  (or J stops falling)</div>
     <div id="gdPlot"></div>
     <div class="legend"><span style="--c:var(--series-1)">Cost J(θ1)</span><span style="--c:var(--series-2)">GD steps</span></div>
   </div>
-  <table>
+  <div class="tw"><table>
     <tr><th>Variant</th><th>Data per update</th><th>Behaviour</th></tr>
     <tr><td>Batch GD</td><td>All n examples</td><td>Smooth path to the minimum; slow on huge data</td></tr>
     <tr><td>Mini-batch GD</td><td>A chunk (e.g. 32)</td><td>Somewhere in between; the most used in practice</td></tr>
     <tr><td>Stochastic GD (SGD)</td><td>1 random example</td><td>Noisy, zig-zag path that bounces around near the minimum; fast; works online</td></tr>
-  </table>
-  <table>
+  </table></div>
+  <div class="tw"><table>
     <tr><th></th><th>Normal equation</th><th>Gradient descent</th></tr>
     <tr><td>Learning rate needed?</td><td>No</td><td>Yes</td></tr>
     <tr><td>Iterations?</td><td>No, one shot</td><td>Yes</td></tr>
     <tr><td>Many features</td><td>Slow: the inverse costs O(d³)</td><td>Fine</td></tr>
     <tr><td>Feature scaling</td><td>Not needed</td><td>Needed (it converges much faster)</td></tr>
-  </table>
+  </table></div>
 
   <h3>Problem Type 3: one GD iteration by hand (slide)</h3>
   <p>Predict RR-CHD from BMI (x1) and Diastolic BP (x2). α = 0.02, start w = (w0, w1, w2) = (5, −0.03, −0.03), n = 3.</p>
-  <table>
+  <div class="tw"><table>
     <tr><th class="num">BMI x1</th><th class="num">Diastolic x2</th><th class="num">y</th><th class="num">ŷ = 5 − 0.03x1 − 0.03x2</th><th class="num">e = ŷ − y</th><th class="num">e·x1</th><th class="num">e·x2</th></tr>
     <tr><td class="num">35</td><td class="num">80</td><td class="num">1.81</td><td class="num">1.55</td><td class="num">−0.26</td><td class="num">−9.10</td><td class="num">−20.80</td></tr>
     <tr><td class="num">25</td><td class="num">80</td><td class="num">1.22</td><td class="num">1.85</td><td class="num">+0.63</td><td class="num">+15.75</td><td class="num">+50.40</td></tr>
     <tr><td class="num">30</td><td class="num">100</td><td class="num">1.71</td><td class="num">1.10</td><td class="num">−0.61</td><td class="num">−18.30</td><td class="num">−61.00</td></tr>
     <tr><th colspan="4">Sums</th><th class="num">−0.24</th><th class="num">−11.65</th><th class="num">−31.40</th></tr>
-  </table>
+  </table></div>
   <div class="f">α/n = 0.02/3 = 0.006667
 w0 = 5     − 0.006667·(−0.24)  = 5.0016
 w1 = −0.03 − 0.006667·(−11.65) = 0.0477
@@ -442,11 +472,11 @@ Polynomial: φj = x^j         Gaussian: φj = exp(−(x − μj)² / 2s²)      
   <div class="f">Ridge (L2):   J + (λ/2) Σ θj²        update: θj := θj(1 − αλ) − α(1/n)Σ(h − y)xj
 Lasso (L1):   J + λ Σ |θj|           update: θj := θj − α(1/n)Σ(h − y)xj − αλ·sign(θj)
 Elastic Net:  J + rλΣ|θj| + ((1 − r)λ/2)Σθj²     (r = 0 → Ridge, r = 1 → Lasso)</div>
-  <table>
+  <div class="tw"><table>
     <tr><th>Ridge (L2)</th><th>Lasso (L1)</th></tr>
     <tr><td>Shrinks weights toward 0, never exactly to 0</td><td>Pushes some weights to <b>exactly 0</b>, so it also selects features</td></tr>
     <tr><td>Good when all features matter a little</td><td>Good when only a few features matter</td></tr>
-  </table>
+  </table></div>
   <p>Huge λ → every θj ≈ 0 → a flat line (underfit). λ = 0 → ordinary regression (may overfit).</p>
 </section>
 
@@ -507,7 +537,7 @@ Odds ratio for CGPA = e^0.3 = 1.35  →  each extra CGPA point multiplies the od
       <label>FP <input type="number" id="cmFP" value="0"></label><label>TN <input type="number" id="cmTN" value="990"></label>
     </div>
     <div class="controls"><button data-cm="0,10,0,990">Slide: "predict all negative"</button><button data-cm="10,0,500,490">Slide: model 2</button><button data-cm="99,1,10,990">Slide: T3 medium skew</button></div>
-    <table style="max-width:420px"><tr><th></th><th>Predicted +</th><th>Predicted −</th></tr><tr><th>Actual +</th><td id="cmc1"></td><td id="cmc2"></td></tr><tr><th>Actual −</th><td id="cmc3"></td><td id="cmc4"></td></tr></table>
+    <div class="tw"><table style="max-width:420px"><tr><th></th><th>Predicted +</th><th>Predicted −</th></tr><tr><th>Actual +</th><td id="cmc1"></td><td id="cmc2"></td></tr><tr><th>Actual −</th><td id="cmc3"></td><td id="cmc4"></td></tr></table></div>
     <div class="tiles" id="cmTiles"></div>
   </div>
   <div class="f">Accuracy    = (TP + TN) / all
@@ -525,7 +555,7 @@ F1          = 2·P·R / (P + R)</div>
     <div class="wd">Slide the threshold. Every instance with score ≥ threshold is predicted +. Watch the highlighted rows and the orange point move.</div>
     <div class="controls"><label>Threshold ≥ <input type="range" id="rocT" min="0" max="8" step="1" value="0"><output id="rocTo"></output></label></div>
     <div class="grid2">
-      <div><table id="rocTable"></table><div class="tiles" id="rocTiles"></div></div>
+      <div><div class="tw"><table id="rocTable"></table></div><div class="tiles" id="rocTiles"></div></div>
       <div><div id="rocPlot"></div><div class="legend"><span style="--c:var(--series-1)">ROC curve</span><span style="--c:var(--series-2)">Current threshold</span><span style="--c:var(--muted)">Random guess</span></div></div>
     </div>
   </div>
@@ -561,7 +591,7 @@ Gini(S) = 1 − Σ pᵢ²                         range 0 to 0.5 for two classes
     <div class="controls" id="dtNodes"></div>
     <div class="grid2">
       <div><div id="dtGain"></div><div id="dtCalc" class="f" style="font-size:13px"></div></div>
-      <div><table id="dtTable" style="font-size:13px"></table></div>
+      <div><div class="tw"><table id="dtTable" style="font-size:13px"></table></div></div>
     </div>
     <div class="wt" style="margin-top:12px">Final tree that ID3 builds:</div>
     <div class="tree" id="dtTree"></div>
@@ -597,10 +627,10 @@ Weighted = (3/10)·0 + (7/10)·0.490 = 0.343       Gain = 0.420 − 0.343 = 0.07
 
   <h3>Overfitting and pruning</h3>
   <div class="eli">A tree that grows until every leaf is pure ends up memorising noise (the "50-node tree" vs "4-node tree" slide). <b>Pruning</b> cuts the tree back so it generalises.</div>
-  <table>
+  <div class="tw"><table>
     <tr><th>Pre-pruning (stop early)</th><th>Post-pruning (grow, then cut)</th></tr>
     <tr><td>Stop splitting during construction when the gain is below a threshold, depth hits a maximum, or there are too few samples. The node becomes a <b>majority-vote leaf</b>.</td><td>Grow the full tree. Then, going <b>bottom-up</b>, replace a subtree with a leaf and check the error on a separate <b>prune (validation) set</b>. If the error goes down (or stays the same), keep it pruned. This is called reduced-error pruning.</td></tr>
-  </table>
+  </table></div>
 
   <h3>MDL: Minimum Description Length</h3>
   <div class="eli">This is Occam's razor in bits. Imagine sending the tree to a friend, plus a list of the examples it gets wrong. Choose the tree that makes the <b>whole message shortest</b>. A small tree with 2 mistakes can beat a huge tree with 0 mistakes.</div>
@@ -613,8 +643,8 @@ They tie at N = 16. Tree 1 wins for N &lt; 16, tree 2 for N &gt; 16. Lower cost 
   <div class="exam">Session 8 also covered: <b>continuous attributes</b> (sort, try every midpoint, keep the lowest weighted entropy; the Annual Income example gives 97.5k); <b>Gini for binary splits only</b> (her convention); <b>pre-pruning</b>: prune if gain ≤ threshold; <b>post-pruning</b>: keep a prune only if validation error strictly drops compared with the previous tree. "You need to do the pruning manually."</div>
 
   <h3>Pros and cons</h3>
-  <table><tr><th>Pros</th><th>Cons</th></tr>
-  <tr><td>Easy to understand; fast to build and to predict; ignores irrelevant features; handles missing values</td><td>Greedy, so it may miss the best tree; each split looks at one feature (boxy boundaries); overfits easily</td></tr></table>
+  <div class="tw"><table><tr><th>Pros</th><th>Cons</th></tr>
+  <tr><td>Easy to understand; fast to build and to predict; ignores irrelevant features; handles missing values</td><td>Greedy, so it may miss the best tree; each split looks at one feature (boxy boundaries); overfits easily</td></tr></table></div>
 </section>
 
 <!-- ============================ M6 ============================ -->
@@ -697,9 +727,9 @@ Distance-weighted: weight wᵢ = 1 / d(x, xᵢ)²       (closer neighbours count
     <div class="controls" id="cm2Presets"></div>
     <div class="grid2">
       <div>
-        <table style="max-width:460px"><tr><th></th><th>TP</th><th>FN</th><th>FP</th><th>TN</th></tr>
+        <div class="tw"><table style="max-width:460px"><tr><th></th><th>TP</th><th>FN</th><th>FP</th><th>TN</th></tr>
         <tr><th>Model A</th><td><input type="number" id="aTP"></td><td><input type="number" id="aFN"></td><td><input type="number" id="aFP"></td><td><input type="number" id="aTN"></td></tr>
-        <tr><th>Model B</th><td><input type="number" id="bTP"></td><td><input type="number" id="bFN"></td><td><input type="number" id="bFP"></td><td><input type="number" id="bTN"></td></tr></table>
+        <tr><th>Model B</th><td><input type="number" id="bTP"></td><td><input type="number" id="bFN"></td><td><input type="number" id="bFP"></td><td><input type="number" id="bTN"></td></tr></table></div>
         <div id="cm2Out"></div>
       </div>
       <div><div id="cm2Plot"></div><div class="legend"><span style="--c:var(--series-1)">Model A</span><span style="--c:var(--series-2)">Model B</span><span style="--c:var(--muted)">Random guess (AUC 0.5)</span></div></div>
@@ -714,7 +744,7 @@ Distance-weighted: weight wᵢ = 1 / d(x, xᵢ)²       (closer neighbours count
 
   <h3 id="mp-coef">Type 4 · Interpreting a regression equation (4–5 marks)</h3>
   <div class="f">Bill = 120 + 7.5·X1 + 45·X2 − 4·X3 + 18·X4        (Regular Set 1)</div>
-  <table>
+  <div class="tw"><table>
     <tr><th>Part</th><th>Model answer</th></tr>
     <tr><td>Intercept 120</td><td>The predicted bill when every feature is 0 (a baseline or fixed charge). It may not be physically meaningful.</td></tr>
     <tr><td>7.5 (kWh)</td><td>Each extra kWh consumed raises the bill by ₹7.5, <b>holding the other features constant</b>. Always write this phrase.</td></tr>
@@ -724,14 +754,14 @@ Distance-weighted: weight wᵢ = 1 / d(x, xᵢ)²       (closer neighbours count
     <tr><td>kWh → Wh</td><td>X1 values become 1000× larger, so the coefficient becomes 1000× smaller: 7.5 → <b>0.0075 per Wh</b>. <b>Predictions do not change</b>; only the scale of the coefficient does. (Water paper, mm → cm: X3 values ÷10, so the coefficient ×10: −6 → <b>−60 per cm</b>. House paper, m² → ft²: 1 m² = 10.764 ft², so 200 → ≈18.58 per ft².)</td></tr>
     <tr><td>Gradient ∂J/∂θ3 = −12</td><td>Negative gradient: <b>increasing θ3 would reduce the cost</b>, so the update θ3 := θ3 − α(−12) <b>increases</b> θ3. The large size (12) means θ3 is still far from its optimum. Gradients near 0 (0.02, 0.001) mean those parameters are almost optimal.</td></tr>
     <tr><td>Largest coefficient = strongest feature?</td><td>X2 (45) has the biggest coefficient, but <b>be careful</b>: the size of a coefficient depends on the feature's <b>units and scale</b> (see the kWh → Wh change). Correlated features (multicollinearity) also distort coefficients. Compare <b>standardised</b> coefficients, after z-scoring the features, before ranking importance.</td></tr>
-  </table>
+  </table></div>
 
   <h3 id="mp-bv">Type 5 · Bias–variance diagnosis (3 marks)</h3>
-  <table>
+  <div class="tw"><table>
     <tr><th>Model</th><th>Numbers</th><th>Diagnosis</th><th>Learning curve says</th><th>More data helps?</th></tr>
     <tr><td>A (2 features)</td><td>Train 61%, test 60%</td><td><b>High bias, low variance</b>: underfitting</td><td>Both curves converge and plateau low (~61%)</td><td><b>No.</b> The model is too simple. Add features or complexity.</td></tr>
     <tr><td>B (47 features + interactions)</td><td>Train 99%, test 67%</td><td><b>Low bias, high variance</b>: overfitting</td><td>Big gap; CV accuracy creeps up slowly</td><td><b>Somewhat.</b> More data narrows the gap but is slow and costly.</td></tr>
-  </table>
+  </table></div>
   <div class="cards">
     <div class="card"><b>Two fixes for B without regularisation</b><small>(1) <b>Feature selection</b>: drop the irrelevant features and interaction terms, so there are fewer parameters that can fit noise. (2) <b>More training data</b>: harder to memorise, so variance falls. Others: early stopping; choosing the model by k-fold cross-validation; bagging or ensembling.</small></div>
     <div class="card"><b>One improved model</b><small>Logistic regression on a <i>moderate</i> set of informative features (word frequencies, sender reputation, plus a few useful interactions), with the feature set or λ chosen by cross-validation. That is richer than A (less bias) and leaner than B (less variance), with train and test accuracy close together.</small></div>
@@ -829,7 +859,7 @@ Margin width = 2 / ‖w‖</div>
   </div>
 
   <h3 id="fx-ens">Ensembles, gradient boosting, GMM, Ridge λ</h3>
-  <table>
+  <div class="tw"><table>
     <tr><th>Topic</th><th>Key answer</th></tr>
     <tr><td>Bagging vs AdaBoost diversity</td><td>Bagging: each tree sees a different <b>bootstrap sample</b> (randomness in the data), and trees train independently in parallel. AdaBoost: learners train <b>sequentially</b> and misclassified points get more weight (diversity driven by errors).</td></tr>
     <tr><td>Random forest's extra randomness</td><td>Each split considers only a <b>random subset of features</b> (about √p, e.g. √30 ≈ 5). Strong features can't dominate every tree, so trees are less correlated and averaging cuts variance more.</td></tr>
@@ -839,7 +869,7 @@ Margin width = 2 / ‖w‖</div>
     <tr><td>Ridge λ = 0 / 0.01 / 10⁴</td><td>0: plain OLS, large unstable coefficients, low bias and high variance. 0.01: mild shrinkage, balanced, usually the best. 10⁴: all coefficients ≈ 0, high bias and underfitting. <b>Ridge never reaches exactly zero</b> (L2 shrinks smoothly), so it does no feature selection; use Lasso for that.</td></tr>
     <tr><td>k-NN regression + LWR (Sample 1)</td><td>Min-max both features → 4 nearest neighbours P7, P2, P1, P6 → mean price = <b>10.0</b>. LWR: kernel K(d) = exp(−d²/2b²), one weighted GD step w += α·Σ K·(y − ŷ)·x (as the sample solution writes it, without 1/n) → ŷ = 7.26. They differ because LWR weights neighbours by distance and fits a local line instead of a flat average.</td></tr>
     <tr><td>Decision-tree overfitting</td><td>An unlimited-depth tree with 1-sample leaves (99% train, 71% test) overfits. Limiting depth to 4 and requiring at least 25 per leaf (86%/83%) restricts complexity, which lowers variance and generalises better.</td></tr>
-  </table>
+  </table></div>
 
   <h3 id="fx-fair">Fairness (3 marks)</h3>
   <div class="cards">
@@ -853,7 +883,7 @@ Margin width = 2 / ‖w‖</div>
   <h2>Assignment 1 guide <span class="tag">due 6 Dec 2026, 23:59</span></h2>
   <p class="lead">Smart-building energy forecasting: predict appliance energy 30 minutes ahead with Linear, Ridge and Lasso. This is a map of what each question tests and how to approach it. The actual analysis on the dataset is yours to do; the dataset files aren't in this folder.</p>
   <div class="warn"><b>Hard rules from the brief:</b> use the given train and test files as they are (no merging or re-splitting) · fit <i>every</i> preprocessing step on the training file only · choose α by cross-validation on the training data only · only Linear, Ridge or Lasso (+ polynomial features) · predict <b>every</b> test row · set random seeds · run it on BITS Virtual Lab and include the screenshot (0.5 marks).</div>
-  <table>
+  <div class="tw"><table>
     <tr><th>Q</th><th class="num">Marks</th><th>What it tests</th><th>Approach and what to look for</th></tr>
     <tr><td>VL</td><td class="num">0.5</td><td>Proof of execution</td><td>Screenshot showing the Virtual Lab, your ID, the notebook and an executed output.</td></tr>
     <tr><td>Q1</td><td class="num">0.75</td><td>Data quality (M2)</td><td>Size, target distribution (energy is usually right-skewed), missing values, categoricals. Use the data dictionary's <b>sensor locations</b>: an outdoor sensor can read below 0°C, but an indoor one at −20°C is a fault; humidity above 100% is impossible; look for sentinel codes; look for "<b>stuck</b>" sensors (the same value repeated for hours), which are faulty without being extreme. Treatment: mark faults as missing, then impute with training-set statistics.</td></tr>
@@ -865,7 +895,7 @@ Margin width = 2 / ‖w‖</div>
     <tr><td>Q8</td><td class="num">0.5</td><td>Critiquing AI advice with evidence</td><td>"Drop rows with missing values": you <b>must predict every test row</b>, so dropping can't work at test time and also throws away training data. Consider MODIFY (impute) and run the experiment. "Remove IQR outliers": high-demand spikes are <b>real</b> and are what the business cares about; removing them biases the model low on exactly those cases. Consider REJECT for the target and MODIFY (domain-based fault rules) for sensors. Each decision needs a before/after experiment.</td></tr>
     <tr><td>Q9</td><td class="num">0.5</td><td>Error analysis by segment</td><td>Split the test set at 210 Wh. Report MAE, RMSE and <b>mean signed error</b> (prediction − actual) per group. Expect large negative bias on high demand (under-prediction), which overall averages hide.</td></tr>
     <tr><td>Q10</td><td class="num">0.25</td><td>Recommendation (≤ 150 words)</td><td>Model chosen → the number that supports it (vs the baseline) → one limitation (e.g. under-predicts spikes) → one next step (e.g. lag features or a target transform).</td></tr>
-  </table>
+  </table></div>
   <div class="f"># Pipeline skeleton (adapt the column lists to the data dictionary)
 from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
@@ -891,7 +921,7 @@ print(search.best_params_, report(y_test, search.predict(X_test)))</div>
 <section id="formulas">
   <h2>Formula sheet: memorise all of this</h2>
   <p class="lead">Closed-book exam. Cover the right column and try to recall each formula.</p>
-  <table>
+  <div class="tw"><table>
     <tr><th>Topic</th><th>Formula</th></tr>
     <tr><td>IQR fences</td><td><code>Q1 − 1.5·IQR</code>, <code>Q3 + 1.5·IQR</code>; 3σ: <code>μ ± 3σ</code></td></tr>
     <tr><td>Min-max</td><td><code>(v − min)/(max − min)·(newMax − newMin) + newMin</code></td></tr>
@@ -916,13 +946,13 @@ print(search.best_params_, report(y_test, search.predict(X_test)))</div>
     <tr><td>Split info / gain ratio</td><td><code>−Σ(|Si|/|S|)log₂(|Si|/|S|)</code>; <code>Gain/SplitInfo</code></td></tr>
     <tr><td>MDL</td><td><code>min L(h) + L(D|h)</code>, code length <code>−log₂ p</code></td></tr>
     <tr><td>k-NN distance</td><td><code>√Σ(xi − x'i)²</code>, weights <code>1/d²</code></td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- ============================ ERRORS ============================ -->
 <section id="errors">
   <h2>Mistakes in the slides: don't copy these</h2>
-  <table>
+  <div class="tw"><table>
     <tr><th>Deck</th><th>Slide says</th><th>Correct</th></tr>
     <tr><td>Decision Tree, Problem Type 1 (pp. 23–27)</td><td>E(3,1) = 0.4421 + 0.5 = 0.94</td><td><b>0.311 + 0.5 = 0.811</b></td></tr>
     <tr><td>Decision Tree p. 17</td><td>Gain(S, Wind) = 0.084</td><td><b>0.048</b> (p. 15 and Mitchell)</td></tr>
@@ -933,7 +963,7 @@ print(search.best_params_, report(y_test, search.predict(X_test)))</div>
     <tr><td>Linear Regression p. 71</td><td>3 dummies for 3 categories plus an intercept</td><td>Use <b>k − 1</b> dummies (the dummy-variable trap)</td></tr>
     <tr><td>Workflow (CS-2) IQR exercise</td><td>Data lists "2"</td><td>Should be <b>12</b> (the sorted list uses 12)</td></tr>
     <tr><td>Workflow (CS-2) 3-sigma</td><td>99% within μ ± 3σ</td><td><b>≈99.7%</b></td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- ============================ QUIZ ============================ -->
@@ -1296,7 +1326,7 @@ function parseCSV(t){const lines=t.split(/\n/).map(l=>l.trim()).filter(l=>l);con
 const f4=v=>isFinite(v)?(+v).toFixed(4):String(v);
 const list=s=>(s||'').split(',').map(x=>x.trim()).filter(x=>x);
 function presetButtons(boxId,presets,load){const box=$(boxId);presets.forEach(p=>{const b=document.createElement('button');b.textContent=p.name;b.onclick=()=>{[...box.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');load(p);};box.appendChild(b);});}
-function tbl(head,rows){return '<table><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</table>';}
+function tbl(head,rows){return '<div class="tw"><table><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</table></div>';}
 const errBox=m=>`<div class="warn">${m}</div>`;
 
 /* ---------- Gradient descent solver ---------- */

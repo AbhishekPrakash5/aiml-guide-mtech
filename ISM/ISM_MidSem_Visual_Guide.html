@@ -142,6 +142,36 @@ textarea{font:13.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;padding:8px 10px
 
 textarea{font:inherit}
 </style>
+<style id="mobile-fix">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.6em 0; }
+.tw > table { margin: 0; }
+[class*=grid] > *, .cols > *, .two > *, .controls > * { min-width: 0; }
+pre { overflow-x: auto; max-width: 100%; }
+img, svg, canvas, video, iframe { max-width: 100%; height: auto; }
+a, code { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  [id] { scroll-margin-top: 56px; }
+  #top-bar { right: 8px !important; bottom: 10px !important; gap: 6px !important; }
+  #top-bar a { white-space: nowrap; padding: 6px 10px !important; font-size: 13px !important; }
+  main, article, .content, .wrap, .container { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 1.45rem !important; line-height: 1.25; }
+  h2 { font-size: 1.22rem !important; }
+  h3 { font-size: 1.08rem !important; }
+  table { font-size: 13.5px; }
+  th, td { padding: 5px 7px !important; }
+  td, th { min-width: 3.5em; }
+  blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; }
+  pre { font-size: 12.5px; }
+  details summary { padding: 6px 0; }
+  .grid, .cards { grid-template-columns: 1fr !important; }
+  .grid2, .grid3, .two, .cols { grid-template-columns: 1fr !important; }
+  .controls, .controls label, .controls > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .controls input, .controls select, .controls button, input[type=range], select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .card, .box, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+</style>
 </head>
 <body>
 <div id="tt"></div>
@@ -205,7 +235,7 @@ textarea{font:inherit}
 <section id="exam">
   <h2>Exam playbook <span class="tag">from the 2 past mid-sem papers</span></h2>
   <p class="lead">Both EC-2 papers had 6 questions, <b>30 marks, 2 hours, closed book</b>. Full solutions are in <a href="#papers">Past papers (solved)</a>.</p>
-  <table>
+  <div class="tw"><table>
     <tr><th>Q</th><th>Question type</th><th class="num">Marks</th><th>Practise with</th></tr>
     <tr><td>1</td><td>Five-number summary, IQR outliers, interpretation (sometimes plus a small total-probability part)</td><td class="num">5</td><td><a href="#t2">Descriptive solver</a></td></tr>
     <tr><td>2</td><td>Venn diagram with 2 or 3 sets: only, exactly one/two, given, "comment"</td><td class="num">5–6</td><td><a href="#t3">Venn solvers</a></td></tr>
@@ -213,11 +243,11 @@ textarea{font:inherit}
     <tr><td>4</td><td>Continuous pdf: is it valid, P(a&lt;X&lt;b), E(X), Var(X), interpret</td><td class="num">5</td><td><a href="#t8">S5 section</a></td></tr>
     <tr><td>5–6</td><td>Naïve Bayes classification (5M), Bayes theorem (3M), Normal / normal approximation (2M)</td><td class="num">10</td><td><a href="#t7">NB solvers</a> · <a href="#t6">Bayes solver</a> · <a href="#t10">Normal solver</a></td></tr>
     <tr><td>New</td><td>Session 7 up to the CLT (sampling methods, sampling distribution of x̄ and p̂, finite population correction) and joint distributions. Not in the 2025-26 papers but in this syllabus; expect a question. Confidence intervals and hypothesis testing are excluded</td><td class="num">?</td><td><a href="#t11">Sampling solver</a> · <a href="#t13">Joint</a></td></tr>
-  </table>
+  </table></div>
   <div class="eli">Six patterns cover almost the whole paper: <b>outliers and the five-number summary, Venn, binomial/Poisson, pdf, Naïve Bayes, and Bayes + Normal</b>. Every paper ends each question with an "interpret / comment" part worth 1 mark. Always write a sentence in plain English about what the number means for the business.</div>
   <h3>Suggested plan (ISM Sat 26 Dec 9–11 am, MFML 1–3 pm; ML and DNN Sun 27; matches MidSem_Master_Plan.md)</h3>
   <p>No ISM before Thursday: Wed 23 goes to ML and DNN. On Fri 25, ISM is only marking the paper (10 min) and the formula sheet at night.</p>
-  <table>
+  <div class="tw"><table>
     <tr><th>When</th><th>Focus</th><th>Do</th></tr>
     <tr><td>Thu 24 morning</td><td>Topics 1–8 (S1–S3): descriptive stats, five-number summary, probability rules, Venn, combinations, conditional probability</td><td>Webinar 1 problems, checked with the solvers</td></tr>
     <tr><td>Thu 24 afternoon</td><td>Topics 9–13 (S4–S6): Bayes, Naïve Bayes, pdf/E/Var, binomial/Poisson, normal</td><td>Webinar 2 problems 1–13 (mostly past EC-2 questions)</td></tr>
@@ -225,7 +255,7 @@ textarea{font:inherit}
     <tr><td>Thu 24 late evening</td><td>One past mid-sem, timed (2 h; EC-2 2026 first)</td><td>Short of time? Do only its Naïve Bayes, Bayes + normal, and binomial/Poisson questions</td></tr>
     <tr><td>Fri 25, first 10 min</td><td>Mark Thursday's paper</td><td>List the mistakes; the rest of Friday is MFML</td></tr>
     <tr><td>Fri 25 before bed</td><td>Formula sheet from memory</td><td>No study on Sat morning: the paper starts at 9</td></tr>
-  </table>
+  </table></div>
   <div class="exam">Define your events in words first ("Let D = defective, M₁ = machine 1"), write the formula, and only then substitute numbers. Method marks come from those lines.</div>
   <details><summary><b>Later in the course (EC-3, open book, 40%): preview</b></summary>
   <div class="warn"><b>Not in the mid-sem (EC-3 later):</b> point and interval estimation, confidence intervals, margin of error, sample size (Session 7 slides 43–60) and hypothesis testing.</div>
@@ -244,13 +274,13 @@ textarea{font:inherit}
         <li><span class="node">Quantitative (numbers)</span>
         <ul><li><span class="node leaf-yes">Discrete</span> <span class="edge">counted: children, defects</span></li>
             <li><span class="node leaf-yes">Continuous</span> <span class="edge">measured: weight, time</span></li></ul></li></ul></li></ul></div>
-    <table>
+    <div class="tw"><table>
       <tr><th>Level</th><th>Meaningful</th><th>Test</th></tr>
       <tr><td><b>Nominal</b></td><td>= ≠</td><td>Can I order them? No</td></tr>
       <tr><td><b>Ordinal</b></td><td>&lt; &gt;</td><td>Order yes; gap a fixed number? No</td></tr>
       <tr><td><b>Interval</b></td><td>+ −</td><td>Is 0 a real "none"? No (°C, °F, year)</td></tr>
       <tr><td><b>Ratio</b></td><td>× ÷</td><td>Is 0 a real "none"? Yes (kg, age, ₹, time)</td></tr>
-    </table>
+    </table></div>
   </div>
   <div class="eli"><b>Ratio needs a true zero.</b> 0 kg means no weight, so 10 kg really is twice 5 kg. 0 °C isn't "no temperature", so 20 °C is <i>not</i> twice 10 °C. Convert to Fahrenheit and the "ratio" changes: 68 °F / 50 °F = 1.36. A real ratio can't depend on the unit.</div>
   <div class="widget"><div class="wt">Quick classifier drill</div><div class="wd">Pick the level for each variable, then press Check.</div><div id="drill"></div><button id="drillBtn">Check</button> <span id="drillOut"></span></div>
@@ -264,10 +294,10 @@ textarea{font:inherit}
   <div class="grid2">
   <div>
   <h4>Centre</h4>
-  <table><tr><th>Measure</th><th>Use when</th><th>Weakness</th></tr>
+  <div class="tw"><table><tr><th>Measure</th><th>Use when</th><th>Weakness</th></tr>
   <tr><td>Mean Σx/n</td><td>Symmetric, no outliers</td><td>Dragged by extremes</td></tr>
   <tr><td>Median</td><td>Skewed or has outliers</td><td>Ignores sizes</td></tr>
-  <tr><td>Mode</td><td>Nominal data</td><td>May not be unique</td></tr></table>
+  <tr><td>Mode</td><td>Nominal data</td><td>May not be unique</td></tr></table></div>
   </div><div>
   <h4>Shape</h4>
   <svg class="plot" viewBox="0 0 420 150" id="skewSvg"></svg>
@@ -351,13 +381,13 @@ Only A = P(A) − P(A∩B)      Exactly one = P(A) + P(B) − 2P(A∩B)      Nei
 <!-- ============================ T5 ============================ -->
 <section id="t5">
   <h2>Mutually exclusive vs independent <span class="tag">Sessions 2–3</span></h2>
-  <table>
+  <div class="tw"><table>
     <tr><th></th><th>Mutually exclusive</th><th>Independent</th></tr>
     <tr><td>Meaning</td><td>Can't happen together</td><td>One doesn't change the other's probability</td></tr>
     <tr><td>Formula</td><td>P(A ∩ B) = 0</td><td>P(A ∩ B) = P(A)·P(B), i.e. P(A|B) = P(A)</td></tr>
     <tr><td>Picture</td><td>Circles apart</td><td>Circles overlap by exactly P(A)·P(B)</td></tr>
     <tr><td>Example</td><td>One coin: Heads and Tails</td><td>Two different coin tosses</td></tr>
-  </table>
+  </table></div>
   <div class="eli">If both events have non-zero probability, mutually exclusive events are <b>never</b> independent. Once A happens, B is impossible, so knowing A changed P(B) to 0. Proof: independence would need P(A)P(B) = 0, but both are positive. (Assignment Q2.3 asks for exactly this.)</div>
   <div class="widget">
     <div class="wt">Parallel vs series systems (independent parts)</div>
@@ -432,14 +462,14 @@ Laplace, text:         P(w | C) = (N<sub>wC</sub> + 1) / (N<sub>C</sub> + T)    
 <!-- ============================ T8 ============================ -->
 <section id="t8">
   <h2>Random variables: pmf, pdf, E(X) and Var(X) <span class="tag">Session 5</span></h2>
-  <table>
+  <div class="tw"><table>
     <tr><th></th><th>Discrete</th><th>Continuous</th></tr>
     <tr><td>Valid if</td><td>p(x) ≥ 0 and Σp(x) = 1</td><td>f(x) ≥ 0 and ∫f(x)dx = 1</td></tr>
     <tr><td>P(a ≤ X ≤ b)</td><td>add the p(x)</td><td>area: ∫ₐᵇ f(x)dx</td></tr>
     <tr><td>E[X]</td><td>Σ x·p(x)</td><td>∫ x·f(x)dx</td></tr>
     <tr><td>Var(X)</td><td colspan="2">E[X²] − (E[X])²</td></tr>
     <tr><td>CDF F(x)</td><td>running total P(X ≤ x)</td><td>∫ from the start up to x</td></tr>
-  </table>
+  </table></div>
   <div class="eli">The <b>expected value</b> is a long-run average: if you repeated the experiment many times, the average outcome would approach E[X]. A game is <b>fair</b> if E[gain] = 0. For continuous X, P(X = exactly a) = 0, so &lt; and ≤ give the same answer.</div>
   <div class="widget">
     <div class="wt">Discrete distribution solver</div>
@@ -473,9 +503,9 @@ mean np, variance npq</div>
 mean = variance = λ</div>
   <small>Rescale λ to the interval asked. Approximates the binomial with λ = np when n ≥ 100 and np ≤ 10.</small>
   </div></div>
-  <table><tr><th>Words</th><th>Maths</th><th>Compute</th></tr>
+  <div class="tw"><table><tr><th>Words</th><th>Maths</th><th>Compute</th></tr>
     <tr><td>at most 3</td><td>X ≤ 3</td><td>P(0)+…+P(3)</td></tr><tr><td>fewer than 3</td><td>X ≤ 2</td><td>P(0)+P(1)+P(2)</td></tr>
-    <tr><td>at least 3</td><td>X ≥ 3</td><td>1 − [P(0)+P(1)+P(2)]</td></tr><tr><td>more than 4</td><td>X ≥ 5</td><td>1 − [P(0)+…+P(4)]</td></tr></table>
+    <tr><td>at least 3</td><td>X ≥ 3</td><td>1 − [P(0)+P(1)+P(2)]</td></tr><tr><td>more than 4</td><td>X ≥ 5</td><td>1 − [P(0)+…+P(4)]</td></tr></table></div>
   <div class="widget">
     <div class="wt">Distribution solver</div>
     <div class="controls">
@@ -511,12 +541,12 @@ Normal approximation to binomial (only if np ≥ 15 and nq ≥ 15): μ = np, σ 
   <div class="warn">σ is the standard deviation, not the variance. If you're told "variance 1.44", then σ = 1.2. For "greater than", remember 1 − Φ.</div>
   <h3>Chi-square, t and F distributions <span class="tag">Session 6 slides 39–43 · NOT in mid-sem</span></h3>
   <div class="warn"><b>Skip for the mid-sem.</b> The professor skipped these slides: "there won't be any questions, any nothing will be there, because these we are going to use in the after mid-semester" (Lecture 8, 1:57:08). Kept here for EC-3.</div>
-  <table>
+  <div class="tw"><table>
     <tr><th></th><th>Built from</th><th>Shape</th><th>Used for</th></tr>
     <tr><td><b>χ²(k)</b></td><td>z₁² + z₂² + … + z<sub>k</sub>², with z<sub>i</sub> independent N(0, 1)</td><td>Not symmetric (right-skewed); 0 to ∞, never negative; depends only on k</td><td>Sampling distribution of the variance, ANOVA, goodness of fit, estimation and testing</td></tr>
     <tr><td><b>Student's t(k)</b></td><td>z / √(χ²<sub>k</sub>/k): "normal over root chi-square upon df". For a mean: t = (x̄ − μ)/(s/√n), df = n − 1</td><td>Bell-shaped like the normal but <b>heavier tails</b>; tends to the normal as df grows</td><td>Sampling distribution of the mean when <b>σ is unknown</b> (small samples)</td></tr>
     <tr><td><b>F(ν₁, ν₂)</b> (Fisher)</td><td>(S₁²/σ₁²)/(S₂²/σ₂²): a ratio of two chi-squares over their df; ν₁ = n₁ − 1, ν₂ = n₂ − 1</td><td>Non-negative, right-skewed, two df</td><td><b>Comparing two variances</b>; with σ's unknown F = S₁²/S₂², larger variance on top</td></tr>
-  </table>
+  </table></div>
   <div class="eli">χ² = sum of squared z's. t = z ÷ √(χ²/df). F = (χ²/df) ÷ (χ²/df). Use z for a sample mean when σ is known; use t (df = n − 1) when σ is unknown and n is small.</div>
   </section>
 
@@ -526,17 +556,17 @@ Normal approximation to binomial (only if np ≥ 15 and nq ≥ 15): μ = np, σ 
   <p class="lead">We measure a <b>sample</b>, compute a <b>statistic</b> (x̄, s², p̂) and use it to estimate the population's <b>parameter</b> (μ, σ², P). The sampling distribution says how much that statistic wobbles from sample to sample.</p>
   <div class="grid2">
   <div><h4>Probability sampling</h4>
-  <table><tr><th>Method</th><th>How</th></tr>
+  <div class="tw"><table><tr><th>Method</th><th>How</th></tr>
   <tr><td>Simple random</td><td>Equal chance, unit by unit (homogeneous population)</td></tr>
   <tr><td>Systematic</td><td>Ordered list, random start, then every k-th unit, k = N/n</td></tr>
   <tr><td>Stratified</td><td>Split a heterogeneous population into homogeneous strata; sample each in proportion to its size</td></tr>
-  <tr><td>Multistage</td><td>Sample in stages: states → districts → households</td></tr></table></div>
+  <tr><td>Multistage</td><td>Sample in stages: states → districts → households</td></tr></table></div></div>
   <div><h4>Non-probability sampling</h4>
-  <table><tr><th>Method</th><th>How</th></tr>
+  <div class="tw"><table><tr><th>Method</th><th>How</th></tr>
   <tr><td>Purposive / judgement</td><td>Researcher hand-picks units</td></tr>
   <tr><td>Convenience</td><td>Whoever is easiest to reach</td></tr>
   <tr><td>Quota</td><td>Fill fixed quotas per group, non-randomly</td></tr>
-  <tr><td>Snowball</td><td>Participants recruit the next ones</td></tr></table></div>
+  <tr><td>Snowball</td><td>Participants recruit the next ones</td></tr></table></div></div>
   </div>
   <div class="f">Stratified (slide 14): strata 2000, 6000, 1000 (N = 9000), n = 1500
   2000 × 1500/9000 = 333.3 → 333      6000 × 1500/9000 = 1000      1000 × 1500/9000 = 166.7 → 167</div>
@@ -577,10 +607,10 @@ Ex 3: μ 448, σ 21, n 49 → SE 3;  z = −2.33, −0.67;  P = 0.9901 − 0.748
 Ex 4: N 350, n 45 (n/N = 0.129 → FPC) → SE 1.2373 × 0.9348 = 1.1567;  z = 2.07;  P(x̄ &lt; 40) = 0.9808
 Proportion: P 0.6, n 120 (nP 72, nq 48 &gt; 15) → SE √(0.24/120) = 0.0447;  z = −2.24;  P(p̂ ≥ 0.5) = 0.9875
 PP2: μ 3.10, σ 0.40, n 16 → SE 0.10;  P(x̄ ≥ 3) = 0.8413;  85th percentile 3.10 + 1.04(0.10) = 3.204;  n 64 → 3.152</div>
-  <table><tr><th>Election (PP3): true P</th><th>n = 100: P(p̂ &gt; 0.55)</th><th>n = 400: P(p̂ &gt; 0.55)</th></tr>
+  <div class="tw"><table><tr><th>Election (PP3): true P</th><th>n = 100: P(p̂ &gt; 0.55)</th><th>n = 400: P(p̂ &gt; 0.55)</th></tr>
   <tr><td>0.501</td><td>z 0.98 → 0.1635</td><td>z 1.96 → 0.0250</td></tr>
   <tr><td>0.60</td><td>z −1.02 → 0.8461</td><td>z −2.04 → 0.9793</td></tr>
-  <tr><td>0.49</td><td>z 1.20 → 0.1151</td><td>z 2.40 → 0.0082</td></tr></table>
+  <tr><td>0.49</td><td>z 1.20 → 0.1151</td><td>z 2.40 → 0.0082</td></tr></table></div>
   <div class="warn">Use σ/√n for a <b>sample mean</b> and plain σ for <b>one item</b> (Normal section). The proportion SE uses the population P, not p̂. Apply the FPC whenever N is given and n/N &gt; 0.05.</div>
 </section>
 
@@ -593,11 +623,11 @@ Conditional: P(X = x | Y = y) = f(x,y)/h(y)
 Independent ⇔ f(x,y) = g(x)·h(y) for EVERY cell</div>
   <div class="eli">A joint table is a 2-way frequency table turned into probabilities. The <b>marginals</b> are the row and column totals written in the margins. A <b>conditional</b> divides a cell by the "given" total. One cell where f ≠ g·h is enough to say "not independent".</div>
   <h4>Problem 14 (EC-2 Regular, Jan 2024)</h4>
-  <table><tr><th>Y \ X</th><th>0</th><th>1</th><th>2</th><th>3</th><th>h(y)</th></tr>
+  <div class="tw"><table><tr><th>Y \ X</th><th>0</th><th>1</th><th>2</th><th>3</th><th>h(y)</th></tr>
   <tr><td>0</td><td>0.05</td><td>0.25</td><td>0.05</td><td>0</td><td><b>0.35</b></td></tr>
   <tr><td>1</td><td>0.05</td><td>0.15</td><td>0.05</td><td>0.05</td><td><b>0.30</b></td></tr>
   <tr><td>2</td><td>0.10</td><td>0.15</td><td>0.10</td><td>0</td><td><b>0.35</b></td></tr>
-  <tr><td><b>g(x)</b></td><td><b>0.20</b></td><td><b>0.55</b></td><td><b>0.20</b></td><td><b>0.05</b></td><td>1 ✓</td></tr></table>
+  <tr><td><b>g(x)</b></td><td><b>0.20</b></td><td><b>0.55</b></td><td><b>0.20</b></td><td><b>0.05</b></td><td>1 ✓</td></tr></table></div>
   <div class="f">P(X &lt; 2 | Y &lt; 2) = (0.05 + 0.25 + 0.05 + 0.15)/(0.35 + 0.30) = 0.50/0.65 = 10/13 = 0.7692
 P(X &lt; 2 | Y = 1) = (0.05 + 0.15)/0.30 = 2/3 = 0.6667
 Independent? f(0,0) = 0.05 but g(0)h(0) = 0.20 × 0.35 = 0.07 → NOT independent</div>
@@ -625,11 +655,11 @@ Value:    18  19  19  20  20  21  22  22  23  24  25  67</div>
   <p><a href="#t2">Load it into the solver</a> to see the box plot.</p>
 
   <h3>Q1.1 Variable and scale classification</h3>
-  <table><tr><th>Attribute</th><th>Type</th><th>Discrete / continuous</th><th>Level</th></tr>
+  <div class="tw"><table><tr><th>Attribute</th><th>Type</th><th>Discrete / continuous</th><th>Level</th></tr>
   <tr><td>Shipping Tier</td><td>Qualitative</td><td>Discrete (3 categories)</td><td>Ordinal (Standard &lt; Express &lt; Same-Day)</td></tr>
   <tr><td>Region Code</td><td>Qualitative</td><td>Discrete</td><td>Nominal (just labels, no order)</td></tr>
   <tr><td>Package Weight</td><td>Quantitative</td><td>Continuous</td><td>Ratio (0 kg = no weight)</td></tr>
-  <tr><td>Temperature °C</td><td>Quantitative</td><td>Continuous</td><td>Interval (0 °C is not "no heat")</td></tr></table>
+  <tr><td>Temperature °C</td><td>Quantitative</td><td>Continuous</td><td>Interval (0 °C is not "no heat")</td></tr></table></div>
   <div class="eli"><b>Why ratios work for weight but not temperature:</b> 10 kg really is twice 5 kg, because 0 kg is a true zero, and the ×2 survives a change of units. But 20 °C is not "twice" 10 °C: in Fahrenheit they are 68 °F and 50 °F, and 68/50 = 1.36, not 2. A real ratio can't change with the unit.</div>
 
   <h3>Q1.2 Mean, median, mode</h3>
@@ -663,12 +693,12 @@ The single 67-hr delivery pulls the mean right → long right tail
   <div class="f">Range = Max − Min = 67 − 18 = 49 hours
 
 SS = Σ(x − x̄)²   with x̄ = 25</div>
-  <table><tr><th>x</th><th>x − 25</th><th>(x − 25)²</th></tr>
+  <div class="tw"><table><tr><th>x</th><th>x − 25</th><th>(x − 25)²</th></tr>
   <tr><td>18</td><td>−7</td><td>49</td></tr><tr><td>19</td><td>−6</td><td>36</td></tr><tr><td>19</td><td>−6</td><td>36</td></tr>
   <tr><td>20</td><td>−5</td><td>25</td></tr><tr><td>20</td><td>−5</td><td>25</td></tr><tr><td>21</td><td>−4</td><td>16</td></tr>
   <tr><td>22</td><td>−3</td><td>9</td></tr><tr><td>22</td><td>−3</td><td>9</td></tr><tr><td>23</td><td>−2</td><td>4</td></tr>
   <tr><td>24</td><td>−1</td><td>1</td></tr><tr><td>25</td><td>0</td><td>0</td></tr><tr><td>67</td><td>42</td><td>1764</td></tr>
-  <tr><td><b>Total</b></td><td><b>0 ✓</b></td><td><b>1974</b></td></tr></table>
+  <tr><td><b>Total</b></td><td><b>0 ✓</b></td><td><b>1974</b></td></tr></table></div>
   <div class="f">SS = 1974
 Check: Σx² = 324+361+361+400+400+441+484+484+529+576+625+4489 = 9474
        SS = Σx² − (Σx)²/n = 9474 − 300²/12 = 9474 − 7500 = 1974 ✓
@@ -706,11 +736,11 @@ Without 67 (n = 11):
    SS  = 4985 − 4935.36 = 49.64
    s²  = 49.64 / 10 = 4.964        s = √4.964 = 2.23 hours
    Median = 6th value = 21,  Q1 (pos 3) = 19,  Q3 (pos 9) = 23,  IQR = 4</div>
-  <table><tr><th>Measure</th><th>With 67</th><th>Without 67</th><th>Change</th></tr>
+  <div class="tw"><table><tr><th>Measure</th><th>With 67</th><th>Without 67</th><th>Change</th></tr>
   <tr><td>Mean</td><td>25.00</td><td>21.18</td><td>−3.82 (≈ 15%)</td></tr>
   <tr><td>Std dev</td><td>13.40</td><td>2.23</td><td>about 6× smaller</td></tr>
   <tr><td>Median</td><td>21.5</td><td>21</td><td>−0.5</td></tr>
-  <tr><td>IQR</td><td>4.5</td><td>4</td><td>almost unchanged</td></tr></table>
+  <tr><td>IQR</td><td>4.5</td><td>4</td><td>almost unchanged</td></tr></table></div>
   <p>Parametric summaries (mean, SD) use every value's size, so one extreme point drags them; the SD most of all, because deviations are squared (67 alone gives 1764 of the 1974 SS, 89%). Non-parametric summaries (median, IQR) use only positions, so they're robust.</p>
   </details>
 
@@ -769,11 +799,11 @@ max = ½ × ½ = ¼</div>
   <details><summary><b>Q3: Clusters (total probability and Bayes)</b></summary>
   <div class="eli"><b>Where the numbers come from:</b> all six inputs are in the question's table. P(A) = 0.50, P(B) = 0.30, P(C) = 0.20 are the routing shares (priors). P(S|A) = 0.02, P(S|B) = 0.05, P(S|C) = 0.12 are the spike rates. Everything else is calculated from these.</div>
   <p><b>Understand it with 1,000 requests first</b> (don't write this part, it just makes the formulas make sense):</p>
-  <table><tr><th>Cluster</th><th>Requests sent there</th><th>Spike rate</th><th>Requests that spike</th></tr>
+  <div class="tw"><table><tr><th>Cluster</th><th>Requests sent there</th><th>Spike rate</th><th>Requests that spike</th></tr>
   <tr><td>A</td><td>50% of 1000 = 500</td><td>2%</td><td>2% of 500 = <b>10</b></td></tr>
   <tr><td>B</td><td>30% of 1000 = 300</td><td>5%</td><td>5% of 300 = <b>15</b></td></tr>
   <tr><td>C</td><td>20% of 1000 = 200</td><td>12%</td><td>12% of 200 = <b>24</b></td></tr>
-  <tr><td><b>Total</b></td><td>1000</td><td></td><td><b>49</b></td></tr></table>
+  <tr><td><b>Total</b></td><td>1000</td><td></td><td><b>49</b></td></tr></table></div>
   <svg viewBox="0 0 520 70" style="width:100%;max-width:520px;display:block;margin:6px 0" role="img" aria-label="Bar of 49 spiking requests split into 10 from A, 15 from B and 24 from C">
     <rect x="10" y="10" width="102" height="30" fill="#7F77DD" opacity=".75"/>
     <rect x="112" y="10" width="153" height="30" fill="#1D9E75" opacity=".75"/>
@@ -808,10 +838,10 @@ P(C|S) = 0.024 / 0.049 = 24/49 = 0.4898
 
 Sum: 10/49 + 15/49 + 24/49 = (10 + 15 + 24)/49 = 49/49 = 1 ✓
 Most likely source: Cluster C (≈ 49%)</div>
-  <table><tr><th>Cluster</th><th>Before the spike (prior)</th><th>After the spike (posterior)</th></tr>
+  <div class="tw"><table><tr><th>Cluster</th><th>Before the spike (prior)</th><th>After the spike (posterior)</th></tr>
   <tr><td>A</td><td>0.50</td><td>0.2041 ↓</td></tr>
   <tr><td>B</td><td>0.30</td><td>0.3061 (about the same)</td></tr>
-  <tr><td>C</td><td>0.20</td><td>0.4898 ↑</td></tr></table>
+  <tr><td>C</td><td>0.20</td><td>0.4898 ↑</td></tr></table></div>
   <p>C handles only 20% of traffic, but its 12% spike rate makes it the most likely culprit; A carries 50% of traffic but has the lowest spike rate.</p>
 
   <h3>Q3.3 Two consecutive spikes</h3>
@@ -828,11 +858,11 @@ P(C | S₁, S₂) = (2.88/49) / (3.83/49)
              = 0.7520</div>
   <h3>Q3.3 Method 2 (check): "both spikes" as one piece of evidence</h3>
   <div class="eli">Same recipe as Q3.1 and Q3.2. Only the evidence changes: "one spike" S becomes "two spikes" S₁ ∩ S₂.</div>
-  <table><tr><th>Recipe step</th><th>One spike (Q3.1–3.2)</th><th>Two spikes (Method 2)</th></tr>
+  <div class="tw"><table><tr><th>Recipe step</th><th>One spike (Q3.1–3.2)</th><th>Two spikes (Method 2)</th></tr>
   <tr><td>① Chance of the evidence if it's this cluster</td><td>P(S | C) = 0.12</td><td>P(S₁ ∩ S₂ | C) = ?</td></tr>
   <tr><td>② Prior × ①</td><td>P(C) × P(S | C)</td><td>P(C) × P(S₁ ∩ S₂ | C)</td></tr>
   <tr><td>③ Add ② over A, B, C</td><td>P(S)</td><td>P(S₁ ∩ S₂)</td></tr>
-  <tr><td>④ Answer = ② ÷ ③</td><td>P(C | S)</td><td>P(C | S₁, S₂)</td></tr></table>
+  <tr><td>④ Answer = ② ÷ ③</td><td>P(C | S)</td><td>P(C | S₁, S₂)</td></tr></table></div>
   <div class="f">Step 1: Bayes with evidence "both spiked"
   P(C | S₁ ∩ S₂) = P(C) × P(S₁ ∩ S₂ | C) / P(S₁ ∩ S₂)
 
@@ -862,10 +892,10 @@ Step 5: divide (Bayes)
   <details><summary><b>Q4: Categorical Naïve Bayes (fraud)</b></summary>
   <div class="eli"><b>Idea:</b> Score(class) = P(class) × P(f₁|class) × P(f₂|class) × P(f₃|class); the larger score wins. One zero likelihood makes the whole product 0. Laplace fix: (count + 1)/(N<sub>C</sub> + k), where <b>k = number of values of that feature</b> (Location 2, Device 3, Amount 3).</div>
   <p>Legitimate = Txn 1–5 (5 rows), Fraud = Txn 6–8 (3 rows). New X = (International, Unknown, Low).</p>
-  <table><tr><th>Feature value</th><th>Count in Legit (of 5)</th><th>Count in Fraud (of 3)</th></tr>
+  <div class="tw"><table><tr><th>Feature value</th><th>Count in Legit (of 5)</th><th>Count in Fraud (of 3)</th></tr>
   <tr><td>Location = International</td><td>1 (Txn 4)</td><td>2 (Txn 6, 7)</td></tr>
   <tr><td>Device = Unknown</td><td><b>0</b></td><td>2 (Txn 6, 8)</td></tr>
-  <tr><td>Amount = Low</td><td>3 (Txn 1, 4, 5)</td><td><b>0</b></td></tr></table>
+  <tr><td>Amount = Low</td><td>3 (Txn 1, 4, 5)</td><td><b>0</b></td></tr></table></div>
   <h3>Task 1: Why unsmoothed Naïve Bayes can't classify X</h3>
   <div class="eli"><b>Recipe:</b> ① write the NB rule ② priors from row counts ③ likelihoods: inside each class, count rows with X's value ④ multiply ⑤ try to compare/normalise and show it breaks ⑥ explain why.</div>
   <div class="f">Step 1: Naïve Bayes rule for X = (International, Unknown, Low)
@@ -879,13 +909,13 @@ Step 2: priors (count rows)
   P(L) = 5/8 = 0.625      P(F) = 3/8 = 0.375
 
 Step 3: likelihood = (rows in class with that value) / (rows in class)</div>
-  <table><tr><th>Class</th><th>Feature</th><th>Values in that class</th><th>Matches</th><th>Likelihood</th></tr>
+  <div class="tw"><table><tr><th>Class</th><th>Feature</th><th>Values in that class</th><th>Matches</th><th>Likelihood</th></tr>
   <tr><td rowspan="3">Legit (Txn 1–5)</td><td>Location</td><td>Dom, Dom, Dom, <b>Intl</b>, Dom</td><td>1</td><td>1/5</td></tr>
   <tr><td>Device</td><td>Mobile, Desktop, Mobile, Desktop, Mobile</td><td><b>0</b></td><td><b>0/5 = 0</b></td></tr>
   <tr><td>Amount</td><td><b>Low</b>, Med, Med, <b>Low</b>, <b>Low</b></td><td>3</td><td>3/5</td></tr>
   <tr><td rowspan="3">Fraud (Txn 6–8)</td><td>Location</td><td><b>Intl</b>, <b>Intl</b>, Dom</td><td>2</td><td>2/3</td></tr>
   <tr><td>Device</td><td><b>Unknown</b>, Mobile, <b>Unknown</b></td><td>2</td><td>2/3</td></tr>
-  <tr><td>Amount</td><td>High, High, High</td><td><b>0</b></td><td><b>0/3 = 0</b></td></tr></table>
+  <tr><td>Amount</td><td>High, High, High</td><td><b>0</b></td><td><b>0/3 = 0</b></td></tr></table></div>
   <div class="f">Step 4: multiply
   Score(L) = 5/8 × 1/5 × 0 × 3/5
            = (5 × 1 × 0 × 3) / (8 × 5 × 5 × 5) = 0/1000 = 0
@@ -923,9 +953,9 @@ Normalised: P(F|X) = 0.01875 / (0.01875 + 0.01116) = 0.01875 / 0.02991 = 0.627, 
 
   <details><summary><b>Q5: Text Naïve Bayes (fake reviews)</b></summary>
   <div class="eli"><b>Idea:</b> features are words. P(word | class) = (count of word in class + 1)/(N<sub>c</sub> + V). <b>Three different counts:</b> priors count <i>reviews</i>; N<sub>c</sub> counts <i>words in a class, repeats included</i>; V counts <i>distinct words across both classes</i>, each once.</div>
-  <table><tr><th>ID</th><th>Review</th><th>Class</th></tr>
+  <div class="tw"><table><tr><th>ID</th><th>Review</th><th>Class</th></tr>
   <tr><td>1</td><td>battery life lasts long</td><td>Genuine</td></tr><tr><td>2</td><td>screen quality looks great</td><td>Genuine</td></tr><tr><td>3</td><td>great battery worth price</td><td>Genuine</td></tr>
-  <tr><td>4</td><td>win free gift click</td><td>Fake</td></tr><tr><td>5</td><td>free bonus price click</td><td>Fake</td></tr><tr><td>6</td><td>win amazing free gift</td><td>Fake</td></tr></table>
+  <tr><td>4</td><td>win free gift click</td><td>Fake</td></tr><tr><td>5</td><td>free bonus price click</td><td>Fake</td></tr><tr><td>6</td><td>win amazing free gift</td><td>Fake</td></tr></table></div>
   <p>New review: <b>"great free battery click"</b></p>
 
   <h3>Task 1: Priors, N<sub>c</sub>, V</h3>
@@ -937,30 +967,30 @@ Step 2: N<sub>c</sub> (words per class, repeats included)
   N<sub>G</sub> = 4 + 4 + 4 = 12          N<sub>F</sub> = 4 + 4 + 4 = 12</div>
   <p><b>Step 3: word frequency tables</b> (used in Task 2):</p>
   <div class="grid2">
-  <table><tr><th>Genuine word</th><th>Count</th></tr>
+  <div class="tw"><table><tr><th>Genuine word</th><th>Count</th></tr>
   <tr><td>battery</td><td>2 (R1, R3)</td></tr><tr><td>great</td><td>2 (R2, R3)</td></tr>
   <tr><td>life, lasts, long, screen, quality, looks, worth, price</td><td>1 each (8)</td></tr>
-  <tr><td><b>Total</b></td><td><b>12 = N<sub>G</sub> ✓</b></td></tr></table>
-  <table><tr><th>Fake word</th><th>Count</th></tr>
+  <tr><td><b>Total</b></td><td><b>12 = N<sub>G</sub> ✓</b></td></tr></table></div>
+  <div class="tw"><table><tr><th>Fake word</th><th>Count</th></tr>
   <tr><td>free</td><td>3 (R4, R5, R6)</td></tr><tr><td>win</td><td>2 (R4, R6)</td></tr><tr><td>gift</td><td>2 (R4, R6)</td></tr><tr><td>click</td><td>2 (R4, R5)</td></tr>
   <tr><td>bonus, price, amazing</td><td>1 each (3)</td></tr>
-  <tr><td><b>Total</b></td><td><b>12 = N<sub>F</sub> ✓</b></td></tr></table>
+  <tr><td><b>Total</b></td><td><b>12 = N<sub>F</sub> ✓</b></td></tr></table></div>
   </div>
   <p><b>Step 4: V</b>, going through the reviews and counting only words not seen before:</p>
-  <table><tr><th>Review</th><th>New words</th><th>Already seen</th><th>Running total</th></tr>
+  <div class="tw"><table><tr><th>Review</th><th>New words</th><th>Already seen</th><th>Running total</th></tr>
   <tr><td>1</td><td>battery, life, lasts, long</td><td>none</td><td>4</td></tr>
   <tr><td>2</td><td>screen, quality, looks, great</td><td>none</td><td>8</td></tr>
   <tr><td>3</td><td>worth, price</td><td>great, battery</td><td>10</td></tr>
   <tr><td>4</td><td>win, free, gift, click</td><td>none</td><td>14</td></tr>
   <tr><td>5</td><td>bonus</td><td>free, price, click</td><td>15</td></tr>
-  <tr><td>6</td><td>amazing</td><td>win, free, gift</td><td>16</td></tr></table>
+  <tr><td>6</td><td>amazing</td><td>win, free, gift</td><td>16</td></tr></table></div>
   <div class="f">V = 16      ("price" is in both classes but counted once)</div>
 
   <h3>Task 2: Smoothed classification</h3>
   <div class="eli"><b>Why smooth:</b> "free" and "click" never appear in Genuine, so unsmoothed P(free | G) = 0/12 = 0 would zero the whole Genuine score (same problem as Q4). Add 1 to every count and V to the denominator, so the V probabilities still sum to 1.</div>
-  <table><tr><th>Word</th><th>Count in Genuine</th><th>Count in Fake</th></tr>
+  <div class="tw"><table><tr><th>Word</th><th>Count in Genuine</th><th>Count in Fake</th></tr>
   <tr><td>great</td><td>2</td><td>0</td></tr><tr><td>free</td><td>0</td><td>3</td></tr>
-  <tr><td>battery</td><td>2</td><td>0</td></tr><tr><td>click</td><td>0</td><td>2</td></tr></table>
+  <tr><td>battery</td><td>2</td><td>0</td></tr><tr><td>click</td><td>0</td><td>2</td></tr></table></div>
   <div class="f">Step 1: P(w | c) = (count(w, c) + 1) / (N<sub>c</sub> + V)
         denominators: Genuine 12 + 16 = 28,  Fake 12 + 16 = 28
 
@@ -1156,7 +1186,7 @@ Independent ⇔ f = g·h in EVERY cell</div>
 <!-- ============================ ERRORS ============================ -->
 <section id="errors">
   <h2>Mistakes in the slides: don't copy these</h2>
-  <table>
+  <div class="tw"><table>
     <tr><th>Where</th><th>Slide says</th><th>Correct</th></tr>
     <tr><td>S4, slide 41 (Species, Height table)</td><td>Tall|S1 = ¾, Short|S1 = ¼</td><td>From the data, S1 has 1 Tall and 3 Short ⇒ <b>Tall|S1 = ¼</b>. The slide's calculation on slide 42 uses ¼, so the final answer (S2) is right.</td></tr>
     <tr><td>S4, Example 1 ("Dear Friend")</td><td>Priors 17/24, 7/24 (then 21/32, 11/32 after smoothing)</td><td>Not wrong, but special: that data is a word list, so the priors are word proportions. When you're given <b>documents</b>, use document counts (S4 Examples 4–5, Assignment Q5).</td></tr>
@@ -1173,7 +1203,7 @@ Independent ⇔ f = g·h in EVERY cell</div>
     <tr><td>Webinar 1, P10(iii)</td><td>0.88</td><td>0.40/0.45 = <b>0.8889</b>.</td></tr>
     <tr><td>Webinar 1, Practice 4 (travellers)</td><td>23% email ∩ cell, 20% cell</td><td>Impossible as printed (a part can't exceed the whole). Only (i) = 0.23/0.40 = <b>0.575</b> is answerable.</td></tr>
     <tr><td>Webinar 2, P18</td><td>Marginals −e^(−x), −e^(−y)</td><td><b>e^(−x)</b> and <b>e^(−y)</b>: a pdf can't be negative.</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- ============================ QUIZ ============================ -->
@@ -1225,7 +1255,7 @@ class Fr{constructor(n,d=1n){if(d<0n){n=-n;d=-d;}const g=bg(n,d)||1n;this.n=n/g;
 /* ================= T1 drill ================= */
 (function(){const items=[['Shipping tier (Standard/Express/Same-Day)','Ordinal'],['Warehouse code BLR-01','Nominal'],['Package weight (kg)','Ratio'],['Temperature (°C)','Interval'],['Customer rating 1–5 stars','Ordinal'],['Number of defects per hour','Ratio'],['Calendar year','Interval'],['Blood group','Nominal']];
   const L=['Nominal','Ordinal','Interval','Ratio'];
-  $('drill').innerHTML='<table>'+items.map((it,i)=>`<tr><td>${it[0]}</td><td><select id="dr${i}"><option value="">–</option>${L.map(l=>`<option>${l}</option>`).join('')}</select></td><td id="drr${i}"></td></tr>`).join('')+'</table>';
+  $('drill').innerHTML='<div class="tw"><table>'+items.map((it,i)=>`<tr><td>${it[0]}</td><td><select id="dr${i}"><option value="">–</option>${L.map(l=>`<option>${l}</option>`).join('')}</select></td><td id="drr${i}"></td></tr>`).join('')+'</table></div>';
   $('drillBtn').onclick=()=>{let ok=0;items.forEach((it,i)=>{const g=$('dr'+i).value===it[1];ok+=g;$('drr'+i).innerHTML=g?'<span class="pill yes">✓</span>':`<span class="pill no">${it[1]}</span>`;});$('drillOut').textContent=ok+' / '+items.length;};
 })();
 
@@ -1261,10 +1291,10 @@ function dsSolve(data){const out=$('dsOut');if(data.length<2){out.innerHTML='<p 
   let h=`<div class="tiles">${[['n',n],['Mean',r4(mean)],['Median',r4(med)],['Mode',modes.length?modes.join(', '):'none'],['s',r4(sd)],['IQR',r4(IQR)]].map(([k,v])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>`;
   h+=`<h4>1 · Sort</h4><p>${s.join(', ')}</p>`;
   h+=`<h4>2 · Centre</h4><p>Σx = ${r4(sum)}, so x̄ = ${r4(sum)}/${n} = <b>${r4(mean)}</b>.<br>Median: n = ${n} is ${n%2?'odd, so take value #'+((n+1)/2):'even, so average values #'+(n/2)+' and #'+(n/2+1)+': ('+s[n/2-1]+' + '+s[n/2]+')/2'} = <b>${r4(med)}</b>.<br>Mode: ${modes.length?modes.join(', ')+' (each appears '+mx+' times)'+(modes.length>1?', so the data is <b>multimodal</b>':''):'no value repeats, so there is no mode'}.<br>Shape: ${skew}${mean>med&&Math.abs(mean-med)>=0.02*Math.max(1,Math.abs(med))?', so the <b>median</b> is the better "typical" value':''}.</p>`;
-  h+=`<h4>3 · Spread</h4><table><tr><th class="num">x</th><th class="num">x − x̄</th><th class="num">(x − x̄)²</th></tr>${s.map(x=>`<tr${kind(x)?' class="hl"':''}><td class="num">${x}</td><td class="num">${r4(x-mean)}</td><td class="num">${r4((x-mean)**2)}</td></tr>`).join('')}<tr><th class="num">Σ</th><th class="num">0</th><th class="num">${r4(SS)}</th></tr></table>`;
+  h+=`<h4>3 · Spread</h4><div class="tw"><table><tr><th class="num">x</th><th class="num">x − x̄</th><th class="num">(x − x̄)²</th></tr>${s.map(x=>`<tr${kind(x)?' class="hl"':''}><td class="num">${x}</td><td class="num">${r4(x-mean)}</td><td class="num">${r4((x-mean)**2)}</td></tr>`).join('')}<tr><th class="num">Σ</th><th class="num">0</th><th class="num">${r4(SS)}</th></tr></table></div>`;
   h+=`<p>Range = ${s[n-1]} − ${s[0]} = <b>${r4(s[n-1]-s[0])}</b>. SS = <b>${r4(SS)}</b> (check: Σx² − (Σx)²/n = ${r4(sumsq)} − ${r4(sum)}²/${n} = ${r4(sumsq-sum*sum/n)}).<br>s² = SS/(n−1) = ${r4(SS)}/${n-1} = <b>${r4(v)}</b>, so s = √${r4(v)} = <b>${r4(sd)}</b>.</p>`;
   h+=`<h4>4 · Five-number summary</h4><p>Q1: ${q1.txt}<br>Q2: ${q2.txt}<br>Q3: ${q3.txt}</p>
-  <table><tr><th>Min</th><th>Q1</th><th>Median</th><th>Q3</th><th>Max</th></tr><tr><td>${s[0]}</td><td>${r4(q1.v)}</td><td>${r4(q2.v)}</td><td>${r4(q3.v)}</td><td>${s[n-1]}</td></tr></table>
+  <div class="tw"><table><tr><th>Min</th><th>Q1</th><th>Median</th><th>Q3</th><th>Max</th></tr><tr><td>${s[0]}</td><td>${r4(q1.v)}</td><td>${r4(q2.v)}</td><td>${r4(q3.v)}</td><td>${s[n-1]}</td></tr></table></div>
   <p>IQR = ${r4(q3.v)} − ${r4(q1.v)} = <b>${r4(IQR)}</b>; QD = IQR/2 = <b>${r4(IQR/2)}</b>.</p>`;
   h+=`<h4>5 · Outliers</h4><p>Inner fences: ${r4(q1.v)} − 1.5×${r4(IQR)} = <b>${r4(lf)}</b> and ${r4(q3.v)} + 1.5×${r4(IQR)} = <b>${r4(uf)}</b>.<br>Outer fences: ${r4(q1.v)} − 3×${r4(IQR)} = <b>${r4(lF)}</b> and ${r4(q3.v)} + 3×${r4(IQR)} = <b>${r4(uF)}</b>.<br>${outs.length?outs.map(x=>`<b>${x}</b> is a <b>${kind(x)}</b> outlier`).join('; '):'All values lie inside the inner fences, so there are <b>no outliers</b>.'}</p>`;
   out.innerHTML=h;drawBox(s,q1.v,q2.v,q3.v,lf,uf,lF,uF,kind);}
@@ -1295,7 +1325,7 @@ function v2(){const t=+$('v2T').value,a=+$('v2A').value,b=+$('v2B').value,ab=+$(
   T(r4(oa),{x:100,y:115,'text-anchor':'middle',class:'lab',style:'font-size:16px;font-weight:600'},g);T(r4(ab),{x:180,y:115,'text-anchor':'middle',class:'lab',style:'font-size:16px;font-weight:600'},g);
   T(r4(ob),{x:260,y:115,'text-anchor':'middle',class:'lab',style:'font-size:16px;font-weight:600'},g);T('neither '+r4(nei),{x:300,y:205,'text-anchor':'middle',class:'lab2'},g);
   let w=nei<-1e-9||oa<-1e-9||ob<-1e-9?`<div class="warn">Inconsistent: a region came out negative.</div>`:Math.abs(nei)>1e-9?`<div class="warn">${r4(nei)} are in neither set. If the question says "everyone is in at least one", the data is inconsistent; state an assumption.</div>`:'';
-  $('v2Out').innerHTML=w+`<table><tr><td>Only A</td><td>${p(oa)}</td></tr><tr><td>Only B</td><td>${p(ob)}</td></tr><tr><td>Both A∩B</td><td>${p(ab)}</td></tr><tr><td>A∪B (at least one)</td><td>${p(u)}</td></tr><tr><td>Exactly one</td><td>${p(oa+ob)}</td></tr><tr><td>Neither</td><td>${p(nei)}</td></tr><tr><td>P(A | B)</td><td>${r4(ab)}/${r4(b)} = <b>${r4(ab/b)}</b></td></tr><tr><td>P(B | A)</td><td>${r4(ab)}/${r4(a)} = <b>${r4(ab/a)}</b></td></tr></table><p class="steps">Independent? P(A)P(B) = ${r4(a/t*b/t)} vs P(A∩B) = ${r4(ab/t)}, so ${Math.abs(a/t*b/t-ab/t)<1e-9?'independent':'dependent'}.</p>`;}
+  $('v2Out').innerHTML=w+`<div class="tw"><table><tr><td>Only A</td><td>${p(oa)}</td></tr><tr><td>Only B</td><td>${p(ob)}</td></tr><tr><td>Both A∩B</td><td>${p(ab)}</td></tr><tr><td>A∪B (at least one)</td><td>${p(u)}</td></tr><tr><td>Exactly one</td><td>${p(oa+ob)}</td></tr><tr><td>Neither</td><td>${p(nei)}</td></tr><tr><td>P(A | B)</td><td>${r4(ab)}/${r4(b)} = <b>${r4(ab/b)}</b></td></tr><tr><td>P(B | A)</td><td>${r4(ab)}/${r4(a)} = <b>${r4(ab/a)}</b></td></tr></table></div><p class="steps">Independent? P(A)P(B) = ${r4(a/t*b/t)} vs P(A∩B) = ${r4(ab/t)}, so ${Math.abs(a/t*b/t-ab/t)<1e-9?'independent':'dependent'}.</p>`;}
 ['v2T','v2A','v2B','v2AB'].forEach(i=>$(i).oninput=v2);v2();
 function v3(){const g=id=>+$(id).value;const t=g('v3T'),A=g('v3A'),B=g('v3B'),C=g('v3C'),AB=g('v3AB'),AC=g('v3AC'),BC=g('v3BC');
   let x,step='';const raw=$('v3ABC').value;
@@ -1309,7 +1339,7 @@ function v3(){const g=id=>+$(id).value;const t=g('v3T'),A=g('v3A'),B=g('v3B'),C=
   const p=v=>`${r4(v)}/${t} = <b>${r4(v/t)}</b>`;const neg=[a,b,c,ab,ac,bc,x].some(v=>v<0);
   $('v3Out').innerHTML=(neg?'<div class="warn">A region is negative, so the inputs are inconsistent.</div>':'')+step+
   `<p class="steps">Fill from the centre: only A∩B = ${AB}−${x} = ${ab}, only A∩C = ${ac}, only B∩C = ${bc}; only A = ${A}−${ab}−${ac}−${x} = ${a}, only B = ${b}, only C = ${c}. Check: total in the circles = ${u}.</p>
-  <table><tr><td>All three</td><td>${p(x)}</td></tr><tr><td>Exactly two</td><td>${p(ab+ac+bc)}</td></tr><tr><td>Exactly one</td><td>${p(a+b+c)}</td></tr><tr><td>Only A / B / C</td><td>${r4(a/t)}, ${r4(b/t)}, ${r4(c/t)}</td></tr><tr><td>A but not C</td><td>${p(a+ab)}</td></tr><tr><td>(A or C) but not B</td><td>${p(a+c+ac)}</td></tr><tr><td>Neither</td><td>${p(nei)}</td></tr></table>`;}
+  <div class="tw"><table><tr><td>All three</td><td>${p(x)}</td></tr><tr><td>Exactly two</td><td>${p(ab+ac+bc)}</td></tr><tr><td>Exactly one</td><td>${p(a+b+c)}</td></tr><tr><td>Only A / B / C</td><td>${r4(a/t)}, ${r4(b/t)}, ${r4(c/t)}</td></tr><tr><td>A but not C</td><td>${p(a+ab)}</td></tr><tr><td>(A or C) but not B</td><td>${p(a+c+ac)}</td></tr><tr><td>Neither</td><td>${p(nei)}</td></tr></table></div>`;}
 ['v3T','v3A','v3B','v3C','v3AB','v3AC','v3BC','v3ABC'].forEach(i=>$(i).oninput=v3);v3();
 
 /* ================= T4 committee ================= */
@@ -1330,12 +1360,12 @@ function rl(){const a=+$('rlA').value,b=+$('rlB').value;$('rlAo').textContent=a.
 
 /* ================= T6 Bayes ================= */
 let byHist=[];
-function byRender(rows){$('byRows').innerHTML='<table><tr><th>Source</th><th>Prior P(H)</th><th>Likelihood P(E|H)</th><th></th></tr>'+rows.map((r,i)=>`<tr><td><input type="text" value="${esc(r[0])}" style="width:120px" data-r="${i}" data-c="0"></td><td><input type="number" step="any" value="${r[1]}" data-r="${i}" data-c="1"></td><td><input type="number" step="any" value="${r[2]}" data-r="${i}" data-c="2"></td><td><button data-del="${i}">✕</button></td></tr>`).join('')+'</table>';
+function byRender(rows){$('byRows').innerHTML='<div class="tw"><table><tr><th>Source</th><th>Prior P(H)</th><th>Likelihood P(E|H)</th><th></th></tr>'+rows.map((r,i)=>`<tr><td><input type="text" value="${esc(r[0])}" style="width:120px" data-r="${i}" data-c="0"></td><td><input type="number" step="any" value="${r[1]}" data-r="${i}" data-c="1"></td><td><input type="number" step="any" value="${r[2]}" data-r="${i}" data-c="2"></td><td><button data-del="${i}">✕</button></td></tr>`).join('')+'</table></div>';
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const r=byRead();r.splice(+b.dataset.del,1);byRender(r);byGo();});}
 function byRead(){const rows=[];document.querySelectorAll('#byRows tr').forEach((tr,i)=>{if(!i)return;const ins=tr.querySelectorAll('input');rows.push([ins[0].value,+ins[1].value,+ins[2].value]);});return rows;}
 function byGo(again){const rows=byRead();const prod=rows.map(r=>r[1]*r[2]);const PE=prod.reduce((a,b)=>a+b,0);const post=prod.map(p=>p/PE);const ps=rows.reduce((a,r)=>a+r[1],0);
   let h=Math.abs(ps-1)>1e-6?`<div class="warn">Priors sum to ${r4(ps)}, not 1.</div>`:'';
-  h+=`<table><tr><th>Source</th><th class="num">Prior</th><th class="num">Likelihood</th><th class="num">Prior × Lik.</th><th class="num">Posterior</th></tr>${rows.map((r,i)=>`<tr${post[i]===Math.max(...post)?' class="hl"':''}><td>${esc(r[0])}</td><td class="num">${r4(r[1])}</td><td class="num">${r4(r[2])}</td><td class="num">${sci(prod[i])}</td><td class="num"><b>${r4(post[i])}</b></td></tr>`).join('')}<tr><th>Σ</th><th class="num">${r4(ps)}</th><th></th><th class="num">P(E) = ${sci(PE)}</th><th class="num">1</th></tr></table>
+  h+=`<div class="tw"><table><tr><th>Source</th><th class="num">Prior</th><th class="num">Likelihood</th><th class="num">Prior × Lik.</th><th class="num">Posterior</th></tr>${rows.map((r,i)=>`<tr${post[i]===Math.max(...post)?' class="hl"':''}><td>${esc(r[0])}</td><td class="num">${r4(r[1])}</td><td class="num">${r4(r[2])}</td><td class="num">${sci(prod[i])}</td><td class="num"><b>${r4(post[i])}</b></td></tr>`).join('')}<tr><th>Σ</th><th class="num">${r4(ps)}</th><th></th><th class="num">P(E) = ${sci(PE)}</th><th class="num">1</th></tr></table></div>
   <p class="steps">Total probability: P(E) = ${rows.map((r,i)=>r4(r[1])+'×'+r4(r[2])).join(' + ')} = ${sci(PE)}. Bayes: posterior = (prior × likelihood) / P(E). Most likely source: <b>${esc(rows[post.indexOf(Math.max(...post))][0])}</b>.</p>`;
   if(byHist.length)h+=`<p class="steps">Observation history: ${byHist.map((p,k)=>'after '+(k+1)+': '+p.map(r4).join(', ')).join(' | ')}</p>`;
   $('byOut').innerHTML=h;
@@ -1407,12 +1437,12 @@ function nbParse(pref){const lines=$('nbCsv').value.trim().split(/\n/).map(l=>l.
   nbData={head,rows,nf,vals,cls};
   $('nbSel').innerHTML='New instance: '+head.slice(0,nf).map((h,j)=>`<label>${esc(h)} <select id="nbs${j}">${vals[j].map(v=>`<option${pref&&pref[j]===v?' selected':''}>${esc(v)}</option>`).join('')}</select></label>`).join('');}
 function nbGo(){if(!nbData)return;const {head,rows,nf,vals,cls}=nbData;const lap=$('nbLap').checked;const x=[...Array(nf)].map((_,j)=>$('nbs'+j).value);const N=rows.length;
-  let h=`<h4>1 · Priors</h4><p>${cls.map(c=>{const n=rows.filter(r=>r[nf]===c).length;return `P(${esc(c)}) = ${n}/${N}`;}).join(', ')}</p><h4>2 · Likelihoods${lap?' (Laplace: (count+1)/(N<sub>C</sub>+k))':' (count/N<sub>C</sub>)'}</h4><table><tr><th>Feature = value</th><th>k</th>${cls.map(c=>`<th>P(· | ${esc(c)})</th>`).join('')}</tr>`;
+  let h=`<h4>1 · Priors</h4><p>${cls.map(c=>{const n=rows.filter(r=>r[nf]===c).length;return `P(${esc(c)}) = ${n}/${N}`;}).join(', ')}</p><h4>2 · Likelihoods${lap?' (Laplace: (count+1)/(N<sub>C</sub>+k))':' (count/N<sub>C</sub>)'}</h4><div class="tw"><table><tr><th>Feature = value</th><th>k</th>${cls.map(c=>`<th>P(· | ${esc(c)})</th>`).join('')}</tr>`;
   const scores=cls.map(c=>{const n=rows.filter(r=>r[nf]===c).length;return {c,n,f:new Fr(BigInt(n),BigInt(N)),parts:[`${n}/${N}`]};});
   for(let j=0;j<nf;j++){const k=vals[j].length;h+=`<tr><td>${esc(head[j])} = ${esc(x[j])}</td><td>${k}</td>`;
     scores.forEach(s=>{const cnt=rows.filter(r=>r[nf]===s.c&&r[j]===x[j]).length;const num=BigInt(cnt+(lap?1:0)),den=BigInt(s.n+(lap?k:0));const f=new Fr(num,den);s.f=s.f.mul(f);s.parts.push(`${num}/${den}`);
       h+=`<td${cnt===0&&!lap?' style="color:var(--series-2);font-weight:700"':''}>${lap?`(${cnt}+1)/(${s.n}+${k}) = `:''}${num}/${den}${f.d!==den?' = '+f:''}</td>`;});h+='</tr>';}
-  h+='</table>';const tot=scores.reduce((a,s)=>a+s.f.val(),0);
+  h+='</table></div>';const tot=scores.reduce((a,s)=>a+s.f.val(),0);
   h+=`<h4>3 · Scores (prior × likelihoods)</h4><div class="f">${scores.map(s=>`${s.c}: ${s.parts.join(' × ')} = ${s.f} ≈ ${sci(s.f.val())}`).join('\n')}</div>`;
   if(tot===0)h+=`<div class="warn">Every score is 0: a zero count wipes out each class, so the classifier <b>cannot decide</b>. Tick Laplace smoothing.</div>`;
   else{const best=scores.reduce((a,b)=>b.f.val()>a.f.val()?b:a);h+=`<h4>4 · Posteriors and prediction</h4><p>${scores.map(s=>`P(${esc(s.c)} | X) = ${sci(s.f.val())}/${sci(tot)} = <b>${r4(s.f.val()/tot)}</b>`).join('<br>')}</p><p>Predict <span class="pill yes">${esc(best.c)}</span>${scores.some(s=>s.f.isZero())&&!lap?' <span class="steps">(a class scored 0 because of a zero count; consider smoothing)</span>':''}</p>`;}
@@ -1440,9 +1470,9 @@ function nbtGo(){const docs=$('nbtDocs').value.trim().split(/\n/).map(l=>{const 
   const info=cls.map(c=>{const ds=docs.filter(d=>d.c===c);const words=ds.flatMap(d=>d.w);const cnt={};words.forEach(w=>cnt[w]=(cnt[w]||0)+1);return {c,nd:ds.length,N:words.length,cnt,f:new Fr(BigInt(ds.length),BigInt(docs.length)),parts:[ds.length+'/'+docs.length]};});
   const used=x.filter(w=>vocab.has(w)),skip=x.filter(w=>!vocab.has(w));
   let h=`<h4>1 · Priors, N<sub>C</sub>, V</h4><p>${info.map(s=>`P(${esc(s.c)}) = ${s.nd}/${docs.length}, N<sub>${esc(s.c)}</sub> = ${s.N}`).join('; ')}.<br>Vocabulary (T) = <b>${V}</b>: {${[...vocab].join(', ')}}</p>`;
-  h+=`<h4>2 · Word probabilities${lap?' (N<sub>wC</sub> + 1)/(N<sub>C</sub> + T)':' N<sub>wC</sub>/N<sub>C</sub>'}</h4><table><tr><th>Word</th>${info.map(s=>`<th>count in ${esc(s.c)}</th><th>P(w | ${esc(s.c)})</th>`).join('')}</tr>`;
+  h+=`<h4>2 · Word probabilities${lap?' (N<sub>wC</sub> + 1)/(N<sub>C</sub> + T)':' N<sub>wC</sub>/N<sub>C</sub>'}</h4><div class="tw"><table><tr><th>Word</th>${info.map(s=>`<th>count in ${esc(s.c)}</th><th>P(w | ${esc(s.c)})</th>`).join('')}</tr>`;
   used.forEach(w=>{h+=`<tr><td>${esc(w)}</td>`;info.forEach(s=>{const c=s.cnt[w]||0;const num=BigInt(c+(lap?1:0)),den=BigInt(s.N+(lap?V:0));s.f=s.f.mul(new Fr(num,den));s.parts.push(num+'/'+den);h+=`<td class="num">${c}</td><td>${num}/${den}</td>`;});h+='</tr>';});
-  h+='</table>'+(skip.length?`<p class="steps">Ignored (not in vocabulary): ${skip.join(', ')}</p>`:'');
+  h+='</table></div>'+(skip.length?`<p class="steps">Ignored (not in vocabulary): ${skip.join(', ')}</p>`:'');
   const tot=info.reduce((a,s)=>a+s.f.val(),0);
   h+=`<h4>3 · Scores</h4><div class="f">${info.map(s=>`${s.c}: ${s.parts.join(' × ')} ≈ ${sci(s.f.val())}`).join('\n')}</div>`;
   if(tot===0)h+='<div class="warn">All scores are 0: turn on Laplace smoothing.</div>';
@@ -1457,7 +1487,7 @@ function rvGo(){try{const xs=$('rvX').value.split(',').map(Fr.parse),ps=$('rvP')
     rows+=`<tr><td class="num">${x}</td><td class="num">${p}</td><td class="num">${x.mul(p)}</td><td class="num">${x.mul(x).mul(p)}</td><td class="num">${cum}</td></tr>`;});
   const V=E2.sub(E.mul(E));const neg=ps.some(p=>p.n<0n);const ok=!neg&&sp.n===sp.d;
   $('rvOut').innerHTML=`<p>${ok?'<span class="pill yes">valid</span> all p ≥ 0 and Σp = 1':`<span class="pill no">not valid</span> ${neg?'a probability is negative':'Σp = '+sp+' ≠ 1'}`}</p>
-  <table><tr><th class="num">x</th><th class="num">p(x)</th><th class="num">x·p</th><th class="num">x²·p</th><th class="num">F(x)</th></tr>${rows}<tr><th class="num">Σ</th><th class="num">${sp}</th><th class="num">${E}</th><th class="num">${E2}</th><th></th></tr></table>
+  <div class="tw"><table><tr><th class="num">x</th><th class="num">p(x)</th><th class="num">x·p</th><th class="num">x²·p</th><th class="num">F(x)</th></tr>${rows}<tr><th class="num">Σ</th><th class="num">${sp}</th><th class="num">${E}</th><th class="num">${E2}</th><th></th></tr></table></div>
   <div class="f">E[X] = ${E} = ${r4(E.val())}     E[X²] = ${E2} = ${r4(E2.val())}
 Var = E[X²] − (E[X])² = ${r4(E2.val())} − ${r4(E.val())}² = ${V} = ${r4(V.val())}     SD = ${r4(Math.sqrt(V.val()))}</div>`;}
   catch(e){$('rvOut').innerHTML='<p class="warn">'+esc(e.message)+'</p>';}}

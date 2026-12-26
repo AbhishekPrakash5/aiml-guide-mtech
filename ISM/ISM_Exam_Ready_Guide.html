@@ -32,7 +32,37 @@ li{margin:4px 0} main a{color:#0969da}
 #top-bar a{background:#0969da;color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 @media (max-width:1000px){main{margin-left:auto} #nav{transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 8px rgba(0,0,0,.15)} body.navopen #nav{transform:none} #navbtn{display:block} main{padding-top:52px}}
 @media print{#top-bar,#nav,#navbtn{display:none} main{margin-left:auto} h4{break-after:avoid}}
-</style></head><body><a id="page-top"></a>
+</style><style id="mobile-fix">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.6em 0; }
+.tw > table { margin: 0; }
+[class*=grid] > *, .cols > *, .two > *, .controls > * { min-width: 0; }
+pre { overflow-x: auto; max-width: 100%; }
+img, svg, canvas, video, iframe { max-width: 100%; height: auto; }
+a, code { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  [id] { scroll-margin-top: 56px; }
+  #top-bar { right: 8px !important; bottom: 10px !important; gap: 6px !important; }
+  #top-bar a { white-space: nowrap; padding: 6px 10px !important; font-size: 13px !important; }
+  main, article, .content, .wrap, .container { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 1.45rem !important; line-height: 1.25; }
+  h2 { font-size: 1.22rem !important; }
+  h3 { font-size: 1.08rem !important; }
+  table { font-size: 13.5px; }
+  th, td { padding: 5px 7px !important; }
+  td, th { min-width: 3.5em; }
+  blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; }
+  pre { font-size: 12.5px; }
+  details summary { padding: 6px 0; }
+  .grid, .cards { grid-template-columns: 1fr !important; }
+  .grid2, .grid3, .two, .cols { grid-template-columns: 1fr !important; }
+  .controls, .controls label, .controls > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .controls input, .controls select, .controls button, input[type=range], select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .card, .box, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+</style>
+</head><body><a id="page-top"></a>
 <button id="navbtn" aria-label="Show navigation">☰</button>
 <nav id="nav"><a class="ttl" href="#page-top">ISM Exam-Ready Guide (mid-sem, Sat 26 Dec, 9–11 am)</a>
 <input id="navq" type="search" placeholder="Filter sections… (e.g. ROC, PY1-Q3)">
@@ -42,6 +72,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p>🔗 <strong>Links not jumping?</strong> The Claude app's file viewer can't follow in-page links. Open <strong>ISM_Exam_Ready_Guide.html</strong> (same folder) in your browser by double-clicking it in Finder: every link works there, and it has floating Contents and ↑ Top buttons.</p>
 <p>🌙 <strong>Night before the exam?</strong> Open <a href="ISM_Formula_Sheet.html">ISM_Formula_Sheet.html</a> (same folder): every formula, z-value, calculator key and trap on two printable pages.</p>
+<p>🎯 <strong>Want 1–3 practice questions per topic?</strong> Open <a href="ISM_Important_Questions.html">ISM_Important_Questions.html</a>: 48 past-paper, webinar, class and slide questions, with hidden answers.</p>
 </blockquote>
 <p>This is the <strong>calm, spaced-out version</strong> of the ISM notes.</p>
 <p>Each topic has the same five parts:</p>
@@ -81,7 +112,7 @@ li{margin:4px 0} main a{color:#0969da}
 <h2 id="start-here-how-to-get-full-marks">Start here: how to get full marks</h2>
 <p>The professor said: "that steps also we carry some marks… people skip the steps and got less marks" (L3 1:59:21).</p>
 <p>So <strong>every</strong> answer follows this shape:</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Step</th>
@@ -126,7 +157,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>"About 92% of samples of 36 cars have a mean age of 90–100 months."</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Exam facts:</strong></p>
 <ul>
 <li>Closed book.</li>
@@ -154,7 +185,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp26-q1a">2026 Q1a</a>, <a href="#pp25-q1">2025 Q1</a>, <a href="#pp-w1-p1">Webinar 1 P1</a>, <a href="#pp-w1-p2">W1 P2</a></p>
 </blockquote>
 <h3 id="symbols-and-names">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -231,7 +262,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="the-idea">The idea</h3>
 <p>The <strong>mean</strong> is the balance point. The <strong>median</strong> is the middle value after sorting.</p>
 <p>The <strong>standard deviation</strong> says how far values typically sit from the mean. Quartiles split the sorted data into four equal parts.</p>
@@ -262,7 +293,12 @@ li{margin:4px 0} main a{color:#0969da}
 <li>Outside Q1 − 3·IQR or Q3 + 3·IQR = <strong>extreme (major)</strong> outlier.</li>
 </ul>
 <h3 id="exam-style-worked-answer">Exam-style worked answer</h3>
-<p><strong>Question (Webinar 1 data).</strong> Data: 5, 7, 8, 9, 10, 12, 13, 15, 18, 30. Find the mean, median, SD, five-number summary and IQR. Are there outliers? Comment on the shape.</p>
+<p><strong>Question (Webinar 1 data).</strong></p>
+<p><em>Source: <code>ISM/Webinar -1  ISM.pdf</code>, pages 16–17, "Q1 , Median (Q2) and Q3 ( n is even)". The slide gives only the data and its five-point summary:</em></p>
+<blockquote>
+<p>Data: 5, 7, 8, 9, 10, 12, 13, 15, 18, 30</p>
+</blockquote>
+<p><em>Practice tasks added for this guide (not on the slide):</em> find the mean, median, SD, five-number summary and IQR. Are there outliers? Comment on the shape.</p>
 <p><strong>Given:</strong> n = 10. The data is already sorted: 5, 7, 8, 9, 10, 12, 13, 15, 18, 30.</p>
 <p><strong>Mean</strong></p>
 <ul>
@@ -287,7 +323,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>Q3 position = 3(11)/4 = 8.25 → Q3 = 15 + 0.25 × (18 − 15) = <strong>15.75</strong></li>
 </ul>
 <p><strong>Five-number summary</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Min</th>
@@ -306,7 +342,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>30</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>IQR and fences</strong></p>
 <ul>
 <li>IQR = Q3 − Q1 = 15.75 − 7.75 = <strong>8</strong></li>
@@ -326,7 +362,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp26-q2">2026 Q2</a> (three circles), <a href="#pp25-q2">2025 Q2</a> (two circles), <a href="#pp-ec3-s1q1">EC-3 Set 1 Q1</a>, <a href="#pp-w1-p3">Webinar 1 P3</a>, <a href="#pp-w1-p4">W1 P4</a>, <a href="#pp-w1-p5">W1 P5</a></p>
 </blockquote>
 <a id="symbols-and-names-1"></a><h3 id="symbols-and-names_1">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -373,7 +409,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="the-idea-1"></a><h3 id="the-idea_1">The idea</h3>
 <p>Probability is "how many ways the event can happen out of all equally likely outcomes". The addition rule stops you from counting the overlap twice.</p>
 <p><strong>Mutually exclusive</strong> means the two events can't happen together. <strong>Independent</strong> means one happening doesn't change the other's chance. They are different things.</p>
@@ -392,8 +428,22 @@ li{margin:4px 0} main a{color:#0969da}
 <p><strong>Independent:</strong> P(A ∩ B) = P(A) × P(B).</p>
 <p><strong>Mutually exclusive:</strong> P(A ∩ B) = 0.</p>
 <a id="exam-style-worked-answer-1"></a><h3 id="exam-style-worked-answer_1">Exam-style worked answer</h3>
-<p><strong>Question (EC-2 2025 style).</strong> 500 customers. 220 responded to Email (E), 180 to Social media (S), 80 to both. Find (a) P(exactly one), (b) P(E | S), (c) P(at least one).</p>
-<p><em>Source: adapted from <code>ISM/PastQuestionPapers(2025-2026 SEM 2) (1).zip</code> → <code>2025-2026_SEM_2_AIMLCZC418_INTRO_TO_STATISTICAL_METHODS_EC2_REGULAR_SET-2_20-06-2026_FN.doc</code> (header reads 21.06.2025), Q2 [5 marks]. Different parts are asked here; the exact paper question is solved at <a href="#pp25-q2">2025 Q2</a>.</em></p>
+<p><strong>Question (EC-2 2025, Q2).</strong> The paper's exact wording:</p>
+<blockquote>
+<p>A digital marketing company is evaluating the effectiveness of two customer engagement channels: Email Campaigns (E) and Social Media Campaigns (S). During a promotional event, data was collected from 500 customers. The analysis revealed the following:</p>
+<p>• 220 customers responded to the Email Campaign (E)</p>
+<p>• 180 customers responded to the Social Media Campaign (S)</p>
+<p>• 80 customers responded to both campaigns</p>
+<p>• Every customer responded to at least one of the two campaigns.</p>
+<p>Answer the following:</p>
+<p>a) Determine the probability that a randomly selected customer responded to both Email and Social Media campaigns.</p>
+<p>[b)] Determine the probability that a customer responded only to the Social Media campaign.</p>
+<p>c) Determine the probability that a customer responded to the Email campaign given that the customer responded to the Social Media campaign.</p>
+<p>d) Determine the probability that a customer responded to exactly one campaign.</p>
+<p>e) A marketing analyst claims that customer engagement is primarily driven by a single communication channel rather than a combination of channels. Based on your calculations, comment on the validity of this claim and discuss the implications for future marketing strategy.</p>
+</blockquote>
+<p><em>This worked answer does parts (d) and (c), plus an extra part, P(at least one). Every part of the paper is solved at <a href="#pp25-q2">2025 Q2</a>.</em></p>
+<p><em>Source: <code>ISM/PastQuestionPapers(2025-2026 SEM 2) (1).zip</code> → <code>2025-2026_SEM_2_AIMLCZC418_INTRO_TO_STATISTICAL_METHODS_EC2_REGULAR_SET-2_20-06-2026_FN.doc</code> (header reads 21.06.2025), Q2 [5 marks].</em></p>
 <p><strong>Given:</strong> n(E) = 220, n(S) = 180, n(E ∩ S) = 80, total = 500.</p>
 <p><strong>Fill the Venn diagram from the middle out:</strong></p>
 <ul>
@@ -410,7 +460,20 @@ li{margin:4px 0} main a{color:#0969da}
 <ul>
 <li>where n( ) means "how many". The pairs are subtracted because they were counted twice. The centre is added back because it was removed once too often.</li>
 </ul>
-<p><strong>Question (EC-2 2026).</strong> 600 students. 380 qualified in P, 260 in C, 420 in B. P∩C = 150, P∩B = 250, C∩B = 180. Everyone qualified in at least one. Find (a) the number in all three, (b) P(exactly two), (c) P(P but not B), (d) P(only B), (e) P((P or B) but not C).</p>
+<p><strong>Question (EC-2 2026, Q.2).</strong> The paper's exact wording:</p>
+<blockquote>
+<p>The National Testing Agency (NTA) conducted a post-examination analysis of 600 NEET 2025 aspirants to study subject-wise performance in Physics (P), Chemistry (C), and Biology (B). The following information was obtained:</p>
+<p>|P| = 380, |C| = 260, |B| = 420, |P ∩ C| = 150, |P ∩ B| = 250, |C ∩ B| = 180</p>
+<p>Assume that every student qualified in at least one subject.</p>
+<p>Answer the following:</p>
+<p>a) Determine the number and probability of students who qualified in all three subjects.</p>
+<p>b) Determine the probability that a randomly selected student qualified in exactly two subjects.</p>
+<p>c) Determine the probability that a student qualified in Physics but not Biology.</p>
+<p>d) Determine the probability that a student qualified in only Biology.</p>
+<p>e) Determine the probability that a student qualified in Physics or Biology but not Chemistry.</p>
+<p>f) Based on your calculations, comment on the overall overlap among the three subjects and its implications for student performance patterns.</p>
+</blockquote>
+<p><em>This worked answer does parts (a)–(e); part (f) is at <a href="#pp26-q2">2026 Q2</a>.</em></p>
 <p><em>Source: <code>ISM/PastQuestionPapers(2025-2026 SEM 2) (1).zip</code> → <code>2025-2026_SEM_2_AIMLCZC418_INTRO_TO_STATISTICAL_METHODS_EC2_REGULAR_SET-1_20-06-2026_FN.doc</code>, Q.2 [6 marks: 1 per part]. Full paper wording and part (f) at <a href="#pp26-q2">2026 Q2</a>.</em></p>
 <p><strong>(a) Centre:</strong></p>
 <ul>
@@ -441,7 +504,12 @@ li{margin:4px 0} main a{color:#0969da}
 <ul>
 <li>where ⁿCᵣ = the number of ways to choose r things from n, ignoring order.</li>
 </ul>
-<p><strong>Question (slide example).</strong> A committee of 5 is chosen at random from 8 men and 4 women. Find P(women are the majority).</p>
+<p><strong>Question (slide example).</strong></p>
+<p><em>Source: <code>ISM/ISM_Session 2.pdf</code>, Example 8.</em></p>
+<blockquote>
+<p>Example 8</p>
+<p>A committee of 5 is chosen from a group of 8 men and 4 women. What is the probability that the group contains a majority of women?</p>
+</blockquote>
 <p><strong>Majority women means 3 or 4 women:</strong></p>
 <ul>
 <li>4 women and 1 man: ⁴C₄ × ⁸C₁ = 1 × 8 = 8</li>
@@ -457,7 +525,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp25-q2">2025 Q2(c)</a> (P(E | S)), <a href="#pp25-q3b">2025 Q3b(ii)</a> (conditional from a table), <a href="#pp-w1-p6">Webinar 1 P6</a>, <a href="#pp-w1-p7">W1 P7</a>, <a href="#pp-w1-p8">W1 P8</a>, <a href="#pp-w1-p10">W1 P10</a>, <a href="#pp-w1-pp">W1 practice</a></p>
 </blockquote>
 <a id="symbols-and-names-2"></a><h3 id="symbols-and-names_2">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -477,7 +545,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>Both happen</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="the-idea-2"></a><h3 id="the-idea_2">The idea</h3>
 <p>"Given B" shrinks the world to B only. You divide by P(B), not by the whole total.</p>
 <a id="how-it-was-taught-in-class-2"></a><h3 id="how-it-was-taught-in-class_2">How it was taught in class</h3>
@@ -493,7 +561,13 @@ li{margin:4px 0} main a{color:#0969da}
 <p><strong>Multiplication rule:</strong> P(A ∩ B) = P(B) × P(A | B).</p>
 <p><strong>Independence test:</strong> A and B are independent if P(A ∩ B) = P(A) × P(B).</p>
 <a id="exam-style-worked-answer-2"></a><h3 id="exam-style-worked-answer_2">Exam-style worked answer</h3>
-<p><strong>Question (Webinar 1, P9).</strong> P(on-time departure) = 0.90, P(on-time arrival) = 0.80, P(both) = 0.75. Find (a) P(arrives on time | departed on time), (b) P(departed on time | arrived on time), (c) are the two events independent?</p>
+<p><strong>Question (Webinar 1, P9).</strong></p>
+<blockquote>
+<p>9) Ninety percent of flights depart on time. Eighty percent of flights arrive on time. Seventy-five percent of flights depart on time and arrive on time.</p>
+<p>a) You are meeting a flight that departed on time. What is the probability that it will arrive on time?</p>
+<p>b) You have met a flight, and it arrived on time. What is the probability that it departed on time?</p>
+<p>c) Are the events, departing on time and arriving on time, independent?</p>
+</blockquote>
 <p><em>Source: <code>ISM/Webinar -1  ISM.pdf</code>, page 32, problem 9 (solution on pages 33–34); marks not shown on the slide.</em></p>
 <p><strong>Define:</strong> D = departs on time, A = arrives on time.</p>
 <p><strong>Given:</strong> P(D) = 0.90, P(A) = 0.80, P(D ∩ A) = 0.75.</p>
@@ -508,7 +582,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp26-q1b">2026 Q1b</a>, <a href="#pp26-q6a">2026 Q6a</a>, <a href="#pp25-q5a">2025 Q5a</a>, <a href="#pp-ec3-s1q2">EC-3 Set 1 Q2</a>, <a href="#pp-web-p3">Webinar P3</a>, <a href="#pp-web-p5">Webinar P5</a>, <a href="#pp-web-p1">Webinar P1</a>, <a href="#pp-web-p2">P2</a>, <a href="#pp-web-p4">P4</a></p>
 </blockquote>
 <a id="symbols-and-names-3"></a><h3 id="symbols-and-names_3">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -561,7 +635,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="the-idea-3"></a><h3 id="the-idea_3">The idea</h3>
 <p><strong>Total probability:</strong> the evidence can come from several sources. So its overall chance = (share of source × rate from that source), added up.</p>
 <p><strong>Bayes:</strong> turn it around. Given the evidence happened, which source is most likely?</p>
@@ -579,7 +653,16 @@ li{margin:4px 0} main a{color:#0969da}
 </ul>
 <p><strong>Conditions (write them):</strong> E₁ … Eₙ are mutually exclusive and exhaustive (together they cover everything). Each P(Eᵢ) &gt; 0.</p>
 <a id="exam-style-worked-answer-3"></a><h3 id="exam-style-worked-answer_3">Exam-style worked answer</h3>
-<p><strong>Question.</strong> Machines A, B, C make 50%, 30% and 20% of a factory's items. Their defect rates are 3%, 4% and 5%. (a) Find the probability that a random item is defective. (b) An item is found defective. Find the probability it came from each machine.</p>
+<p><strong>Question (Webinar 1, Practice Problem 2).</strong></p>
+<p><em>Source: <code>ISM/Webinar -1  ISM.pdf</code>, page 37, "Practice Problems" 2 (answers on the slide).</em></p>
+<blockquote>
+<ol start="2">
+<li>Three machines A, B , C produce 50%, 30%, and 20% of the items in a factory. The percentage of defective outputs of these machines are 3, 4 and 5 respectively.</li>
+</ol>
+<p>(i) If an item is selected at random, what is the probability that it is defective? (Ans: 0.037)</p>
+<p>(ii) If a selected item is defective, what is the probability that it is from machine A? (Ans: 0.4054)</p>
+</blockquote>
+<p><em>Machines B and C in part (b) below are extra.</em></p>
 <p><strong>Define:</strong> A, B, C = item made by machine A, B, C. D = item is defective.</p>
 <p><strong>Given:</strong> P(A) = 0.5, P(B) = 0.3, P(C) = 0.2 (sum = 1 ✓). P(D | A) = 0.03, P(D | B) = 0.04, P(D | C) = 0.05.</p>
 <p><strong>(a) Total probability:</strong></p>
@@ -590,7 +673,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>= <strong>0.037</strong></li>
 </ul>
 <p><strong>(b) Bayes' theorem:</strong> P(machine | D) = P(machine) × P(D | machine) / P(D)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Machine</th>
@@ -630,7 +713,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>1.0000 ✓</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Final answer:</strong> P(D) = 0.037. A defective item most likely came from <strong>machine A (0.4054)</strong>.</p>
 <p><strong>Meaning:</strong> A has the lowest defect rate but makes the most items, so it still produces the most defectives.</p>
 <p><strong>Check:</strong> the posteriors add to 1.</p>
@@ -641,7 +724,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp26-q5">2026 Q5</a> (count table), <a href="#pp25-q6">2025 Q6</a> (raw rows), <a href="#pp-ec3-s2q1">EC-3 Set 2 Q1</a> (text), <a href="#pp-web-p6">Webinar P6</a></p>
 </blockquote>
 <a id="symbols-and-names-4"></a><h3 id="symbols-and-names_4">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -686,7 +769,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>Number of possible values of a feature (or vocabulary size for text)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="the-idea-4"></a><h3 id="the-idea_4">The idea</h3>
 <p>Multiply the prior by one likelihood per feature. Do this for each class, and the <strong>bigger product wins</strong>.</p>
 <p>We may multiply because we assume the features are <strong>independent once we know the class</strong>. That assumption is why it is called "naïve".</p>
@@ -710,16 +793,16 @@ li{margin:4px 0} main a{color:#0969da}
 </ul>
 <p><strong>Posterior (only if asked):</strong> score of C ÷ (sum of all scores).</p>
 <a id="exam-style-worked-answer-raw-table--counts--products"></a><h3 id="exam-style-worked-answer-raw-table-counts-products">Exam-style worked answer (raw table → counts → products)</h3>
-<p><strong>Question (Webinar 2, Problem 7).</strong> Classify a car X = (Red, SUV, Domestic) as Stolen = Yes or No. The table below has the same counts as the webinar slide.</p>
+<p><strong>Question (Webinar 2, Problem 7).</strong> The slide gives only this table and the new instance:</p>
 <p><em>Source: <code>ISM/Webinar 2_ISM_AK_ 01-12-26.pdf</code>, page 29, "Problem 7"; marks not shown on the slide.</em></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
-<th>#</th>
-<th>Colour</th>
+<th>Example No.</th>
+<th>Color</th>
 <th>Type</th>
 <th>Origin</th>
-<th>Stolen</th>
+<th>Stolen?</th>
 </tr>
 </thead>
 <tbody>
@@ -794,14 +877,15 @@ li{margin:4px 0} main a{color:#0969da}
 <td>Yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<p><strong>New Instance = (Red, SUV, Domestic) → (Yes or No)</strong></p>
 <p><strong>Step 1: Priors.</strong> Yes = 5 rows, No = 5 rows.</p>
 <ul>
 <li>P(Yes) = 5/10 = 1/2</li>
 <li>P(No) = 5/10 = 1/2</li>
 </ul>
 <p><strong>Step 2: Count the likelihoods</strong> (only the values in X are needed):</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Feature value</th>
@@ -834,7 +918,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>3/5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Step 3: Naïve Bayes products.</strong></p>
 <ul>
 <li>P(Yes | X) ∝ P(Yes) × P(Red | Yes) × P(SUV | Yes) × P(Domestic | Yes) = 1/2 × 3/5 × 1/5 × 2/5 = 3/125 = <strong>0.024</strong></li>
@@ -853,12 +937,48 @@ li{margin:4px 0} main a{color:#0969da}
 </ul>
 <p><strong>Check:</strong> each likelihood column for one feature adds to 1 (Red 3/5 + Yellow 2/5 = 1).</p>
 <h3 id="second-pattern-text-with-laplace-slide-example-4">Second pattern: text with Laplace (slide Example 4)</h3>
-<p><strong>Training sentences:</strong></p>
+<p><em>Source: <code>ISM/ISM_Session-4.pdf</code>, page 44, Example 4.</em></p>
+<blockquote>
+<p>Example 4:</p>
+<p>Question: Consider the following training dataset containing sentences labelled as either Sports or Not Sports.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Text</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A great game</td>
+<td>Sports</td>
+</tr>
+<tr>
+<td>The election was over</td>
+<td>Not Sports</td>
+</tr>
+<tr>
+<td>Very clean match</td>
+<td>Sports</td>
+</tr>
+<tr>
+<td>A clean but forgettable game</td>
+<td>Sports</td>
+</tr>
+<tr>
+<td>It was a close election</td>
+<td>Not Sports</td>
+</tr>
+</tbody>
+</table></div>
+<p>A new sentence is given: "A very close game"</p>
+<p>Using the Naive Bayes classifier, determine whether this sentence belongs to the Sports or Not Sports category.</p>
+</blockquote>
+<p><strong>Step 0, sort the sentences by tag:</strong></p>
 <ul>
 <li>Sports: "a great game", "very clean match", "a clean but forgettable game"</li>
 <li>Not Sports: "the election was over", "it was a close election"</li>
 </ul>
-<p><strong>New sentence:</strong> "a very close game".</p>
 <p><strong>Counts:</strong></p>
 <ul>
 <li>Total words: N<sub>S</sub> = 11, N<sub>N</sub> = 9.</li>
@@ -875,7 +995,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp26-q4">2026 Q4</a>, <a href="#pp25-q4">2025 Q4</a>, <a href="#pp-web-p8">Webinar P8</a>, <a href="#pp-web-p11">P11</a>, <a href="#pp-web-p13">P13</a>, <a href="#pp-web-p10">P10</a></p>
 </blockquote>
 <a id="symbols-and-names-5"></a><h3 id="symbols-and-names_5">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -934,7 +1054,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="the-idea-5"></a><h3 id="the-idea_5">The idea</h3>
 <p>A <strong>pmf</strong> lists each value with its probability. It is <strong>valid</strong> when every probability is ≥ 0 and they add to exactly 1. That rule lets you find an unknown k.</p>
 <p>The <strong>mean</strong> is "value × probability, added up". The <strong>variance</strong> is "mean of the squares minus the square of the mean".</p>
@@ -951,11 +1071,44 @@ li{margin:4px 0} main a{color:#0969da}
 <p><strong>SD:</strong> σ = √Var(X).</p>
 <p><strong>Continuous:</strong> replace Σ with ∫ over the range. P(a &lt; X &lt; b) = ∫ₐᵇ f(x) dx.</p>
 <h3 id="exam-style-worked-answer-discrete">Exam-style worked answer (discrete)</h3>
-<p><strong>Question (EC-2 Apr 2022).</strong> X = number of malfunctions a day, for x = 0, 1, 2, 3, 4, 5, 6, with probabilities 0.17, k, 0.27, 0.16, 0.07, 0.03, 0.01. Find k, E(X), Var(X) and P(X ≥ 2).</p>
+<p><strong>Question (EC-2 Apr 2022).</strong></p>
+<blockquote>
+<p>The probabilities that number of times in a day certain computer may malfunction is as follows:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No. of malfunctions in a day</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probability</td>
+<td>0.17</td>
+<td>k</td>
+<td>0.27</td>
+<td>0.16</td>
+<td>0.07</td>
+<td>0.03</td>
+<td>0.01</td>
+</tr>
+</tbody>
+</table></div>
+<p>Find</p>
+<p>(a) the value of k</p>
+<p>(b) mean and variance of the malfunction of certain computer</p>
+</blockquote>
+<p><em>P(X ≥ 2) below is an extra part.</em></p>
 <p><em>Source: <code>ISM/Webinar 2_ISM_AK_ 01-12-26.pdf</code>, page 36, "Discrete Random Variables – Problem 9" (labelled APR EC2 22); marks not shown on the slide.</em></p>
 <p><strong>Find k:</strong> Σ f(x) = 1, so 0.17 + k + 0.27 + 0.16 + 0.07 + 0.03 + 0.01 = 1. That gives 0.71 + k = 1, so <strong>k = 0.29</strong>.</p>
 <p><strong>Table:</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>x</th>
@@ -1014,7 +1167,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>5.04</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Mean, variance, SD:</strong></p>
 <ul>
 <li>E(X) = Σ x f(x) = <strong>1.8</strong></li>
@@ -1024,7 +1177,15 @@ li{margin:4px 0} main a{color:#0969da}
 <p><strong>P(X ≥ 2)</strong> = 1 − [f(0) + f(1)] = 1 − (0.17 + 0.29) = <strong>0.54</strong></p>
 <p><strong>Meaning:</strong> on average there are 1.8 malfunctions a day, and on about half the days (54%) there are 2 or more.</p>
 <h3 id="exam-style-worked-answer-continuous">Exam-style worked answer (continuous)</h3>
-<p><strong>Question (EC-2 Jul 2024).</strong> f(x) = k(x + 1)/4 for 0 ≤ x ≤ 2. Find k, E(X), Var(X) and P(0.5 &lt; X &lt; 1.5).</p>
+<p><strong>Question (EC-2 Jul 2024).</strong></p>
+<blockquote>
+<p>Let f(x) be a continuous random variable defined in [0,2] as f(x) = k(x + 1)/4, then find</p>
+<p>(a) k value</p>
+<p>(b) mean of x</p>
+<p>(c) Expectation of x2</p>
+<p>(d) Variance</p>
+<p>(e) P(0.5 &lt; x &lt; 1.5)</p>
+</blockquote>
 <p><em>Source: <code>ISM/Webinar 2_ISM_AK_ 01-12-26.pdf</code>, page 41, "Continuous Random Variables – Problem 12"; marks not shown on the slide.</em></p>
 <p><strong>Find k:</strong> ∫₀² k(x + 1)/4 dx = 1. Since ∫₀² (x + 1) dx = [x²/2 + x]₀² = 2 + 2 = 4, we get k/4 × 4 = 1, so <strong>k = 1</strong>.</p>
 <p><strong>Mean:</strong> E(X) = ∫₀² x(x + 1)/4 dx = ¼ [x³/3 + x²/2]₀² = ¼ (8/3 + 2) = <strong>7/6 = 1.1667</strong></p>
@@ -1041,7 +1202,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp26-q3">2026 Q3</a>, <a href="#pp-ec3-s1q3">EC-3 Set 1 Q3</a></p>
 </blockquote>
 <a id="symbols-and-names-6"></a><h3 id="symbols-and-names_6">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1081,7 +1242,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>n × (n − 1) × … × 1, with 0! = 1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="the-idea-6"></a><h3 id="the-idea_6">The idea</h3>
 <p>Use the binomial when you repeat the <strong>same yes/no trial n times</strong>, independently, with the <strong>same p</strong> each time, and count the successes.</p>
 <a id="how-it-was-taught-in-class-6"></a><h3 id="how-it-was-taught-in-class_6">How it was taught in class</h3>
@@ -1096,7 +1257,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>where ⁿCₓ counts the arrangements, pˣ is the chance of x successes, and qⁿ⁻ˣ is the chance of the other n − x failures.</li>
 </ul>
 <p><strong>Mean</strong> = np. <strong>Variance</strong> = npq.</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Words</th>
@@ -1121,21 +1282,37 @@ li{margin:4px 0} main a{color:#0969da}
 <td>X ≥ 5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="exam-style-worked-answer-4"></a><h3 id="exam-style-worked-answer_4">Exam-style worked answer</h3>
-<p><strong>Question (same numbers as the slide example: n = 10, p = 0.6).</strong> 60% of homes use filtered water. In a random sample of 10 homes, find (a) P(exactly 6), (b) P(at least 8), (c) the mean and variance.</p>
-<p><strong>Define:</strong> X = number of homes (out of 10) using filtered water. X ~ Binomial(n = 10, p = 0.6), so q = 0.4.</p>
-<p><strong>Reason:</strong> there are 10 independent homes, each yes/no with the same p.</p>
-<p><strong>(a)</strong> P(X = 6) = ¹⁰C₆ (0.6)⁶ (0.4)⁴ = 210 × 0.046656 × 0.0256 = <strong>0.2508</strong></p>
-<p><strong>(b)</strong> P(X ≥ 8) = P(8) + P(9) + P(10):</p>
+<p><strong>Question (slide example).</strong></p>
+<p><em>Source: <code>ISM/ISM_Session-6.pdf</code>, page 9, Example 1 (answers on page 10).</em></p>
+<blockquote>
+<p>Example 1:</p>
+<p>In a particular restaurant, an average of 3 out of every 5 customers ask for water with their meal. A random sample of 10 customers is selected. Find the probability that</p>
+<p>(i) Exactly 6 ask for water with their meal,</p>
+<p>(ii) Less than 9 ask for water with their meal.</p>
+<p>(iii) No one asks for water with their meal?</p>
+<p>(iv) At most 2 ask for water with their meal?</p>
+<p>(v) At least 3 ask for water with their meal?</p>
+</blockquote>
+<p><strong>Define:</strong> X = number of customers (out of 10) who ask for water. X ~ Binomial(n = 10, p = 3/5 = 0.6), so q = 0.4.</p>
+<p><strong>Reason:</strong> 10 independent customers, each yes/no with the same p.</p>
+<p><strong>Values you need</strong> (P(X = x) = ¹⁰Cₓ (0.6)ˣ (0.4)¹⁰⁻ˣ):</p>
 <ul>
-<li>P(8) = ¹⁰C₈ (0.6)⁸ (0.4)² = 45 × 0.016796 × 0.16 = 0.1209</li>
+<li>P(0) = (0.4)¹⁰ = 0.0001</li>
+<li>P(1) = ¹⁰C₁ (0.6)(0.4)⁹ = 10 × 0.6 × 0.000262 = 0.0016</li>
+<li>P(2) = ¹⁰C₂ (0.6)²(0.4)⁸ = 45 × 0.36 × 0.000655 = 0.0106</li>
+<li>P(6) = ¹⁰C₆ (0.6)⁶ (0.4)⁴ = 210 × 0.046656 × 0.0256 = 0.2508</li>
 <li>P(9) = ¹⁰C₉ (0.6)⁹ (0.4)¹ = 10 × 0.010078 × 0.4 = 0.0403</li>
 <li>P(10) = (0.6)¹⁰ = 0.0060</li>
-<li>P(X ≥ 8) = 0.1209 + 0.0403 + 0.0060 = <strong>0.1673</strong></li>
 </ul>
-<p><strong>(c)</strong> Mean = np = 10 × 0.6 = <strong>6</strong>. Variance = npq = 10 × 0.6 × 0.4 = <strong>2.4</strong>.</p>
-<p><strong>Meaning:</strong> we expect 6 of 10 homes. Finding 8 or more happens only about 17% of the time.</p>
+<p><strong>(i)</strong> P(X = 6) = <strong>0.2508</strong> (slide: 0.251)</p>
+<p><strong>(ii)</strong> P(X &lt; 9) = 1 − [P(9) + P(10)] = 1 − (0.0403 + 0.0060) = <strong>0.9536</strong> (slide: 0.954)</p>
+<p><strong>(iii)</strong> P(X = 0) = <strong>0.0001</strong></p>
+<p><strong>(iv)</strong> P(X ≤ 2) = P(0) + P(1) + P(2) = 0.0001 + 0.0016 + 0.0106 = <strong>0.0123</strong></p>
+<p><strong>(v)</strong> P(X ≥ 3) = 1 − P(X ≤ 2) = 1 − 0.0123 = <strong>0.9877</strong></p>
+<p><strong>Extra:</strong> mean = np = 10 × 0.6 = <strong>6</strong>; variance = npq = 10 × 0.6 × 0.4 = <strong>2.4</strong>.</p>
+<p><strong>Meaning:</strong> about 6 of every 10 customers ask for water, so "at least 3" is almost certain (98.8%).</p>
 <hr />
 <p><a id="topic-8"></a></p>
 <a id="topic-8-poisson-distribution-"></a><h2 id="topic-8-poisson-distribution">Topic 8: Poisson distribution ★★★</h2>
@@ -1143,7 +1320,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp25-q3a">2025 Q3a</a>, <a href="#pp-ec3-s2q2">EC-3 Set 2 Q2</a></p>
 </blockquote>
 <a id="symbols-and-names-7"></a><h3 id="symbols-and-names_7">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1173,7 +1350,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>0! = 1, 1! = 1, 2! = 2, 3! = 6</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="the-idea-7"></a><h3 id="the-idea_7">The idea</h3>
 <p>The Poisson counts <strong>rare events in a fixed interval</strong>, such as calls per minute or defects per metre. There is no upper limit on the count.</p>
 <p>The mean and the variance are <strong>both λ</strong>.</p>
@@ -1190,7 +1367,14 @@ li{margin:4px 0} main a{color:#0969da}
 </ul>
 <p><strong>Mean</strong> = λ. <strong>Variance</strong> = λ.</p>
 <a id="exam-style-worked-answer-5"></a><h3 id="exam-style-worked-answer_5">Exam-style worked answer</h3>
-<p><strong>Question (switchboard, Lecture 7).</strong> Calls arrive at an average of 0.6 per minute. Find (a) P(at least 1 call in a minute), (b) P(at least 3 calls in 4 minutes).</p>
+<p><strong>Question (switchboard, slide example).</strong></p>
+<p><em>Source: <code>ISM/ISM_Session-6.pdf</code>, Example 7.</em></p>
+<blockquote>
+<p>Example 7:</p>
+<p>Given that a switch board of a consultant’s office receives on the average 0.6 calls per minute, find the probabilities that</p>
+<p>(a) in a given minute there will be at least 1 call;</p>
+<p>(b) in a 4-minute interval there will be at least 3 calls.</p>
+</blockquote>
 <p><strong>Define:</strong> X = number of calls in the interval. X ~ Poisson(λ).</p>
 <p><strong>(a)</strong> One minute, so λ = 0.6.</p>
 <ul>
@@ -1214,7 +1398,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp26-q6b">2026 Q6b</a>, <a href="#pp25-q5b">2025 Q5b</a> (normal approximation)</p>
 </blockquote>
 <a id="symbols-and-names-8"></a><h3 id="symbols-and-names_8">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1239,7 +1423,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>Area to the <strong>left</strong> of z (what the table gives)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="the-idea-8"></a><h3 id="the-idea_8">The idea</h3>
 <p>Turn any normal value into a z-score, then read the table.</p>
 <p>The total area is 1, and the curve is symmetric, so Φ(−z) = 1 − Φ(z).</p>
@@ -1254,7 +1438,7 @@ li{margin:4px 0} main a{color:#0969da}
 <ul>
 <li>where x = the value, μ = the mean, σ = the SD (not the variance!).</li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Want</th>
@@ -1275,9 +1459,14 @@ li{margin:4px 0} main a{color:#0969da}
 <td>Φ(z<sub>b</sub>) − Φ(z<sub>a</sub>)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="exam-style-worked-answer-6"></a><h3 id="exam-style-worked-answer_6">Exam-style worked answer</h3>
-<p><strong>Question (Lecture 7).</strong> X ~ N(30, 5²). Find (a) P(26 ≤ X ≤ 40), (b) P(X ≥ 45).</p>
+<p><strong>Question (slide example).</strong></p>
+<p><em>Source: <code>ISM/ISM_Session-6.pdf</code>, Example 13.</em></p>
+<blockquote>
+<p>Example 13:</p>
+<p>If X is a normal variate with mean 30 and SD 5, find the probabilities that (i) 26≤ X ≤ 40 (ii) X &gt; 45</p>
+</blockquote>
 <p><strong>Given:</strong> μ = 30, σ = 5. (The variance is 25, so σ = 5.)</p>
 <p><strong>(a)</strong></p>
 <ul>
@@ -1293,8 +1482,13 @@ li{margin:4px 0} main a{color:#0969da}
 <p><strong>Meaning:</strong> about 77% of values fall between 26 and 40. A value of 45 or more is very rare (0.13%).</p>
 <p><strong>Sketch:</strong> always draw the bell and shade the area. It catches "1 −" mistakes.</p>
 <h3 id="exam-style-worked-answer-normal-approximation-to-the-binomial-ec-2-2025-pattern">Exam-style worked answer: normal approximation to the binomial (EC-2 2025 pattern)</h3>
-<p><strong>Question.</strong> 4% of items are defective. In a batch of 1000, find (a) P(30 ≤ X ≤ 50), (b) P(X &gt; 45), using the normal approximation.</p>
-<p><em>Source: same numbers as <code>ISM/PastQuestionPapers(2025-2026 SEM 2) (1).zip</code> → <code>2025-2026_SEM_2_AIMLCZC418_INTRO_TO_STATISTICAL_METHODS_EC2_REGULAR_SET-2_20-06-2026_FN.doc</code> (header reads 21.06.2025), Q5 second part [2 marks] (the paper is about ad skips; solved word for word at <a href="#pp25-q5b">2025 Q5b</a>).</em></p>
+<p><strong>Question (EC-2 2025, Q5 second part).</strong> The paper's exact wording:</p>
+<blockquote>
+<p>A popular streaming platform observes that 4% of users skip an advertisement within the first 5 seconds. A random sample of 1000 users are selected. Using the normal approximation to binomial distribution, estimate the probability that the number of users who skip the advertisement is:</p>
+<p>[(i)] between 30 and 50 (inclusive)</p>
+<p>[(ii)] more than 45 users</p>
+</blockquote>
+<p><em>Source: <code>ISM/PastQuestionPapers(2025-2026 SEM 2) (1).zip</code> → <code>2025-2026_SEM_2_AIMLCZC418_INTRO_TO_STATISTICAL_METHODS_EC2_REGULAR_SET-2_20-06-2026_FN.doc</code> (header reads 21.06.2025), Q5 second part [2 marks]. Also solved at <a href="#pp25-q5b">2025 Q5b</a>.</em></p>
 <p><strong>Define:</strong> X = number of defectives. X ~ Binomial(n = 1000, p = 0.04), q = 0.96.</p>
 <p><strong>Check the rule:</strong> np = 40 ≥ 15 and nq = 960 ≥ 15, so the normal approximation may be used.</p>
 <p><strong>Parameters:</strong></p>
@@ -1320,7 +1514,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp25-q3a">2025 Q3a</a> (binomial → Poisson), <a href="#pp25-q5b">2025 Q5b</a> (binomial → normal), <a href="#pp26-q3">2026 Q3</a> (plain binomial)</p>
 </blockquote>
 <p>The professor said: "the situation will be given to you and you have to decide the distribution" (L8 1:55:33).</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>The question says…</th>
@@ -1360,7 +1554,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>μ, σ/√n</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Write the choice and the reason in one line</strong>, for example: "X ~ Binomial(n = 10, p = 0.6), since there are 10 independent yes/no trials with the same p."</p>
 <hr />
 <p><a id="topic-11"></a></p>
@@ -1369,7 +1563,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp-ec3-s1q4">EC-3 Set 1 Q4</a> (CLT), <a href="#pp-ec3-s2q3">EC-3 Set 2 Q3</a> (proportion), <a href="#pp-s7-p2">Session 7 Practice 2</a></p>
 </blockquote>
 <a id="symbols-and-names-9"></a><h3 id="symbols-and-names_9">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1419,7 +1613,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>1 − P</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="the-idea-9"></a><h3 id="the-idea_9">The idea</h3>
 <p>If you took many samples of size n and plotted their means, the plot would be <strong>bell-shaped</strong> (for n ≥ 30). It would be centred at μ, with spread σ/√n.</p>
 <p>So questions about a <strong>sample mean</strong> become normal-table questions, using σ/√n instead of σ.</p>
@@ -1440,7 +1634,12 @@ li{margin:4px 0} main a{color:#0969da}
 <li>Use the <strong>population</strong> P in the SE, never p̂.</li>
 </ul>
 <h3 id="exam-style-worked-answer-1-clt">Exam-style worked answer 1 (CLT)</h3>
-<p><strong>Question (Lecture 8, slide 31).</strong> Vehicle ages have μ = 96 months and σ = 16 months. A random sample of 36 vehicles is taken. Find P(90 &lt; x̄ &lt; 100).</p>
+<p><strong>Question (slide example).</strong></p>
+<p><em>Source: <code>ISM/ISM_Session 7.pdf</code>, Example-1.</em></p>
+<blockquote>
+<p>Example-1</p>
+<p>The average age of a vehicle registered in the United States is 8 years, or 96 months. Assume the standard deviation is 16 months. If a random sample of 36 vehicles is selected, find the probability that the mean of their age is between 90 and 100 months.</p>
+</blockquote>
 <p><strong>Given:</strong> μ = 96, σ = 16, n = 36.</p>
 <p><strong>Why normal:</strong> n = 36 ≥ 30, so by the CLT x̄ is approximately normal, with μ<sub>x̄</sub> = 96 and σ<sub>x̄</sub> = σ/√n.</p>
 <p><strong>Standard error:</strong> σ<sub>x̄</sub> = 16/√36 = 16/6 = 2.667</p>
@@ -1452,7 +1651,12 @@ li{margin:4px 0} main a{color:#0969da}
 <p><strong>Probability:</strong> P(90 &lt; x̄ &lt; 100) = Φ(1.50) − Φ(−2.25) = 0.9332 − 0.0122 = <strong>0.9210</strong></p>
 <p><strong>Meaning:</strong> about 92% of samples of 36 vehicles have an average age between 90 and 100 months.</p>
 <h3 id="exam-style-worked-answer-2-with-fpc">Exam-style worked answer 2 (with FPC)</h3>
-<p><strong>Question (slide 37).</strong> A company has N = 350 employees, with μ = 37.6 and σ = 8.3. A sample of n = 45 is taken. Find P(x̄ &lt; 40).</p>
+<p><strong>Question (slide example).</strong></p>
+<p><em>Source: <code>ISM/ISM_Session 7.pdf</code>, Example-4 (finite population).</em></p>
+<blockquote>
+<p>Example-4</p>
+<p>A production company’s 350 hourly employees average 37.6 years of age, with a standard deviation of 8.3 years. If a random sample of 45 hourly employees is taken, what is the probability that the sample will have an average age of less than 40 years?</p>
+</blockquote>
 <p><strong>Check FPC:</strong> n/N = 45/350 = 0.129 &gt; 0.05, so use the FPC.</p>
 <p><strong>Standard error:</strong></p>
 <ul>
@@ -1466,7 +1670,12 @@ li{margin:4px 0} main a{color:#0969da}
 <li>P(x̄ &lt; 40) = Φ(2.07) = <strong>0.9808</strong></li>
 </ul>
 <h3 id="exam-style-worked-answer-3-proportion">Exam-style worked answer 3 (proportion)</h3>
-<p><strong>Question (slide 42).</strong> 60% of patients are cured by a drug. In a sample of 120 patients, find P(p̂ ≥ 0.50).</p>
+<p><strong>Question (slide example).</strong></p>
+<p><em>Source: <code>ISM/ISM_Session 7.pdf</code>, page 42, Example-4 (sample proportion).</em></p>
+<blockquote>
+<p>Example-4</p>
+<p>Suppose 60% of cancer patient are cured by new drug. What is the probability that a random sample of size 120 patients 50% or more will cured by new drug?</p>
+</blockquote>
 <p><strong>Given:</strong> P = 0.6, Q = 0.4, n = 120.</p>
 <p><strong>Check:</strong> nP = 72 &gt; 15 and nQ = 48 &gt; 15, so p̂ is approximately normal.</p>
 <p><strong>Standard error:</strong> SE = √(PQ/n) = √(0.6 × 0.4/120) = √0.002 = 0.04472</p>
@@ -1483,7 +1692,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>📝 <strong>Past-paper practice for this topic:</strong> <a href="#pp25-q3b">2025 Q3b</a>, <a href="#pp-web-p16">Webinar P16</a>, <a href="#pp-web-p17">P17</a>, <a href="#pp-web-p18">P18</a></p>
 </blockquote>
 <a id="symbols-and-names-10"></a><h3 id="symbols-and-names_10">Symbols and names</h3>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1513,7 +1722,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>Unknown number found from "all cells add to 1"</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="the-idea-10"></a><h3 id="the-idea_10">The idea</h3>
 <p>A joint table gives the chance of each (x, y) pair. The <strong>margins</strong> (row and column totals) give each variable on its own.</p>
 <p>X and Y are <strong>independent</strong> only if <strong>every</strong> cell equals (its row total) × (its column total).</p>
@@ -1529,9 +1738,51 @@ li{margin:4px 0} main a{color:#0969da}
 <p><strong>Conditional:</strong> P(X = x | Y = y) = f(x, y) / h(y).</p>
 <p><strong>Independent:</strong> f(x, y) = g(x) h(y) for <strong>all</strong> cells.</p>
 <h3 id="exam-style-worked-answer-1-table">Exam-style worked answer 1 (table)</h3>
-<p><strong>Question (EC-2 Jan 2024).</strong> The joint pmf of X and Y is given below. Find the marginals, P(X &lt; 2 | Y &lt; 2) and P(X &lt; 2 | Y = 1). Are X and Y independent?</p>
+<p><strong>Question (EC-2 Jan 2024).</strong></p>
+<blockquote>
+<p>Consider the following probability distribution of X and Y.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Y \ X</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.05</td>
+<td>0.25</td>
+<td>0.05</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.05</td>
+<td>0.15</td>
+<td>0.05</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.10</td>
+<td>0.15</td>
+<td>0.10</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>i).Find marginal distribution of X</p>
+<p>ii).Find marginal distribution of Y</p>
+<p>iii).Find P( X &lt; 2 / Y &lt; 2)</p>
+<p>iv). Find P( X &lt; 2 / Y =1)</p>
+</blockquote>
+<p><em>"Are X and Y independent?" below is an extra part. The table with totals added:</em></p>
 <p><em>Source: <code>ISM/Webinar 2_ISM_AK_ 01-12-26.pdf</code>, page 52, "Joint Discrete – Problem 14" (labelled EC2R JAN 2024); marks not shown on the slide.</em></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Y \ X</th>
@@ -1576,7 +1827,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>1</strong> ✓</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Marginals:</strong></p>
 <ul>
 <li>g(x) = column totals: 0.20, 0.55, 0.20, 0.05</li>
@@ -1590,7 +1841,13 @@ li{margin:4px 0} main a{color:#0969da}
 <p><strong>P(X &lt; 2 | Y = 1)</strong> = (0.05 + 0.15)/0.30 = <strong>0.6667</strong></p>
 <p><strong>Independence:</strong> f(0, 0) = 0.05, but g(0) × h(0) = 0.20 × 0.35 = 0.07. Since 0.05 ≠ 0.07, X and Y are <strong>not independent</strong>.</p>
 <h3 id="exam-style-worked-answer-2-find-c">Exam-style worked answer 2 (find c)</h3>
-<p><strong>Question (EC-2 Jan 2025).</strong> f(x, y) = cxy for x = 1, 2, 3 and y = 1, 2. Find c, the marginals, and check independence.</p>
+<p><strong>Question (EC-2 Jan 2025).</strong></p>
+<blockquote>
+<p>The discrete random variables X and Y have joint probability mass function f(x, y) = cxy for x = 1,2,3, y = 1,2; 0 otherwise.</p>
+<p>i) Find the value of constant c.</p>
+<p>ii) Find the marginal probability function for X and Y.</p>
+</blockquote>
+<p><em>The independence check below is an extra part.</em></p>
 <p><em>Source: <code>ISM/Webinar 2_ISM_AK_ 01-12-26.pdf</code>, page 55, "Joint Discrete – Problem 15" (labelled EC2R JAN 2025); marks not shown on the slide.</em></p>
 <p><strong>Find c:</strong> Σ f = c(1·1 + 1·2 + 2·1 + 2·2 + 3·1 + 3·2) = c(1 + 2 + 2 + 4 + 3 + 6) = 18c = 1, so <strong>c = 1/18</strong>.</p>
 <p><strong>Marginals:</strong></p>
@@ -1605,7 +1862,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p>🖨️ A fuller, printable version of this page is in <a href="ISM_Formula_Sheet.html">ISM_Formula_Sheet.html</a>.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Topic</th>
@@ -1678,7 +1935,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>marginals = row/column sums; independent if f = g·h for all cells</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Z values to remember:</strong> 1.2816 (90%), 1.645 (95%), 1.96 (97.5%), 2.326 (99%), 2.576 (99.5%).</p>
 <hr />
 <p><a id="past-papers"></a></p>
@@ -1707,7 +1964,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li><strong>Webinar and Session 7</strong> questions give the PDF page number.</li>
 </ul>
 <p><strong>About the z-table:</strong> the paper comes with a z-table on both sides. The negative side lists values to 5 decimals, so Φ(−0.83) = 0.20327 can be read directly. This guide rounds table values to 4 decimals.</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -1827,7 +2084,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Where a paper gives only a total for a question (for example "[5 Marks]" for a whole question), the heading says "no per-part split in the paper". Don't invent a split; give every part full working.</p>
 <hr />
 <h3 id="mid-sem-ec-2-20-june-2026">Mid-sem EC-2, 20 June 2026</h3>
@@ -1869,7 +2126,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>= 5.8 + 0.15</li>
 <li>= <strong>5.95</strong></li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Minimum</th>
@@ -1888,7 +2145,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>8.0</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h5 id="ii-interpretation-1-mark">(ii) Interpretation [1 mark]</h5>
 <p>Work out the fences first, because part (b) asks about unusually long waits:</p>
 <ul>
@@ -1939,6 +2196,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>The National Testing Agency (NTA) conducted a post-examination analysis of 600 NEET 2025 aspirants to study subject-wise performance in Physics (P), Chemistry (C), and Biology (B). The following information was obtained:</p>
 <p>|P| = 380, |C| = 260, |B| = 420, |P ∩ C| = 150, |P ∩ B| = 250, |C ∩ B| = 180</p>
 <p>Assume that every student qualified in at least one subject.</p>
+<p>Answer the following:</p>
 <p>a) Determine the number and probability of students who qualified in all three subjects.</p>
 <p>b) Determine the probability that a randomly selected student qualified in exactly two subjects.</p>
 <p>c) Determine the probability that a student qualified in Physics but not Biology.</p>
@@ -1961,7 +2219,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>P(all three) = 120/600 = <strong>0.2</strong></li>
 </ul>
 <p><strong>Fill the Venn diagram from the centre out</strong> (draw three labelled circles and write these numbers in):</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Region</th>
@@ -2011,7 +2269,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>600 ✓</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h5 id="b-exactly-two-subjects-1-mark">(b) Exactly two subjects [1 mark]</h5>
 <ul>
 <li>Exactly two = (P ∩ C only) + (P ∩ B only) + (C ∩ B only)</li>
@@ -2182,7 +2440,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p>A company wants to classify whether a customer will buy a product (Yes/No) based on two features: Age Group and Income Level. Past data is summarized below:</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Age Group</th>
@@ -2229,7 +2487,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>8</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>A prospective customer belongs to the Middle age group and has a High income level.</p>
 <p>Using the Naïve Bayes assumption of conditional independence approach:</p>
@@ -2402,7 +2660,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>= 5.10 + 0.225</li>
 <li>= <strong>5.325</strong></li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Minimum</th>
@@ -2421,7 +2679,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>6.50</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Interpretation:</strong> <strong>response times are moderate and fairly spread out.</strong> A typical response takes about 3.8 minutes: half of all risks get a response within 3.825 minutes. The middle 50% of responses take between about 2.0 and 5.3 minutes, and the slowest is 6.5 minutes. Q3 − median (1.5) and median − Q1 (1.84) are similar, so the data are roughly symmetric.</p>
 <h5 id="b-outliers-by-the-iqr-method-and-consistency-2-marks">(b) Outliers by the IQR method, and consistency [2 marks]</h5>
 <p><strong>Formula:</strong> fences = Q1 − 1.5 × IQR and Q3 + 1.5 × IQR. A value outside the fences is an outlier.</p>
@@ -2445,6 +2703,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>• 180 customers responded to the Social Media Campaign (S)</p>
 <p>• 80 customers responded to both campaigns</p>
 <p>• Every customer responded to at least one of the two campaigns.</p>
+<p>Answer the following:</p>
 <p>a) Determine the probability that a randomly selected customer responded to both Email and Social Media campaigns.</p>
 <p>[b)] Determine the probability that a customer responded only to the Social Media campaign.</p>
 <p>c) Determine the probability that a customer responded to the Email campaign given that the customer responded to the Social Media campaign.</p>
@@ -2526,7 +2785,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p>Consider the joint probability distribution of two discrete random variables, X and Y, where X represents the number of hours spent studying for an exam and Y represents the score achieved on the exam. The joint probability distribution is given in the table below, where X values are shown in rows and Y values are shown in columns.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>X \ Y</th>
@@ -2559,13 +2818,13 @@ li{margin:4px 0} main a{color:#0969da}
 <td>0.1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>Using the above joint probability distribution, calculate P(X &gt; 2, Y &lt; 80) <em>(recovered from the image in the paper)</em>.</p>
 <p>Find the conditional probability P(Y ≥ 70 | X = 2) <em>(recovered from the image in the paper)</em>.</p>
 </blockquote>
 <p><strong>Step 1: Add the marginals</strong> (row sums g(x), column sums h(y)):</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>X \ Y</th>
@@ -2610,7 +2869,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>1 ✓</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <a id="part-1-px--2-y--80"></a><h5 id="part-1-px-2-y-80">Part 1: P(X &gt; 2, Y &lt; 80)</h5>
 <ul>
 <li>X &gt; 2 means X = 3 (the only value above 2).</li>
@@ -2764,7 +3023,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p>A mobile app company wants to understand how different types of notifications influence user engagement. The company collected data from previous users, recording the notification type they received and whether they continued using the app afterward.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -2839,13 +3098,13 @@ li{margin:4px 0} main a{color:#0969da}
 <td>Yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>A new user receives a Social notification.</p>
 <p>Using the Naïve Bayes classification algorithm, predict whether the user is likely to continue using the app (Yes) or not (No). Show all probability calculations and justify your prediction.</p>
 </blockquote>
 <p><strong>Step 1: Frequency table</strong> (count the rows yourself, as the professor said only the raw table is given):</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Notification</th>
@@ -2886,7 +3145,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>13</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Step 2: Priors</strong></p>
 <ul>
 <li>P(Yes) = 7/13 = <strong>0.538</strong></li>
@@ -2943,7 +3202,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p>The probabilities that an insurance claim originates from Regions A, B, and C are 0.40, 0.35, and 0.25 respectively. The probabilities that a claim is fraudulent are given below:</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Region</th>
@@ -2964,7 +3223,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>0.12</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>If a randomly selected claim is found to be fraudulent, find the probability that it originated from Region C.</p>
 </blockquote>
@@ -3040,7 +3299,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p>A text classifier categorizes messages into Technical (T) and Non-Technical (N). Training statistics:</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Word</th>
@@ -3065,7 +3324,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>18</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>Total Technical documents = 40</p>
 <p>Total Non-Technical documents = 20</p>
@@ -3079,7 +3338,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>P(N) = 20/60 = 0.3333</li>
 </ul>
 <p><strong>Step 2: Likelihoods</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Word</th>
@@ -3104,7 +3363,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>18/20 = 0.9</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Step 3: Naïve Bayes products</strong></p>
 <p>Formula: P(class | message) ∝ P(class) × P(Data | class) × P(Model | class) × P(Meeting | class)</p>
 <p>Technical:</p>
@@ -3275,7 +3534,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p>A random variable X can assume five values: 0, 1, 2, 3, 4. A portion of the probability distribution is shown here:</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>X</th>
@@ -3296,7 +3555,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>0.2</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>i) Find p(3)</p>
 <p>ii) Calculate the mean</p>
@@ -3422,7 +3681,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p>Let X and Y are two independent random variables with the probability distributions given as</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>X</th>
@@ -3441,8 +3700,8 @@ li{margin:4px 0} main a{color:#0969da}
 <td>0.25</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Y</th>
@@ -3461,7 +3720,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>0.40</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>Then find the following</p>
 <p>a) If possible find the joint distribution of X and Y. If not, justify it.</p>
@@ -3472,7 +3731,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p><strong>Yes, it is possible</strong>, because X and Y are independent. For independent variables:</p>
 <p>f(x, y) = P(X = x) × P(Y = y)</p>
 <p>Each cell is the row probability times the column probability:</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>X \ Y</th>
@@ -3525,7 +3784,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>1 ✓</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>This table is the joint distribution.</strong> (Without independence it would not be possible: the marginals alone don't fix the joint table.)</p>
 <a id="b-px--1-y--2"></a><h5 id="b-px-1-y-2">b) P(X &lt; 1, Y &lt; 2)</h5>
 <ul>
@@ -3671,7 +3930,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>Consider the following data set:</p>
 <p>Find out whether the object with attribute Confident = Yes, Sick = No will Fail or Pass using Bayesian Classification.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Confident</th>
@@ -3712,7 +3971,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>Pass</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Watch out:</strong> "Studied" is not part of the new object, so leave it out.</p>
 <p>Let X = (Confident = Yes, Sick = No).</p>
 <p><strong>Step 1: Priors</strong> (5 rows: 3 Pass, 2 Fail)</p>
@@ -3721,7 +3980,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>P(Fail) = 2/5 = 0.4</li>
 </ul>
 <p><strong>Step 2: Likelihood tables</strong> (count within each class)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Confident</th>
@@ -3741,8 +4000,8 @@ li{margin:4px 0} main a{color:#0969da}
 <td>1/2</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Sick</th>
@@ -3762,7 +4021,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>1/2</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Step 3: Naïve Bayes products</strong></p>
 <p>Formula: P(class | X) ∝ P(class) × P(Confident = Yes | class) × P(Sick = No | class)</p>
 <p>Pass:</p>
@@ -3800,7 +4059,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>CB: (2 + 3)/2 = 2.5</li>
 <li>CC: (2 + 2)/2 = 2.0</li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Outcome</th>
@@ -3830,7 +4089,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>2.0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Final answer:</strong> <strong>the table above.</strong> Grouping equal values gives the pmf of G: P(G = 2) = 0.16, P(G = 2.5) = 0.24 + 0.24 = 0.48, P(G = 3) = 0.36.</p>
 <p><strong>Check:</strong> 0.36 + 0.24 + 0.24 + 0.16 = 1 ✓. (If a follow-up asks for E(G): 2(0.16) + 2.5(0.48) + 3(0.36) = 0.32 + 1.20 + 1.08 = 2.6.)</p>
 <p><a id="pp-web-p17"></a></p>
@@ -3985,9 +4244,8 @@ li{margin:4px 0} main a{color:#0969da}
 <h4 id="w1-problem-2-mid-sem-sep-2023-observations-from-a-summary-table-marks-not-shown-on-the-slide">W1 Problem 2 (Mid-sem Sep 2023): observations from a summary table [marks not shown on the slide]</h4>
 <p><em>Source: <code>ISM/Webinar -1  ISM.pdf</code>, page 18, problem 2) (labelled "Midsem Sep' 2023"; solution on page 19).</em></p>
 <blockquote>
-<p>Consider the following statistical summary of a dataset. Write at least three useful observations as a part of data pre – processing.</p>
-</blockquote>
-<table>
+<p>2)Consider the following statistical summary of a dataset. Write at least three useful observations as a part of data pre – processing. [Midsem Sep’ 2023]</p>
+<div class="tw"><table>
 <thead>
 <tr>
 <th></th>
@@ -4001,70 +4259,71 @@ li{margin:4px 0} main a{color:#0969da}
 <tbody>
 <tr>
 <td>count</td>
-<td>969</td>
-<td>969</td>
-<td>969</td>
-<td>969</td>
-<td>969</td>
+<td>969.000000</td>
+<td>969.000000</td>
+<td>969.000000</td>
+<td>969.000000</td>
+<td>969.000000</td>
 </tr>
 <tr>
 <td>mean</td>
-<td>7.074</td>
-<td>358.285</td>
-<td>90.017</td>
-<td>3.620</td>
-<td>3.300</td>
+<td>7.074303</td>
+<td>358.284830</td>
+<td>90.016584</td>
+<td>3.620279</td>
+<td>3.300196</td>
 </tr>
 <tr>
 <td>std</td>
-<td>4.760</td>
-<td>344.324</td>
-<td>4.999</td>
-<td>0.350</td>
-<td>0.136</td>
+<td>4.759793</td>
+<td>344.324223</td>
+<td>4.998924</td>
+<td>0.349956</td>
+<td>0.136071</td>
 </tr>
 <tr>
 <td>min</td>
-<td>1</td>
-<td>0</td>
-<td>62.65</td>
-<td>2.24</td>
-<td>2.75</td>
+<td>1.000000</td>
+<td>0.000000</td>
+<td>62.650000</td>
+<td>2.240000</td>
+<td>2.750000</td>
 </tr>
 <tr>
 <td>25%</td>
-<td>3</td>
-<td>157</td>
-<td>87.57</td>
-<td>3.41</td>
-<td>3.22</td>
+<td>3.000000</td>
+<td>157.000000</td>
+<td>87.570000</td>
+<td>3.410000</td>
+<td>3.220000</td>
 </tr>
 <tr>
 <td>50%</td>
-<td>6</td>
-<td>283</td>
-<td>90.75</td>
-<td>3.61</td>
-<td>3.31</td>
+<td>6.000000</td>
+<td>283.000000</td>
+<td>90.750000</td>
+<td>3.610000</td>
+<td>3.310000</td>
 </tr>
 <tr>
 <td>75%</td>
-<td>10</td>
-<td>476</td>
-<td>93.40</td>
-<td>3.82</td>
-<td>3.38</td>
+<td>10.000000</td>
+<td>476.000000</td>
+<td>93.400000</td>
+<td>3.820000</td>
+<td>3.380000</td>
 </tr>
 <tr>
 <td>max</td>
-<td>20</td>
-<td>5226</td>
-<td>100</td>
-<td>5.42</td>
-<td>3.84</td>
+<td>20.000000</td>
+<td>5226.000000</td>
+<td>100.000000</td>
+<td>5.420000</td>
+<td>3.840000</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+</blockquote>
 <p>The webinar's model answer compares the columns with <strong>three measures of spread</strong>. Write each observation with the number that supports it:</p>
 <p><strong>Observation 1, coefficient of variation (CV = SD/mean): Protein varies least.</strong></p>
 <ul>
@@ -4370,7 +4629,7 @@ li{margin:4px 0} main a{color:#0969da}
 <h2 id="practice-by-variety-12-slide-problems-of-every-question-type">Practice by variety: 1–2 slide problems of every question type</h2>
 <p>The session slides have about 100 examples. Many are the same type of question with different numbers, so you don't need all of them. This section sorts them into <strong>varieties (question types)</strong> and solves <strong>1–2 of each type</strong> that the rest of this guide doesn't already cover. <strong>⭐ marks a variety that appears nowhere else in this guide</strong>, so practise those first.</p>
 <p>How to use it: read the "How to spot it" column, cover the solution, try the problem, then check.</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -4578,15 +4837,15 @@ li{margin:4px 0} main a{color:#0969da}
 <td><a href="#topic-11">Topic 11</a>, <a href="#pp-ec3-s1q4">EC-3 Q4</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The slides don't show marks for any of these. All numbers were checked in Python.</p>
 <h3 id="a-compare-two-data-sets">A. Compare two data sets</h3>
 <p><a id="v-a1"></a></p>
 <a id="a1-waiting-times-at-two-bank-branches-"></a><h4 id="a1-waiting-times-at-two-bank-branches">A1: Waiting times at two bank branches ⭐</h4>
 <p><em>Source: <code>ISM/ISM_Session 1.pdf</code>, page 56, Practice Problem Q.5.</em></p>
 <blockquote>
-<p>A bank branch located in a commercial place of a city has developed an improved process for serving customers during the noon-to-1:00 p.m. lunch period. The waiting time, in minutes … of a sample of 15 customers during this hour is recorded over a period of one week. The results are: 4.21, 5.55, 3.02, 5.13, 4.77, 2.34, 3.54, 3.20, 4.50, 6.10, 0.38, 5.12, 6.46, 6.19, 3.79.</p>
-<p>Another branch, located in a residential area … The results are listed below: 9.66, 5.90, 8.02, 5.79, 8.73, 3.82, 8.01, 8.35, 10.49, 6.68, 5.64, 4.08, 6.17, 9.91, 5.47.</p>
+<p>A bank branch located in a commercial place of a city has developed an improved process for serving customers during the noon-to-1:00 p.m. lunch period. The waiting time, in minutes (defined as the time the customer enters the line to when he or she reaches the teller window), of a sample of 15 customers during this hour is recorded over a period of one week. The results are: 4.21, 5.55, 3.02, 5.13, 4.77, 2.34, 3.54, 3.20, 4.50, 6.10, 0.38, 5.12, 6.46, 6.19, 3.79.</p>
+<p>Another branch, located in a residential area, is also concerned with the noon-to-1 p.m. lunch hour. The waiting time, in of a sample of 15 customers during this hour is recorded over a period of one week. The results are listed below: 9.66, 5.90, 8.02, 5.79, 8.73, 3.82, 8.01, 8.35, 10.49, 6.68, 5.64, 4.08, 6.17, 9.91, 5.47.</p>
 <p>a. List the five-number summaries of the waiting times at the two bank branches.</p>
 <p>b. Construct box-and-whisker plots and describe the shape of the distribution of each for the two bank branches.</p>
 <p>c. What similarities and differences are there in the distributions of the waiting time at the two bank branches?</p>
@@ -4601,7 +4860,7 @@ li{margin:4px 0} main a{color:#0969da}
 <ul>
 <li>Min = 3.82, Q1 = 5.64, Median = 6.68, Q3 = 8.73, Max = 10.49</li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Branch</th>
@@ -4630,7 +4889,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>10.49</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h5 id="b-box-plots-and-shape">b. Box plots and shape</h5>
 <p>Draw both boxes on <strong>one</strong> number line from 0 to 11, so they can be compared.</p>
 <p><strong>Commercial:</strong></p>
@@ -4738,10 +4997,10 @@ li{margin:4px 0} main a{color:#0969da}
 <a id="d2-two-cards-without-and-with-replacement-"></a><h4 id="d2-two-cards-without-and-with-replacement">D2: Two cards, without and with replacement ⭐</h4>
 <p><em>Source: <code>ISM/ISM_Session3.pdf</code>, page 51, Practice Problems Example 7 (answers on the slide).</em></p>
 <blockquote>
-<p>A standard deck of cards is being used to play a game … making a total of 52 cards. This complete deck is thoroughly mixed, and you will receive the first 2 cards from the deck without replacement.</p>
-<p>a. What is the probability that both cards are queens?</p>
-<p>b. What is the probability that the first card is a 10 and the second card is a 5 or 6?</p>
-<p>c. If you were sampling with replacement, what would be the answer in (a)?</p>
+<p>A standard deck of cards is being used to play a game. There are four suits (hearts, diamonds, clubs, and spades), each having 13 faces (ace, 2, 3, 4, 5, 6, 7, 8, 9, 10, jack, queen, and king), making a total of 52 cards. This complete deck is thoroughly mixed, and you will receive the first 2 cards from the deck without replacement.</p>
+<p>a. What is the probability that both cards are queens? (Ans: 0.0045)</p>
+<p>b. What is the probability that the first card is a 10 and the second card is a 5 or 6? (Ans: 0.012)</p>
+<p>c. If you were sampling with replacement, what would be the answer in (a)? (Ans: 0.0059)</p>
 </blockquote>
 <p><strong>Rule (multiplication):</strong> P(first and second) = P(first) × P(second | first).</p>
 <h5 id="a-both-queens-without-replacement">a. Both queens, without replacement</h5>
@@ -4805,7 +5064,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>a) What is the probability that a person will not default on the loan given he/she is middle-aged?</p>
 <p>b) What is the probability that a person is middle-aged given he/she has not defaulted on the loan?</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Loan default</th>
@@ -4838,7 +5097,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>46687</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Define:</strong> A = does not default, B = middle-aged.</p>
 <p><strong>Rule:</strong> with a count table, P(A | B) = (count in both A and B)/(count in B). The "given" decides which total you divide by.</p>
 <a id="a-pnot-default--middle-aged"></a><h5 id="a-pnot-default-middle-aged">a) P(not default | middle-aged)</h5>
@@ -4979,7 +5238,7 @@ li{margin:4px 0} main a{color:#0969da}
 <a id="k1-what-share-should-companies-b-and-c-produce-"></a><h4 id="k1-what-share-should-companies-b-and-c-produce">K1: What share should companies B and C produce? ⭐</h4>
 <p><em>Source: <code>ISM/ISM_Session3.pdf</code>, page 49, Practice Problems Example 5.</em></p>
 <blockquote>
-<p>Three companies produce the same tool and supply it to the market. Company A produces 30% of the tools for the market and the remaining 70% of the tools are produced in companies B and C. 98% of the tools produced in company A, 95% of the tools produced in company B and 97% of the tools produced in company C are not defective. What percent of tools should be produced by companies B and C so that a tool picked at random in the market will have a probability of being non defective equal to 96%?</p>
+<p>Three companies produce the same tool and supply it to the market. Company A produces 30% of the tools for the market and the remaining 70% of the tools are produced in companies B and C. 98% of the tools produced in company A, 95% of the tools produced in company B and 97% of the tools produced in company C are not defective. What percent of tools should be produced by companies B and C so that a tool picked at random in the market will have a probability of being non defective equal to 96%? (Ans: 0.164)</p>
 </blockquote>
 <p><strong>Define:</strong> let B's share be x, so C's share is 0.7 − x. N = not defective.</p>
 <p><strong>Total probability, set equal to 0.96:</strong></p>
@@ -5002,7 +5261,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p>Based on the given training dataset, consider the following weather conditions for today: Today = (Outlook is Sunny , Temp is Hot, Humidity is Normal, Windy is False). Question: Based on these features, predict whether the player will play tennis or not.</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>S. No</th>
@@ -5127,13 +5386,13 @@ li{margin:4px 0} main a{color:#0969da}
 <td>No</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Step 1: Priors.</strong> 9 Yes, 5 No out of 14.</p>
 <ul>
 <li>P(Yes) = 9/14, P(No) = 5/14</li>
 </ul>
 <p><strong>Step 2: Likelihoods for today's values only</strong> (count inside each class):</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Feature = value</th>
@@ -5163,7 +5422,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>2 → 2/5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Step 3: Naïve Bayes products</strong></p>
 <p>Yes:</p>
 <ul>
@@ -5203,7 +5462,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li>Sum 3: 2 ways → P = 2/36, gain −4</li>
 <li>Anything else: 36 − 13 = 23 ways → P = 23/36, gain 0</li>
 </ul>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>x ($)</th>
@@ -5229,7 +5488,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Expected gain:</strong></p>
 <ul>
 <li>E(X) = 18/36 − 10/36 − 8/36 + 0</li>
@@ -5287,13 +5546,44 @@ li{margin:4px 0} main a{color:#0969da}
 <h4 id="o1-defectives-from-two-machines">O1: Defectives from two machines</h4>
 <p><em>Source: <code>ISM/ISM_Session-5.pdf</code>, page 43, Example 3 (the question is an image; answers on the slide; solution on pages 44–45).</em></p>
 <blockquote>
-<p>Two machines in a factory produce defective items. Let: X: Number of defective items from Machine A (can be 0 or 1), Y: Number of defective items from Machine B (can be 0, 1, or 2). The joint probability mass function of X and Y is given below:</p>
+<p>⮚ Two machines in a factory produce defective items. Let:</p>
+<p>X: Number of defective items from <strong>Machine A</strong> (can be 0 or 1)</p>
+<p>Y: Number of defective items from <strong>Machine B</strong> (can be 0, 1, or 2)</p>
+<p>The joint probability mass function of X and Y is given below:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>X \ Y</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.10</td>
+<td>0.20</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.10</td>
+<td>0.30</td>
+<td>0.20</td>
+</tr>
+</tbody>
+</table></div>
 <ol>
-<li>Find the marginal distributions of X and Y 2. Find P(X = 1, Y = 2) 3. Find P(Y = 1 | X = 0) 4. Find the expected values E(X) and E(Y) 5. Are X and Y independent?</li>
+<li>Find the <strong>marginal distributions</strong> of X and Y</li>
+<li>Find P(X = 1, Y = 2)</li>
+<li>Find P(Y = 1 | X = 0)</li>
+<li>Find the <strong>expected values</strong> E(X) and E(Y)</li>
+<li>Are X and Y <strong>independent</strong>?</li>
 </ol>
 </blockquote>
 <p><strong>Table with marginals added:</strong></p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>X \ Y</th>
@@ -5326,7 +5616,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td><strong>1 ✓</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ol>
 <li><strong>Marginals:</strong> <strong>g(0) = 0.40, g(1) = 0.60</strong>; <strong>h(0) = 0.20, h(1) = 0.50, h(2) = 0.30</strong></li>
 <li><strong>P(X = 1, Y = 2)</strong> = read the cell = <strong>0.20</strong></li>
@@ -5374,7 +5664,7 @@ li{margin:4px 0} main a{color:#0969da}
 <blockquote>
 <p>For the bivariate probability distribution of (X, Y) given below. Find i) P(X ≤ 1), ii) P(Y ≤ 3), iii) P(X ≤ 1, Y ≤ 3)</p>
 </blockquote>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>X \ Y</th>
@@ -5415,7 +5705,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>2/64</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Tip:</strong> write every cell over 64 first. Row 0: 0, 0, 2, 4, 4, 6. Row 1: 4, 4, 8, 8, 8, 8. Row 2: 2, 2, 1, 1, 0, 2 (all /64).</p>
 <a id="i-px--1--rows-0-and-1"></a><h5 id="i-px-1-rows-0-and-1">i) P(X ≤ 1) = rows 0 and 1</h5>
 <ul>
@@ -5633,7 +5923,7 @@ li{margin:4px 0} main a{color:#0969da}
 <p>Decide whether the normal distribution to approximate x may be used in the following examples:</p>
 <ol>
 <li>
-<p>… 47% said they get fair or poor grades … You randomly select forty-five 8 to 18-year-old heavy media users …</p>
+<p>In a survey of 8 to 18-year-old heavy media users in the United States, 47% said they get fair or poor grades (C’s or below). You randomly select forty-five 8 to 18-year-old heavy media users in the United States and ask them whether they get fair or poor grades.</p>
 </li>
 <li>
 <p>Thirty-six percent of people in the United States own a dog. You randomly select 25 people in the United States and ask them if they own a dog.</p>
@@ -5688,7 +5978,9 @@ li{margin:4px 0} main a{color:#0969da}
 <a id="aa1-all-samples-of-size-2-from-n--8-"></a><h4 id="aa1-all-samples-of-size-2-from-n-8">AA1: All samples of size 2 from N = 8 ⭐</h4>
 <p><em>Source: <code>ISM/ISM_Session 7.pdf</code>, pages 23–26, Example.</em></p>
 <blockquote>
-<p>Suppose a small finite population consists of only N = 8 numbers: 54, 55, 59, 63, 64, 68, 69, 70 … Suppose we take all possible samples of size n = 2 from this population with replacement.</p>
+<p>⮚ Suppose a small finite population consists of only N = 8 numbers: 54, 55, 59, 63, 64, 68, 69, 70</p>
+<p>⮚ Using an Excel-produced histogram, we can see the shape of the distribution of this population of data.</p>
+<p>⮚ Suppose we take all possible samples of size n = 2 from this population with replacement.</p>
 </blockquote>
 <p>What the slide asks you to see, and what an exam can ask: how many samples there are, the mean of the sample means, and their spread.</p>
 <ul>
@@ -5729,7 +6021,7 @@ li{margin:4px 0} main a{color:#0969da}
 <li><strong>Session slides:</strong> 100 examples and practice problems. Every question <strong>type</strong> is now covered: the topic answers solve 8 of them, and <a href="#varieties">Practice by variety</a> solves 1–2 of every other type (marked "variety …" below). The remaining "no" rows are repeats of a type that is already solved. Session 7 pages 51–60 (confidence intervals) are not in the mid-sem.</li>
 </ul>
 <p><strong>Webinar 2</strong> (<code>ISM/Webinar 2_ISM_AK_ 01-12-26.pdf</code>): all 18 problems</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Problem</th>
@@ -5867,9 +6159,9 @@ li{margin:4px 0} main a{color:#0969da}
 <td>yes: <a href="#pp-web-p18">W2 P18</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Webinar 1</strong> (<code>ISM/Webinar -1  ISM.pdf</code>): all 10 problems and the practice problems</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Problem</th>
@@ -5965,10 +6257,10 @@ li{margin:4px 0} main a{color:#0969da}
 <td>yes: <a href="#pp-w1-pp">W1 practice</a>; PP2 = <a href="#topic-4">Topic 4</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Session slides</strong></p>
 <p><strong>Session 1</strong> (<code>ISM/ISM_Session 1.pdf</code>)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Page</th>
@@ -6009,9 +6301,9 @@ li{margin:4px 0} main a{color:#0969da}
 <td>yes: <a href="#v-a1">variety A1</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Session 2</strong> (<code>ISM/ISM_Session 2.pdf</code>)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Page</th>
@@ -6088,9 +6380,9 @@ li{margin:4px 0} main a{color:#0969da}
 <td>no</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Session 3</strong> (<code>ISM/ISM_Session3.pdf</code>)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Page</th>
@@ -6197,9 +6489,9 @@ li{margin:4px 0} main a{color:#0969da}
 <td>yes: <a href="#v-d2">variety D2</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Session 4</strong> (<code>ISM/ISM_Session-4.pdf</code>)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Page</th>
@@ -6312,9 +6604,9 @@ li{margin:4px 0} main a{color:#0969da}
 <td>no</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Session 5</strong> (<code>ISM/ISM_Session-5.pdf</code>)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Page</th>
@@ -6397,9 +6689,9 @@ li{margin:4px 0} main a{color:#0969da}
 <td>no</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Session 6</strong> (<code>ISM/ISM_Session-6.pdf</code>)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Page</th>
@@ -6560,9 +6852,9 @@ li{margin:4px 0} main a{color:#0969da}
 <td>yes: <a href="#v-z2">variety Z2</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Session 7</strong> (<code>ISM/ISM_Session 7.pdf</code>)</p>
-<table>
+<div class="tw"><table>
 <thead>
 <tr>
 <th>Page</th>
@@ -6657,7 +6949,7 @@ li{margin:4px 0} main a{color:#0969da}
 <td>no</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </main>
 <div id="top-bar"><a href="#contents">Contents</a><a href="#page-top">↑ Top</a></div>
 <script>

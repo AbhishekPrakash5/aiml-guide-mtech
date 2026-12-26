@@ -19,35 +19,63 @@
   .card a.sheet:hover { background: #d1fae5; }
   .card a.visual { background: #fff7ed; color: #9a3412; }
   .card a.visual:hover { background: #ffedd5; }
+  .card a.qs { background: #fdf2f8; color: #9d174d; }
+  .card a.qs:hover { background: #fce7f3; }
   footer { margin-top: 30px; color: #94a3b8; font-size: .85rem; }
+</style>
+<style id="mobile-fix">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.6em 0; }
+.tw > table { margin: 0; }
+pre { overflow-x: auto; max-width: 100%; }
+img, svg, canvas, video, iframe { max-width: 100%; height: auto; }
+a, code { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  main, article, .content, .wrap, .container { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 1.45rem !important; line-height: 1.25; }
+  h2 { font-size: 1.22rem !important; }
+  h3 { font-size: 1.08rem !important; }
+  table { font-size: 13.5px; }
+  th, td { padding: 5px 7px !important; }
+  td, th { min-width: 3.5em; }
+  blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; }
+  pre { font-size: 12.5px; }
+  details summary { padding: 6px 0; }
+  .grid, .cards { grid-template-columns: 1fr !important; }
+}
 </style>
 </head>
 <body>
 <h1>M.Tech AIML: Mid-Sem Study Guides</h1>
-<p class="sub">Exam-ready guides with worked answers, 2-page formula sheets, and visual guides.</p>
+<p class="sub">Exam-ready guides with worked answers, 2-page formula sheets, visual guides, and topic-wise important questions.</p>
 <div class="grid">
   <div class="card">
     <h2>Machine Learning</h2><p class="code">AIMLCZG565</p>
     <a href="ML/ML_Exam_Ready_Guide.html">Exam-ready guide</a>
     <a class="sheet" href="ML/ML_Formula_Sheet.html">Formula sheet</a>
     <a class="visual" href="ML/ML_MidSem_Visual_Guide.html">Visual guide</a>
+    <a class="qs" href="ML/ML_Important_Questions.html">Important questions by topic</a>
   </div>
   <div class="card">
     <h2>Deep Neural Networks</h2><p class="code">DNN</p>
     <a href="DNN/DNN_Exam_Ready_Guide.html">Exam-ready guide</a>
     <a class="sheet" href="DNN/DNN_Formula_Sheet.html">Formula sheet</a>
+    <a class="qs" href="DNN/DNN_Important_Questions.html">Important questions by topic</a>
   </div>
   <div class="card">
     <h2>Mathematical Foundations for ML</h2><p class="code">MFML</p>
     <a href="MFML/MFML_Exam_Ready_Guide.html">Exam-ready guide</a>
     <a class="sheet" href="MFML/MFML_Formula_Sheet.html">Formula sheet</a>
     <a class="visual" href="MFML/MFML_MidSem_Visual_Guide.html">Visual guide</a>
+    <a class="qs" href="MFML/MFML_Important_Questions.html">Important questions by topic</a>
   </div>
   <div class="card">
     <h2>Introduction to Statistical Methods</h2><p class="code">ISM</p>
     <a href="ISM/ISM_Exam_Ready_Guide.html">Exam-ready guide</a>
     <a class="sheet" href="ISM/ISM_Formula_Sheet.html">Formula sheet</a>
     <a class="visual" href="ISM/ISM_MidSem_Visual_Guide.html">Visual guide</a>
+    <a class="qs" href="ISM/ISM_Important_Questions.html">Important questions by topic</a>
   </div>
 </div>
 <footer>Personal study notes.</footer>

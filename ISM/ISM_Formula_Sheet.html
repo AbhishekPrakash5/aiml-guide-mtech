@@ -37,6 +37,36 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
   @page{size:A4;margin:9mm}
 }
 </style>
+<style id="mobile-fix">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.6em 0; }
+.tw > table { margin: 0; }
+[class*=grid] > *, .cols > *, .two > *, .controls > * { min-width: 0; }
+pre { overflow-x: auto; max-width: 100%; }
+img, svg, canvas, video, iframe { max-width: 100%; height: auto; }
+a, code { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  [id] { scroll-margin-top: 56px; }
+  #top-bar { right: 8px !important; bottom: 10px !important; gap: 6px !important; }
+  #top-bar a { white-space: nowrap; padding: 6px 10px !important; font-size: 13px !important; }
+  main, article, .content, .wrap, .container { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 1.45rem !important; line-height: 1.25; }
+  h2 { font-size: 1.22rem !important; }
+  h3 { font-size: 1.08rem !important; }
+  table { font-size: 13.5px; }
+  th, td { padding: 5px 7px !important; }
+  td, th { min-width: 3.5em; }
+  blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; }
+  pre { font-size: 12.5px; }
+  details summary { padding: 6px 0; }
+  .grid, .cards { grid-template-columns: 1fr !important; }
+  .grid2, .grid3, .two, .cols { grid-template-columns: 1fr !important; }
+  .controls, .controls label, .controls > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .controls input, .controls select, .controls button, input[type=range], select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .card, .box, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+</style>
 </head>
 <body>
 <h1>ISM formula sheet: the night before</h1>
@@ -55,7 +85,7 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 </ul></div>
 
 <div class="card"><h2><span class="n">1</span>Describing data</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Mean</td><td class="f">x̄ = Σx / n</td></tr>
 <tr><td>Median</td><td>value at position <span class="f">(n + 1)/2</span> of the <b>sorted</b> data</td></tr>
 <tr><td>Mode</td><td>most frequent value</td></tr>
@@ -66,12 +96,12 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 <tr><td>Quartiles</td><td>Q1 at <span class="f">(n + 1)/4</span>, Q3 at <span class="f">3(n + 1)/4</span>. Position 5.25 → 5th + 0.25 × (6th − 5th)</td></tr>
 <tr><td>IQR, fences</td><td class="f">IQR = Q3 − Q1 ; Q1 − 1.5·IQR and Q3 + 1.5·IQR</td></tr>
 <tr><td>Five-number</td><td>Min, Q1, Median, Q3, Max → box plot</td></tr>
-</table>
+</table></div>
 <div class="tip"><b>Skew from the box:</b> median nearer Q1 (long right part) → <b>right-skewed</b>, mean &gt; median. Median nearer Q3 → <b>left-skewed</b>, mean &lt; median. Outlier = outside the fences.</div>
 </div>
 
 <div class="card"><h2><span class="n">2</span>Probability rules and Venn diagrams</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Complement</td><td class="f">P(Aᶜ) = 1 − P(A)</td></tr>
 <tr><td>Addition</td><td class="f">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</td></tr>
 <tr><td>Only A</td><td class="f">P(A) − P(A ∩ B)</td></tr>
@@ -82,19 +112,19 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 <tr><td>Equally likely</td><td class="f">P(E) = favourable / total</td></tr>
 <tr><td>Combinations</td><td class="f">ⁿC<sub>r</sub> = n! / (r!(n − r)!)</td></tr>
 <tr><td>Mutually excl.</td><td class="f">P(A ∩ B) = 0</td></tr>
-</table>
+</table></div>
 <div class="tip"><b>Three-circle Venn:</b> find the centre first, then the "two only" regions, then the "one only" regions. Check the regions add to the total.</div>
 <div class="tip"><b>Two dice:</b> 36 outcomes. Sum counts for 2…12: 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1.</div>
 </div>
 
 <div class="card"><h2><span class="n">3</span>Conditional probability and independence</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Conditional</td><td class="f">P(A | B) = P(A ∩ B) / P(B)</td></tr>
 <tr><td>Multiplication</td><td class="f">P(A ∩ B) = P(B) · P(A | B)</td></tr>
 <tr><td>Independent</td><td class="f">P(A ∩ B) = P(A) · P(B) ⇔ P(A | B) = P(A)</td></tr>
 <tr><td>Count table</td><td class="f">P(A | B) = n(A and B) / n(B)</td></tr>
 <tr><td>At least one</td><td class="f">1 − P(none)</td></tr>
-</table>
+</table></div>
 <ul>
 <li><b>With replacement</b> → draws independent, multiply the same probability. <b>Without</b> → the second fraction changes (4/52 × 3/51).</li>
 <li>Mutually exclusive events with P &gt; 0 are <b>never</b> independent.</li>
@@ -104,10 +134,10 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 </div>
 
 <div class="card"><h2><span class="n">4</span>Total probability and Bayes <span class="star">★★★</span></h2>
-<table>
+<div class="tw"><table>
 <tr><td>Total prob.</td><td class="f">P(A) = Σ P(E<sub>i</sub>) · P(A | E<sub>i</sub>)</td></tr>
 <tr><td>Bayes</td><td class="f">P(E<sub>i</sub> | A) = P(E<sub>i</sub>) · P(A | E<sub>i</sub>) / P(A)</td></tr>
-</table>
+</table></div>
 <ul>
 <li>E<sub>1</sub>, E<sub>2</sub>, … must be mutually exclusive and cover everything (machines, regions, nurses).</li>
 <li>Draw the <b>tree</b>: branch probabilities multiply along a path; the products of all paths add to 1.</li>
@@ -118,13 +148,13 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 </div>
 
 <div class="card"><h2><span class="n">5</span>Naïve Bayes classifier <span class="star">★★★</span></h2>
-<table>
+<div class="tw"><table>
 <tr><td>Prior</td><td class="f">P(C) = (rows in class C) / (all rows)</td></tr>
 <tr><td>Likelihood</td><td class="f">P(x<sub>i</sub> | C) = (count of x<sub>i</sub> in C) / N<sub>C</sub></td></tr>
 <tr><td>Score</td><td class="f">P(C | X) ∝ P(C) · Π P(x<sub>i</sub> | C)</td></tr>
 <tr><td>Normalise</td><td class="f">P(C | X) = score<sub>C</sub> / Σ scores</td></tr>
 <tr><td>Laplace</td><td class="f">(count + 1) / (N<sub>C</sub> + k), k = number of values of that feature</td></tr>
-</table>
+</table></div>
 <ul>
 <li>Build the frequency table from the raw rows yourself; use <b>only the features in the new instance</b>.</li>
 <li>If the table gives <b>counts per row</b>, add the counts (don't count rows).</li>
@@ -134,14 +164,14 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 </div>
 
 <div class="card"><h2><span class="n">6</span>Random variables</h2>
-<table>
+<div class="tw"><table>
 <tr><th></th><th>Discrete (pmf)</th><th>Continuous (pdf)</th></tr>
 <tr><td>Valid</td><td class="f">0 ≤ f(x) ≤ 1, Σ f(x) = 1</td><td class="f">f(x) ≥ 0, ∫ f(x) dx = 1</td></tr>
 <tr><td>Probability</td><td>add the values</td><td class="f">P(a &lt; X &lt; b) = ∫<sub>a</sub><sup>b</sup> f(x) dx</td></tr>
 <tr><td>E(X)</td><td class="f">Σ x f(x)</td><td class="f">∫ x f(x) dx</td></tr>
 <tr><td>E(X²)</td><td class="f">Σ x² f(x)</td><td class="f">∫ x² f(x) dx</td></tr>
 <tr><td>Var(X)</td><td colspan="2" class="f">E(X²) − [E(X)]² ; SD = √Var</td></tr>
-</table>
+</table></div>
 <ul>
 <li><b>Find k:</b> set the total (Σ or ∫) equal to 1 and solve.</li>
 <li><b>Piecewise pdf:</b> split every integral at the break point.</li>
@@ -151,25 +181,25 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 </div>
 
 <div class="card"><h2><span class="n">7</span>Binomial <span class="star">★★★</span> ("must remember")</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Use when</td><td>fixed n trials, success/failure, independent, same p</td></tr>
 <tr><td>pmf</td><td class="f">P(X = x) = ⁿC<sub>x</sub> p<sup>x</sup> q<sup>n−x</sup>, q = 1 − p</td></tr>
 <tr><td>Mean, var</td><td class="f">μ = np ; σ² = npq</td></tr>
 <tr><td>Backwards</td><td class="f">q = σ²/μ, p = 1 − q, n = μ/p</td></tr>
 <tr><td>At least one</td><td class="f">1 − qⁿ ; for "how many trials", try n = 1, 2, 3 … until it passes</td></tr>
 <tr><td>Expected count</td><td class="f">(number of samples) × P(event)</td></tr>
-</table>
+</table></div>
 <div class="warn">"Between 2 and 5 <b>inclusive</b>" = 2, 3, 4, 5. "More than 4" = 5 and up → 1 − P(X ≤ 4). Sometimes p must be found first (dice product 6 → 4/36; 4 choices → 1/4).</div>
 </div>
 
 <div class="card"><h2><span class="n">8</span>Poisson <span class="star">★★★</span></h2>
-<table>
+<div class="tw"><table>
 <tr><td>Use when</td><td>counts of rare events in a fixed time / length / area</td></tr>
 <tr><td>pmf</td><td class="f">P(X = x) = e<sup>−λ</sup> λ<sup>x</sup> / x!</td></tr>
 <tr><td>Mean, var</td><td class="f">both = λ</td></tr>
 <tr><td>Rescale</td><td class="f">λ = rate × t (2 per 3 min → in 9 min, λ = 6)</td></tr>
 <tr><td>Approx. binomial</td><td class="f">λ = np when n is large and p small (slides: n ≥ 100, np ≤ 10)</td></tr>
-</table>
+</table></div>
 <ul>
 <li>"At least 3" = 1 − [P(0) + P(1) + P(2)]. Factor out e<sup>−λ</sup>: 1 − e<sup>−λ</sup>(1 + λ + λ²/2).</li>
 <li>Two separate intervals are <b>independent</b>: multiply their probabilities.</li>
@@ -177,23 +207,23 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 </div>
 
 <div class="card"><h2><span class="n">9</span>Normal and the z-table <span class="star">★★★</span></h2>
-<table>
+<div class="tw"><table>
 <tr><td>Standardise</td><td class="f">z = (x − μ) / σ, round z to 2 decimals for the table</td></tr>
 <tr><td>Left</td><td class="f">P(X &lt; x) = Φ(z)</td></tr>
 <tr><td>Right</td><td class="f">P(X &gt; x) = 1 − Φ(z)</td></tr>
 <tr><td>Between</td><td class="f">Φ(z<sub>2</sub>) − Φ(z<sub>1</sub>) (bigger minus smaller)</td></tr>
 <tr><td>Symmetry</td><td class="f">Φ(−z) = 1 − Φ(z)</td></tr>
 <tr><td>Find the value</td><td class="f">find the area inside the table → z → x = μ + zσ</td></tr>
-</table>
+</table></div>
 <div class="tip"><b>z values:</b> 0.85 → 1.04 · 0.90 → 1.2816 · 0.95 → 1.645 · 0.975 → 1.96 · 0.99 → 2.326 · 0.995 → 2.576. <b>Common Φ:</b> Φ(1) = 0.8413, Φ(2) = 0.9772, Φ(3) = 0.9987.</div>
 </div>
 
 <div class="card"><h2><span class="n">10</span>Normal approximation to the binomial</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Allowed if</td><td class="f">np ≥ 15 <b>and</b> nq ≥ 15 (write both checks)</td></tr>
 <tr><td>Parameters</td><td class="f">μ = np ; σ = √(npq)</td></tr>
-</table>
-<table>
+</table></div>
+<div class="tw"><table>
 <tr><th>Wording</th><th>Continuity correction</th></tr>
 <tr><td>P(X = k)</td><td class="f">P(k − 0.5 &lt; X &lt; k + 0.5)</td></tr>
 <tr><td>at least k (X ≥ k)</td><td class="f">P(X &gt; k − 0.5)</td></tr>
@@ -201,11 +231,11 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 <tr><td>at most k (X ≤ k)</td><td class="f">P(X &lt; k + 0.5)</td></tr>
 <tr><td>less than k (X &lt; k)</td><td class="f">P(X &lt; k − 0.5)</td></tr>
 <tr><td>a to b inclusive</td><td class="f">P(a − 0.5 &lt; X &lt; b + 0.5)</td></tr>
-</table>
+</table></div>
 </div>
 
 <div class="card"><h2><span class="n">11</span>Which distribution?</h2>
-<table>
+<div class="tw"><table>
 <tr><th>The question says…</th><th>Use</th></tr>
 <tr><td>n trials, "p = 0.03", small n</td><td>Binomial</td></tr>
 <tr><td>"on average 3 per hour / per 100 m"</td><td>Poisson, λ = rate × t</td></tr>
@@ -214,11 +244,11 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 <tr><td>n large, np and nq ≥ 15</td><td>Normal approx. ±0.5</td></tr>
 <tr><td>"a sample of 64… sample mean"</td><td>CLT, σ/√n</td></tr>
 <tr><td>"40% of… sample proportion"</td><td>p̂, √(PQ/n)</td></tr>
-</table>
+</table></div>
 </div>
 
 <div class="card"><h2><span class="n">12</span>Sampling distributions and the CLT</h2>
-<table>
+<div class="tw"><table>
 <tr><td>Sample mean</td><td class="f">μ<sub>x̄</sub> = μ ; σ<sub>x̄</sub> = σ / √n</td></tr>
 <tr><td>z for x̄</td><td class="f">z = (x̄ − μ) / (σ / √n)</td></tr>
 <tr><td>When normal</td><td>n ≥ 30 (CLT), or the population is normal (any n)</td></tr>
@@ -226,12 +256,12 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 <tr><td>Proportion</td><td class="f">μ<sub>p̂</sub> = P ; σ<sub>p̂</sub> = √(PQ / n) ; z = (p̂ − P)/σ<sub>p̂</sub></td></tr>
 <tr><td>p̂ normal if</td><td class="f">nP &gt; 15 and nQ &gt; 15</td></tr>
 <tr><td>All samples</td><td class="f">with replacement: Nⁿ samples, mean of x̄'s = μ</td></tr>
-</table>
+</table></div>
 <div class="warn">Use σ/√n, not σ, whenever the question says "sample <b>mean</b>". A bigger n gives a smaller SE, so the cut-off moves closer to μ.</div>
 </div>
 
 <div class="card"><h2><span class="n">13</span>Joint distributions <span class="star">(required)</span></h2>
-<table>
+<div class="tw"><table>
 <tr><th></th><th>Discrete table</th><th>Continuous f(x, y)</th></tr>
 <tr><td>Valid</td><td class="f">all cells ≥ 0, ΣΣ f = 1</td><td class="f">f ≥ 0, ∫∫ f dx dy = 1</td></tr>
 <tr><td>Marginal of X</td><td class="f">g(x) = row sum</td><td class="f">f<sub>X</sub>(x) = ∫ f(x, y) dy</td></tr>
@@ -239,7 +269,7 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 <tr><td>Conditional</td><td colspan="2" class="f">P(Y = y | X = x) = f(x, y) / g(x)</td></tr>
 <tr><td>Independent</td><td colspan="2" class="f">f(x, y) = g(x) · h(y) for <b>every</b> x, y</td></tr>
 <tr><td>E(XY)</td><td class="f">ΣΣ xy f(x, y)</td><td class="f">∫∫ xy f(x, y) dx dy</td></tr>
-</table>
+</table></div>
 <ul>
 <li>One cell that fails is enough to say <b>not independent</b>; one cell that matches proves nothing.</li>
 <li>If independent, E(XY) = E(X) · E(Y). Constant limits and f = (part in x)(part in y) → split into two single integrals.</li>
@@ -248,7 +278,7 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 </div>
 
 <div class="card"><h2><span class="n">14</span>Casio fx-991ES PLUS keys</h2>
-<table>
+<div class="tw"><table>
 <tr><td>nCr</td><td><span class="key">10</span> <span class="key">SHIFT</span> <span class="key">÷</span> <span class="key">3</span> <span class="key">=</span> → 120</td></tr>
 <tr><td>x!</td><td><span class="key">SHIFT</span> <span class="key">x⁻¹</span></td></tr>
 <tr><td>eˣ</td><td><span class="key">SHIFT</span> <span class="key">ln</span> (e<sup>−6</sup>: <span class="key">SHIFT</span> <span class="key">ln</span> <span class="key">(−)</span> <span class="key">6</span> <span class="key">=</span> → 0.002479)</td></tr>
@@ -256,7 +286,7 @@ ul{margin:3px 0 2px 18px;padding:0} li{margin:1px 0}
 <tr><td>Normal areas</td><td>in STAT: <span class="key">SHIFT</span> <span class="key">1</span> → Distr → <b>P(</b>z<b>)</b> left, <b>R(</b>z<b>)</b> right, <b>Q(</b>z<b>)</b> 0 to z</td></tr>
 <tr><td>Integral</td><td><span class="key">∫</span> key: ∫<sub>0</sub><sup>10</sup> X ÷ 50 dX → 1 (checks a pdf)</td></tr>
 <tr><td>Store</td><td>value <span class="key">SHIFT</span> <span class="key">RCL</span> letter; then A ÷ (A + B) for Bayes</td></tr>
-</table>
+</table></div>
 <div class="tip">No Normal CD, no Inverse Normal, no binomial/Poisson menus on this model: use the formulas and the z-table, and the calculator only to check.</div>
 </div>
 
