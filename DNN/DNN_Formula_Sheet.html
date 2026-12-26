@@ -67,6 +67,129 @@ a, code { overflow-wrap: anywhere; }
   .card, .box, section { padding-left: 12px !important; padding-right: 12px !important; }
 }
 </style>
+<style id="theme-fix">
+html.inv { filter: invert(0.92) hue-rotate(180deg); background: #fff; }
+html.inv img, html.inv video, html.inv picture { filter: invert(1) hue-rotate(180deg); }
+#themebtn { position: fixed; top: 10px; right: 10px; z-index: 50; width: 38px; height: 38px;
+  border-radius: 50%; border: 1px solid #cbd5e1; background: #ffffff; color: #111827;
+  font-size: 18px; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+#themebtn:hover { background: #f1f5f9; }
+html.inv #themebtn { filter: invert(1) hue-rotate(180deg); background: #1f2937; border-color: #475569; color: #f8fafc; }
+html.inv #themebtn:hover { background: #334155; }
+@media print { html.inv { filter: none; } #themebtn { display: none; } }
+</style>
+<script id="theme-js">
+(function () {
+  var KEY = "guides-theme";
+  var root = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  var sysDark = function () { return !!(mq && mq.matches); };
+  var chosen = function () {
+    var t = null;
+    try { t = localStorage.getItem(KEY); } catch (e) {}
+    return t === "dark" || t === "light" ? t : (sysDark() ? "dark" : "light");
+  };
+  // Pages with their own dark theme (data-theme="dark"/"light") get that set directly; other pages are colour-inverted.
+  var native = root.getAttribute("data-native-dark") === "1";
+  var toggle = function () {
+    try { localStorage.setItem(KEY, chosen() === "dark" ? "light" : "dark"); } catch (e) {}
+    apply();
+  };
+  var apply = function () {
+    var dark = chosen() === "dark";
+    if (native) { root.setAttribute("data-theme", dark ? "dark" : "light"); root.classList.remove("inv"); }
+    else { root.classList.toggle("inv", dark); }
+    var b = document.getElementById("themebtn");
+    if (b) { b.textContent = dark ? "\u2600\ufe0f" : "\ud83c\udf19"; b.title = dark ? "Switch to light mode" : "Switch to dark mode"; }
+  };
+  apply();
+  if (mq && mq.addEventListener) mq.addEventListener("change", apply);
+  window.addEventListener("storage", apply);
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.createElement("button");
+    b.id = "themebtn"; b.type = "button"; b.setAttribute("aria-label", "Toggle dark mode");
+    b.addEventListener("click", toggle);
+    document.body.appendChild(b);
+    var own = document.getElementById("themeBtn");
+    if (own) own.onclick = toggle;
+    apply();
+  });
+})();
+</script>
+<style id="sitenav-css">
+#sitenavbtn { position: fixed; top: 10px; right: 56px; z-index: 50; height: 38px; padding: 0 13px;
+  border-radius: 19px; border: 1px solid #cbd5e1; background: #ffffff; color: #111827;
+  font: 600 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,.18); white-space: nowrap; }
+#sitenavbtn:hover { background: #f1f5f9; }
+#sitenav { position: fixed; top: 54px; right: 10px; z-index: 60; width: min(430px, calc(100vw - 20px));
+  max-height: calc(100vh - 70px); overflow: auto; background: #ffffff; color: #111827;
+  border: 1px solid #cbd5e1; border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.22);
+  padding: 12px 12px 10px; font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+#sitenav[hidden] { display: none; }
+#sitenav .sn-home { display: inline-block; margin: 0 0 8px; color: #1d4ed8; font-weight: 600; text-decoration: none; }
+#sitenav table { width: 100%; border-collapse: collapse; margin: 0; font-size: 13.5px; }
+#sitenav th, #sitenav td { border: none !important; padding: 4px 3px !important; text-align: left; background: none !important; min-width: 0 !important; }
+#sitenav th { color: #64748b; font-weight: 600; font-size: 12px; }
+#sitenav td.sn-subj { font-weight: 700; white-space: nowrap; padding-right: 6px !important; }
+#sitenav td.sn-subj small { display: block; font-weight: 400; color: #64748b; font-size: 11px; white-space: normal; }
+#sitenav a.sn-link { display: block; padding: 5px 7px; border-radius: 7px; background: #eef2ff; color: #3730a3;
+  text-decoration: none; font-weight: 500; text-align: center; }
+#sitenav a.sn-link:hover { background: #e0e7ff; }
+#sitenav a.sn-here { background: #1d4ed8; color: #ffffff; }
+#sitenav tr.sn-cur td.sn-subj { color: #1d4ed8; }
+#sitenav .sn-none { display: block; text-align: center; color: #cbd5e1; }
+html[data-native-dark][data-theme="dark"] #sitenavbtn, html[data-native-dark][data-theme="dark"] #themebtn {
+  background: #1f2937; color: #f8fafc; border-color: #475569; }
+html[data-native-dark][data-theme="dark"] #sitenav { background: #1a1a19; color: #f0efec; border-color: #3f3f3c; }
+html[data-native-dark][data-theme="dark"] #sitenav a.sn-link { background: #24314d; color: #c7d2fe; }
+html[data-native-dark][data-theme="dark"] #sitenav a.sn-here { background: #3b82f6; color: #fff; }
+html[data-native-dark][data-theme="dark"] #sitenav .sn-home { color: #93c5fd; }
+#sitenav a { overflow-wrap: normal !important; }
+#sitenav a.sn-link { white-space: nowrap; }
+@media (max-width: 520px) {
+  #sitenavbtn { padding: 0 11px; font-size: 13px; }
+  #sitenav { padding: 10px 8px 8px; }
+  #sitenav td.sn-subj small { display: none; }
+  #sitenav a.sn-link { padding: 6px 4px; font-size: 12.5px; }
+  #sitenav th, #sitenav td { padding: 3px 2px !important; }
+}
+@media print { #sitenavbtn, #sitenav { display: none !important; } }
+</style>
+<script id="sitenav-js">
+(function () {
+  var D = {"kinds": ["Guide", "Formulas", "Questions", "Visual"], "subjects": [{"code": "ML", "name": "Machine Learning", "pages": [{"href": "ML/ML_Exam_Ready_Guide.html", "kind": "Guide"}, {"href": "ML/ML_Formula_Sheet.html", "kind": "Formulas"}, {"href": "ML/ML_Important_Questions.html", "kind": "Questions"}, {"href": "ML/ML_MidSem_Visual_Guide.html", "kind": "Visual"}]}, {"code": "DNN", "name": "Deep Neural Networks", "pages": [{"href": "DNN/DNN_Exam_Ready_Guide.html", "kind": "Guide"}, {"href": "DNN/DNN_Formula_Sheet.html", "kind": "Formulas"}, {"href": "DNN/DNN_Important_Questions.html", "kind": "Questions"}, null]}, {"code": "MFML", "name": "Math Foundations for ML", "pages": [{"href": "MFML/MFML_Exam_Ready_Guide.html", "kind": "Guide"}, {"href": "MFML/MFML_Formula_Sheet.html", "kind": "Formulas"}, {"href": "MFML/MFML_Important_Questions.html", "kind": "Questions"}, {"href": "MFML/MFML_MidSem_Visual_Guide.html", "kind": "Visual"}]}, {"code": "ISM", "name": "Intro to Statistical Methods", "pages": [{"href": "ISM/ISM_Exam_Ready_Guide.html", "kind": "Guide"}, {"href": "ISM/ISM_Formula_Sheet.html", "kind": "Formulas"}, {"href": "ISM/ISM_Important_Questions.html", "kind": "Questions"}, {"href": "ISM/ISM_MidSem_Visual_Guide.html", "kind": "Visual"}]}]};
+  var ROOT = "../", HERE = "DNN/DNN_Formula_Sheet.html";
+  document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.createElement("button");
+    btn.id = "sitenavbtn"; btn.type = "button";
+    btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false");
+    var cur = null;
+    D.subjects.forEach(function (s) { s.pages.forEach(function (p) { if (p && p.href === HERE) cur = { s: s, p: p }; }); });
+    btn.textContent = (cur ? cur.s.code + " \u00b7 " + cur.p.kind : "Subjects") + " \u25be";
+    btn.title = "Switch subject or guide";
+    var box = document.createElement("div");
+    box.id = "sitenav"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Switch subject or guide");
+    var h = '<a class="sn-home" href="' + ROOT + 'index.html">\u2190 All subjects (home)</a><table>';
+    D.subjects.forEach(function (s) {
+      var isCur = cur && cur.s.code === s.code;
+      h += '<tr class="' + (isCur ? "sn-cur" : "") + '"><td class="sn-subj">' + s.code + "<small>" + s.name + "</small></td>";
+      s.pages.forEach(function (p) {
+        if (!p) { h += '<td><span class="sn-none">\u2013</span></td>'; return; }
+        var here = p.href === HERE;
+        h += '<td><a class="sn-link' + (here ? " sn-here" : "") + '" href="' + ROOT + p.href + '"' + (here ? ' aria-current="page"' : "") + ">" + p.kind + "</a></td>";
+      });
+      h += "</tr>";
+    });
+    box.innerHTML = h + "</table>";
+    var open = function (v) { box.hidden = !v; btn.setAttribute("aria-expanded", v ? "true" : "false"); };
+    btn.addEventListener("click", function (e) { e.stopPropagation(); open(box.hidden); });
+    document.addEventListener("click", function (e) { if (!box.hidden && !box.contains(e.target) && e.target !== btn) open(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
+    document.body.appendChild(btn); document.body.appendChild(box);
+  });
+})();
+</script>
 </head>
 <body>
 <h1>DNN formula sheet: the night before</h1>
